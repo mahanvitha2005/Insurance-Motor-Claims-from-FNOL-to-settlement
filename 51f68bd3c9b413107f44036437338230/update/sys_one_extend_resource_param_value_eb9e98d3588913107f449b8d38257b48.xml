@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_one_extend_resource_param_value">
+    <sys_one_extend_resource_param_value action="INSERT_OR_UPDATE">
+        <resource_mapping display_value="Correctness Metric with Golden Response">4b9e98d3588913107f449b8d38257b04</resource_mapping>
+        <resource_param_name>configId</resource_param_name>
+        <resource_param_value>be27f08a7f4702100a03b6257d86655c</resource_param_value>
+        <sys_class_name>sys_one_extend_resource_param_value</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2026-12-14 07:00:15</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>eb9e98d3588913107f449b8d38257b48</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_one_extend_resource_param_value_eb9e98d3588913107f449b8d38257b48</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-14 07:00:15</sys_updated_on>
+    </sys_one_extend_resource_param_value>
+</record_update>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_input">
+    <sys_sg_input action="DELETE">
+        <active>true</active>
+        <autofill_variable/>
+        <category/>
+        <description>Upload your Repair Estimate.</description>
+        <label>Repair Estimate</label>
+        <mandatory>true</mandatory>
+        <name>repair_estimate</name>
+        <order>300</order>
+        <page/>
+        <parameter_screen display_value="Upload Documents">122404cf354553107f4499a631a6f2c4</parameter_screen>
+        <parameter_section/>
+        <placeholder>Choose files</placeholder>
+        <readonly>false</readonly>
+        <sys_class_name>sys_sg_input</sys_class_name>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-13 10:29:27</sys_created_on>
+        <sys_id>4ae4c047358553107f4499a631a6f2b7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Repair Estimate</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_input_4ae4c047358553107f4499a631a6f2b7</sys_update_name>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-13 10:29:27</sys_updated_on>
+        <type display_value="Attachment">ce1c605517021010f2b43b9fadb9597d</type>
+    </sys_sg_input>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</application>
+        <file_path/>
+        <instance_id>b105706197b0175007d2fd81c153afde</instance_id>
+        <instance_name>sya-nov-3729-0044</instance_name>
+        <name>sys_sg_input_4ae4c047358553107f4499a631a6f2b7</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_input"><sys_sg_input action="INSERT_OR_UPDATE"><active>true</active><autofill_variable/><category/><description>Upload your Repair Estimate.</description><label>Repair Estimate</label><mandatory>true</mandatory><name>repair_estimate</name><order>300</order><page/><parameter_screen display_value="Upload Documents">122404cf354553107f4499a631a6f2c4</parameter_screen><parameter_section/><placeholder>Choose files</placeholder><readonly>false</readonly><sys_class_name>sys_sg_input</sys_class_name><sys_created_by>23KD1A1552</sys_created_by><sys_created_on>2026-12-13 10:29:27</sys_created_on><sys_id>4ae4c047358553107f4499a631a6f2b7</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Repair Estimate</sys_name><sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package><sys_policy/><sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope><sys_update_name>sys_sg_input_4ae4c047358553107f4499a631a6f2b7</sys_update_name><sys_updated_by>23KD1A1552</sys_updated_by><sys_updated_on>2026-12-13 10:29:27</sys_updated_on><type display_value="Attachment">ce1c605517021010f2b43b9fadb9597d</type></sys_sg_input></record_update>]]></payload>
+        <payload_hash>1732662758</payload_hash>
+        <record_name>Repair Estimate</record_name>
+        <reverted_from/>
+        <source>51f68bd3c9b413107f44036437338233</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-13 10:29:27</sys_created_on>
+        <sys_id>1ee4c047358553107f4499a631a6f2ba</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a26ef348a10000001</sys_recorded_at>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-13 10:29:27</sys_updated_on>
+        <type>Input</type>
+        <update_guid>9ee4c047138553106eb1576da612ffb9</update_guid>
+        <update_guid_history>9ee4c047138553106eb1576da612ffb9:1732662758</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-14 14:22:20</sys_created_on>
+        <sys_db_object display_value="" name="sys_sg_input">sys_sg_input</sys_db_object>
+        <sys_id>08d43455115b44a1989a023a64f78911</sys_id>
+        <sys_metadata>4ae4c047358553107f4499a631a6f2b7</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Repair Estimate</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_scope_delete display_value="">6f4671e526914e4f8e3409945a9427d9</sys_scope_delete>
+        <sys_update_name>sys_sg_input_4ae4c047358553107f4499a631a6f2b7</sys_update_name>
+        <sys_update_version display_value="sys_sg_input_4ae4c047358553107f4499a631a6f2b7">1ee4c047358553107f4499a631a6f2ba</sys_update_version>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-14 14:22:20</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

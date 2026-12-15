@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_di_key">
+    <sys_di_key action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <additional_details/>
+        <description>Extract the driving licence validity end date.
+
+Look for labels such as "Valid Till", "Validity", "Date of Expiry" or "Valid Upto".
+
+Extract the expiry date, not the issue date. Preserve the date exactly as printed. If unavailable, return Not Found.</description>
+        <display_name>validity_date</display_name>
+        <group_index>0</group_index>
+        <key_config/>
+        <key_group/>
+        <mandatory>true</mandatory>
+        <metadata>{"hybridFieldType":"Field","key_prediction_type":"extraction"}</metadata>
+        <name>validity_date</name>
+        <order>3</order>
+        <prediction_method/>
+        <stp_threshold/>
+        <synonym/>
+        <sys_class_name>sys_di_key</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:13:02</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>c23a83fe350d13107f4499a631a6f25e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>validity_date</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_di_key_c23a83fe350d13107f4499a631a6f25e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 06:13:02</sys_updated_on>
+        <target_field/>
+        <target_table>x_snc_motor_clai_0_claim_documents</target_table>
+        <task_definition display_value="Driving Licence Extraction">bc258f36350d13107f4499a631a6f2a9</task_definition>
+        <total_used_positive_samples>0</total_used_positive_samples>
+        <type>Text</type>
+    </sys_di_key>
+</record_update>

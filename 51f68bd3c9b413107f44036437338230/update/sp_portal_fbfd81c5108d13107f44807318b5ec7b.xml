@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_portal">
+    <sp_portal action="INSERT_OR_UPDATE">
+        <alternate_portal/>
+        <communication_channels/>
+        <css_variables/>
+        <dark_theme/>
+        <default>false</default>
+        <embeddable_macroponents/>
+        <enable_ais>true</enable_ais>
+        <enable_certificate_based_authentication>false</enable_certificate_based_authentication>
+        <enable_embeddables>false</enable_embeddables>
+        <enable_favorites>false</enable_favorites>
+        <hide_portal_name>false</hide_portal_name>
+        <homepage display_value="motor_claims_management_home">06f0514510cd13107f44807318b5ec1c</homepage>
+        <icon/>
+        <inactive>false</inactive>
+        <kb_knowledge_base/>
+        <kb_knowledge_page/>
+        <login_page display_value="ec_standard_home">0987d9aa53331210b8f2ddeeff7b129d</login_page>
+        <logo/>
+        <logo_alt_text>Motor Claims Management </logo_alt_text>
+        <notfound_page/>
+        <quick_start_config/>
+        <rtl_enabled>false</rtl_enabled>
+        <sc_catalog/>
+        <sc_catalog_page/>
+        <sc_category_page/>
+        <search_application display_value="Service Portal Default Search Application">00731b9d5b231010d9a5ce1a8581c7dd</search_application>
+        <search_results_configuration display_value="Service Portal Search">80eb579d53671010968addeeff7b1215</search_results_configuration>
+        <sp_chat_queue/>
+        <sp_rectangle_menu display_value="Motor Claims Management Menu">311fd281104d53107f44807318b5ec65</sp_rectangle_menu>
+        <sys_class_name>sp_portal</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 10:46:53</sys_created_on>
+        <sys_id>fbfd81c5108d13107f44807318b5ec7b</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>Motor Claims Management </sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sp_portal_fbfd81c5108d13107f44807318b5ec7b</sys_update_name>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-14 06:25:48</sys_updated_on>
+        <theme display_value="MCM Theme">0b1d168d100d53107f44807318b5ec88</theme>
+        <title>Motor Claims Management </title>
+        <ts_index_group/>
+        <url_suffix>motorclaims</url_suffix>
+    </sp_portal>
+    <sys_translated_text action="delete_multiple" query="documentkey=fbfd81c5108d13107f44807318b5ec7b"/>
+</record_update>

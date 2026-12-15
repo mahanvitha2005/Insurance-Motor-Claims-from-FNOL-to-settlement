@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_input">
+    <sys_sg_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <autofill_variable/>
+        <category/>
+        <description>Upload File Attachments</description>
+        <label>Add Attachments</label>
+        <mandatory>true</mandatory>
+        <name>file_attachment</name>
+        <order>600</order>
+        <page/>
+        <parameter_screen display_value="Register Motor Claim">7a29d945108153107f44807318b5eca3</parameter_screen>
+        <parameter_section/>
+        <placeholder>Upload Attachments</placeholder>
+        <readonly>false</readonly>
+        <sys_class_name>sys_sg_input</sys_class_name>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-13 12:55:16</sys_created_on>
+        <sys_id>de462c07350d53107f4499a631a6f2f4</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Add Attachments</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_input_de462c07350d53107f4499a631a6f2f4</sys_update_name>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-13 14:50:30</sys_updated_on>
+        <type display_value="Attachment">ce1c605517021010f2b43b9fadb9597d</type>
+    </sys_sg_input>
+</record_update>

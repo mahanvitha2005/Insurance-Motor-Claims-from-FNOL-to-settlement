@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="54abc98c348513107f44bd73df38e55a" label="Claim Documents" max_length="40" name="x_snc_motor_clai_0_claim_documents" type="collection">
+        <element label="Verification Notes" max_length="500" name="verification_notes" type="string"/>
+        <element label="Document Number" max_length="100" name="document_number" type="string"/>
+        <element choice="1" label="Document Type" max_length="40" name="document_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Driving Licence" value="driving_licence"/>
+                <element inactive_on_update="false" label="Other" value="other"/>
+                <element inactive_on_update="false" label="FIR Copy" value="fir_copy"/>
+                <element inactive_on_update="false" label="Accident Photos" value="accident_photos"/>
+                <element inactive_on_update="false" label="Registration Certificate(RC)" value="rc"/>
+                <element inactive_on_update="false" label="Repair Estimate" value="repair_estimate"/>
+            </choice>
+        </element>
+        <element label="Extraction Confidence" max_length="15" name="extraction_confidence" type="decimal"/>
+        <element choice="1" default="uploaded" label="Document Status" max_length="40" name="document_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Verified" sequence="10" value="verified"/>
+                <element inactive_on_update="false" label="Approved" sequence="60" value="approved"/>
+                <element inactive_on_update="false" label="Rejected" sequence="20" value="rejected"/>
+                <element inactive_on_update="false" label="Resubmission Required" sequence="30" value="resubmission_required"/>
+                <element inactive_on_update="false" label="Uploaded" sequence="40" value="uploaded"/>
+                <element inactive_on_update="false" label="Pending Verfication" sequence="50" value="pending_verfication"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Rejection Reason" max_length="1000" name="rejection_reason" type="string"/>
+        <element label="Uploaded By" max_length="32" name="uploaded_by" reference="sys_user" type="reference"/>
+        <element attributes="encode_utf8=false" label="Verified By" max_length="32" name="verified_by" reference="sys_user" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Verified On" max_length="40" name="verified_on" type="glide_date_time"/>
+        <element label="Claim" mandatory="true" max_length="32" name="claim" reference="x_snc_motor_clai_0_motor_claims" type="reference"/>
+        <element label="Upload Date" max_length="40" name="upload_date" type="glide_date_time"/>
+        <index name="index">
+            <element name="verified_by"/>
+        </index>
+        <index name="index2">
+            <element name="claim"/>
+        </index>
+        <index name="index3">
+            <element name="uploaded_by"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_button_instance">
+    <sys_sg_button_instance action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <button display_value="Open Claim Registration">5c2fca5d2c8913107f4433d422bd0fba</button>
+        <color_theme/>
+        <description>Register Motor Claim</description>
+        <disable_offline>false</disable_offline>
+        <field_name/>
+        <icon/>
+        <label>Register Motor Claim</label>
+        <location>quick_action</location>
+        <name>Open Claim Registration</name>
+        <order>100</order>
+        <parent>569f850d108d13107f44807318b5ece0</parent>
+        <parent_table>sys_sg_applet_launcher</parent_table>
+        <sys_class_name>sys_sg_button_instance</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 10:04:00</sys_created_on>
+        <sys_id>202fc2112cc913107f4433d422bd0fbc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Open Claim Registration</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_button_instance_202fc2112cc913107f4433d422bd0fbc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 10:04:00</sys_updated_on>
+        <table/>
+    </sys_sg_button_instance>
+    <sys_translated_text action="delete_multiple" query="documentkey=202fc2112cc913107f4433d422bd0fbc"/>
+</record_update>

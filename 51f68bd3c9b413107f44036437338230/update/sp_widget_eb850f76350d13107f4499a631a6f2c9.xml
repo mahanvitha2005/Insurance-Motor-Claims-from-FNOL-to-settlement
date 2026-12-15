@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.open = -1;
+
+  c.services = [
+    { icon: ']]>📄<![CDATA[', title: 'My Policies',      text: 'View your motor insurance policies.', page: 'motorclaims_policies' },
+    { icon: ']]>🚗<![CDATA[', title: 'Register a Claim', text: 'Report an accident and submit a claim.', page: 'motorclaims_register' },
+    { icon: ']]>🔎<![CDATA[', title: 'Track My Claim',   text: 'Check your claim progress.', page: 'motorclaims_track' },
+    { icon: ']]>📋<![CDATA[', title: 'My Claims',        text: 'See all your submitted claims.', page: 'motorclaims_myclaims' },
+    { icon: ']]>📎<![CDATA[', title: 'Upload Documents', text: 'Send licence, RC and photos.', page: 'motorclaims_upload' },
+    { icon: ']]>💬<![CDATA[', title: 'Contact Support',  text: 'Ask a question about your claim.', page: 'motor_claims_support' }
+  ];
+
+  c.journey = ['Accident reported', 'Claim registered', 'Documents uploaded',
+               'Claim assessment', 'Human approval', 'Settlement processing'];
+
+  c.faqs = [
+    { q: 'How do I register a claim?',
+      a: 'Log in, open Register a Claim and complete the five steps: policy, accident, damage, documents and review. You receive a claim number when you submit.' },
+    { q: 'Which documents do I need?',
+      a: 'Keep accident photos, your driving licence, the vehicle registration certificate, your policy copy and an FIR if the police were involved. Upload them on the Upload Documents page.' },
+    { q: 'Which file types can I upload?',
+      a: 'PDF, JPG and PNG files, up to 10 MB each. You can choose more than one file at a time.' },
+    { q: 'How do I track my claim?',
+      a: 'Open Track My Claim and enter your claim number, or pick it from your list. The progress tracker shows the current stage.' },
+    { q: 'Who decides if my claim is approved?',
+      a: 'Authorized claims employees review your claim and make the final decision. The animations on this site are only a demonstration.' },
+    { q: 'Who can see my claims and policies?',
+      a: 'Only you. After login, each page shows only the records that belong to your account.' },
+    { q: 'How do I contact support?',
+      a: 'Open Contact Support, send your question and optionally choose a claim number. You can follow the request status on the same page.' }
+  ];
+
+  c.toggle = function(i) { c.open = (c.open === i) ? -1 : i; };
+
+  c.scrollTo = function(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.mc { margin-top: -140px; }
+.mc {
+  font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; background: #f5f8fc;
+  * { box-sizing: border-box; }
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 48px 32px;
+    background: linear-gradient(135deg, #e8f1ff, #e6fbf8); border-radius: 0 0 32px 32px; }
+  .hero-text { flex: 1 1 380px; }
+  h1 { font-size: 38px; font-weight: 700; color: #1d4ed8; margin: 0 0 12px; line-height: 1.2; }
+  .hero-text p { font-size: 18px; color: #475569; margin-bottom: 24px; }
+  .btn { display: inline-block; padding: 12px 22px; margin: 0 8px 8px 0; border-radius: 999px;
+    font-weight: 600; text-decoration: none; transition: all .25s; }
+  .btn.primary { background: #1d4ed8; color: #fff; }
+  .btn.light { background: #fff; color: #1d4ed8; border: 1px solid #bfd3ff; }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(29,78,216,.25); }
+
+  .scene { flex: 1 1 420px; height: 270px; position: relative; overflow: hidden; border-radius: 24px;
+    background: linear-gradient(#bfe0ff, #eaf6ff); box-shadow: 0 10px 30px rgba(0,0,0,.1); }
+  .cloud { position: absolute; width: 90px; height: 28px; background: #fff; border-radius: 30px; opacity: .9;
+    animation: cloudMove 25s linear infinite; }
+  .c1 { top: 30px; left: -100px; }
+  .c2 { top: 70px; left: -100px; animation-delay: -12s; transform: scale(.7); }
+  .road { position: absolute; bottom: 0; width: 100%; height: 90px; background: #475569; }
+  .lane { position: absolute; top: 43px; width: 100%; height: 4px;
+    background: repeating-linear-gradient(90deg, #fff 0 30px, transparent 30px 60px);
+    animation: laneMove 1s linear infinite; }
+  .car { position: absolute; bottom: 22px; font-size: 56px; }
+  .car-a { transform: scaleX(-1); animation: driveA 9s ease-in-out infinite; }
+  .car-b { animation: driveB 9s ease-in-out infinite; }
+  .boom { position: absolute; bottom: 40px; left: 44%; font-size: 64px; opacity: 0;
+    animation: boom 9s infinite; }
+  .alert-box { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 88%;
+    background: #fff7e6; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 14px;
+    font-weight: 600; text-align: center; opacity: 0; animation: alertShow 9s infinite;
+    a { display: inline-block; margin-left: 8px; color: #fff; background: #0d9488; padding: 4px 12px;
+        border-radius: 999px; text-decoration: none; } }
+
+  .block { padding: 40px 32px; }
+  h2 { color: #1d4ed8; font-weight: 700; margin-bottom: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .card { background: #fff; border-radius: 20px; padding: 26px; text-align: center; color: inherit;
+    text-decoration: none; box-shadow: 0 6px 18px rgba(15,23,42,.08); transition: all .25s; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(29,78,216,.18); text-decoration: none; }
+  .card .icon { font-size: 40px; }
+  .card h3 { color: #0d9488; margin: 10px 0 6px; }
+  .card p { color: #64748b; margin: 0; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .step { background: #fff; border-radius: 16px; padding: 16px; font-weight: 600;
+    box-shadow: 0 4px 12px rgba(15,23,42,.07); }
+  .num { display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center;
+    border-radius: 50%; background: #0d9488; color: #fff; margin-right: 8px; }
+  .note { margin-top: 14px; color: #64748b; font-size: 13px; }
+}
+@keyframes laneMove { from { background-position: 0 0; } to { background-position: -60px 0; } }
+@keyframes cloudMove { from { left: -100px; } to { left: 110%; } }
+@keyframes driveA { 0% { left: -20%; opacity: 1; } 40% { left: 34%; } 85% { left: 34%; opacity: 1; } 100% { left: 34%; opacity: 0; } }
+@keyframes driveB { 0% { right: -20%; opacity: 1; } 40% { right: 34%; } 85% { right: 34%; opacity: 1; } 100% { right: 34%; opacity: 0; } }
+@keyframes boom { 0%, 39% { opacity: 0; transform: scale(.3); } 43% { opacity: 1; transform: scale(1.3); } 55% { opacity: 0; transform: scale(1.6); } 100% { opacity: 0; } }
+@keyframes alertShow { 0%, 45% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .mc * { animation: none !important; transition: none !important; }
+  .mc .alert-box { opacity: 1; }
+  .mc .car-a { left: 20%; } .mc .car-b { right: 20%; }
+}
+
+.mc .faq { max-width: 860px; }
+.mc .faq-item { background: #fff; border-radius: 16px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(15,23,42,.07); overflow: hidden; }
+.mc .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; border: 0; background: transparent; text-align: left; font-weight: 600; color: #1e293b; cursor: pointer; font-size: 15px; }
+.mc .faq-q:hover { background: #f1f7ff; }
+.mc .faq-sign { color: #0d9488; font-size: 22px; line-height: 1; }
+.mc .faq-a { padding: 0 18px 16px; color: #475569; line-height: 1.6; }
+.mc .faq-item.open { box-shadow: 0 8px 20px rgba(29,78,216,.15); }
+.mc .foot { margin-top: 30px; background: #0f2a5c; color: #dbe7ff; border-radius: 28px 28px 0 0; padding: 30px 32px 0; }
+.mc .foot-cols { display: flex; flex-wrap: wrap; gap: 28px; }
+.mc .foot-cols &gt; div { flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; }
+.mc .foot strong { color: #fff; margin-bottom: 4px; }
+.mc .foot p { margin: 0; color: #b6c8ee; }
+.mc .foot a { color: #b6c8ee; text-decoration: none; }
+.mc .foot a:hover { color: #fff; text-decoration: underline; }
+.mc .foot-bar { margin-top: 24px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.15); font-size: 13px; color: #9db4e3; text-align: center; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data>{"options": &#13;
+	{&#13;
+		"html": "&lt;i&gt;Hi&lt;/i&gt;",&#13;
+		"title": "HTML"&#13;
+	}&#13;
+}</demo_data>
+        <description/>
+        <docs/>
+        <field_list>title</field_list>
+        <has_preview>false</has_preview>
+        <id>motor_claims_home_new</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Motor Claims Home New</name>
+        <option_schema>[{"name":"html","default_value":" &lt;b&gt;hello&lt;/b&gt;","section":"Data","label":"HTML","type":"translated_html"}]</option_schema>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.loggedIn = gs.isLoggedIn();
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>23KD1A1560</sys_created_by>
+        <sys_created_on>2026-12-13 05:52:39</sys_created_on>
+        <sys_id>eb850f76350d13107f4499a631a6f2c9</sys_id>
+        <sys_mod_count>18</sys_mod_count>
+        <sys_name>Motor Claims Home New</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sp_widget_eb850f76350d13107f4499a631a6f2c9</sys_update_name>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-14 12:07:40</sys_updated_on>
+        <template><![CDATA[<div class="mc">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Your Journey. Your Protection. Our Commitment.</h1>
+      <p>Fast, transparent and reliable motor insurance claim management.</p>
+      <a class="btn primary" href="?id=motorclaims_register">Register a Claim</a>
+      <a class="btn light" href="?id=motorclaims_track">Track My Claim</a>
+      <a class="btn light" href="" ng-click="c.scrollTo('mc-services')">Explore Services</a>
+      <a class="btn primary" ng-if="!c.data.loggedIn" href="/login.do?sysparm_goto_url=%2Fmotorclaims%3Fid%3Dmotor_claims_management_home">Log in</a>
+    </div>
+
+    <div class="scene">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="road"><div class="lane"></div></div>
+      <div class="car car-a">]]>🚗<![CDATA[</div>
+      <div class="car car-b">]]>🚗<![CDATA[</div>
+      <div class="boom">]]>💥<![CDATA[</div>
+      <div class="alert-box">⚠️ Accident detected. Your claim journey starts here.
+        <a href="?id=motorclaims_register">Register Claim</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="mc-services">
+    <h2>Our Services</h2>
+    <div class="cards">
+      <a class="card" ng-repeat="s in c.services" ng-href="?id={{s.page}}">
+        <div class="icon">{{s.icon}}</div>
+        <h3>{{s.title}}</h3>
+        <p>{{s.text}}</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step" ng-repeat="t in c.journey">
+        <span class="num">{{$index + 1}}</span>{{t}}
+      </div>
+    </div>
+    <p class="note">This is a demonstration of the process. Real decisions are made by authorized employees.</p>
+  </section>
+
+  <section class="block" id="mc-faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <div class="faq-item" ng-repeat="f in c.faqs" ng-class="{open: c.open === $index}">
+        <button type="button" class="faq-q" ng-click="c.toggle($index)" ng-attr-aria-expanded="{{c.open === $index}}">
+          <span>{{f.q}}</span><span class="faq-sign">{{c.open === $index ? '−' : '+'}}</span>
+        </button>
+        <div class="faq-a" ng-if="c.open === $index">{{f.a}}</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-cols">
+      <div>
+        <strong>Motor Claims Management</strong>
+        <p>Fast, transparent and reliable motor insurance claim management.</p>
+      </div>
+      <div>
+        <strong>Quick links</strong>
+        <a href="?id=motorclaims_register">Register a Claim</a>
+        <a href="?id=motorclaims_track">Track My Claim</a>
+        <a href="?id=motorclaims_myclaims">My Claims</a>
+        <a href="?id=motorclaims_policies">My Policies</a>
+      </div>
+      <div>
+        <strong>Help</strong>
+        <a href="?id=motorclaims_upload">Upload Documents</a>
+        <a href="?id=motor_claims_support">Contact Support</a>
+        <a href="" ng-click="c.scrollTo('mc-faq')">FAQ</a>
+      </div>
+    </div>
+    <div class="foot-bar">© 2026 Motor Claims Management. All rights reserved.</div>
+  </footer>
+</div>]]></template>
+    </sp_widget>
+</record_update>

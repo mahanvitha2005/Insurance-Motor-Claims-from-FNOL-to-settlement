@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="a0c3e3d7c93c13107f44036437338262" label="AI" max_length="40" name="x_snc_motor_clai_0_ai" type="collection">
+        <element choice="1" label="Finding Type" max_length="40" name="finding_type" type="choice">
+            <choice/>
+        </element>
+        <element label="Created On" max_length="40" name="created_on" type="glide_date_time"/>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice/>
+        </element>
+        <element label="Description" max_length="8000" name="description" type="html"/>
+    </element>
+</database>

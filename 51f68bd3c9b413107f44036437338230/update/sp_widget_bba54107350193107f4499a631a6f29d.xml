@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope) {
+  var c = this;
+  var MAX = 10 * 1024 * 1024;
+  var OK_EXT = ['pdf', 'jpg', 'jpeg', 'png'];
+  c.claim = c.data.selected || '';
+  c.type = '';
+  c.busy = false;
+  c.ok = '';
+  c.err = '';
+
+  function apply(fn) { $scope.$evalAsync(fn); }
+
+  c.refresh = function() {
+    return c.server.get({ action: 'list', claim: c.claim }).then(function(r) {
+      c.data.docs = r.data.docs;
+    });
+  };
+
+  function sendFile(file, docId) {
+    var url = '/api/now/attachment/file?table_name=' + encodeURIComponent(c.data.docTable) +
+      '&table_sys_id=' + encodeURIComponent(docId) + '&file_name=' + encodeURIComponent(file.name);
+    return fetch(url, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': file.type || 'application/octet-stream', 'Accept': 'application/json', 'X-UserToken': window.g_ck },
+      body: file
+    }).then(function(res) { if (!res.ok) throw new Error('upload failed'); });
+  }
+
+  function one(file) {
+    return c.server.get({ action: 'create', claim: c.claim, type: c.type }).then(function(r) {
+      if (!r.data.newId) throw new Error(r.data.error || 'Could not create the document record.');
+      var id = r.data.newId;
+      return sendFile(file, id).catch(function(e) {
+        return c.server.get({ action: 'discard', docId: id }).then(function() { throw e; });
+      });
+    });
+  }
+
+  c.upload = function() {
+    c.ok = ''; c.err = '';
+    var input = document.getElementById('mc-file');
+    var files = input && input.files ? Array.prototype.slice.call(input.files) : [];
+    if (!c.claim) { c.err = 'Select your claim.'; return; }
+    if (!c.type) { c.err = 'Select the document type.'; return; }
+    if (!files.length) { c.err = 'Choose at least one file.'; return; }
+    for (var i = 0; i < files.length; i++) {
+      var ext = files[i].name.split('.').pop().toLowerCase();
+      if (OK_EXT.indexOf(ext) < 0) { c.err = files[i].name + ': only PDF, JPG and PNG are allowed.'; return; }
+      if (files[i].size > MAX) { c.err = files[i].name + ' is larger than 10 MB.'; return; }
+      if (files[i].size === 0) { c.err = files[i].name + ' is empty.'; return; }
+    }
+    c.busy = true;
+    var done = 0;
+    var chain = Promise.resolve();
+    files.forEach(function(f) {
+      chain = chain.then(function() { return one(f).then(function() { done++; }); });
+    });
+    chain.then(function() {
+      apply(function() { c.ok = done + ' file(s) uploaded. They are now waiting for verification.'; });
+      input.value = '';
+      return c.refresh();
+    }).catch(function(e) {
+      apply(function() { c.err = (e && e.message) ? e.message : 'Upload failed. Please try again.'; });
+    }).then(function() {
+      apply(function() { c.busy = false; });
+    });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.mu {
+  max-width: 960px; margin: 0 auto; padding: 24px 16px; font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b;
+  * { box-sizing: border-box; }
+  .mu-head h1 { color: #1d4ed8; font-weight: 700; margin: 0 0 4px; }
+  .mu-head p { color: #64748b; margin-bottom: 20px; }
+  .mu-box { background: #fff; border-radius: 20px; padding: 26px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+  h3 { color: #0d9488; margin: 0 0 14px; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  select, input[type=file] { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; }
+  select:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,.15); background: #fff; }
+  .mu-msg { padding: 10px 14px; border-radius: 12px; margin-bottom: 14px;
+    &amp;.ok { background: #e6fbf8; border: 1px solid #99e6dc; color: #0f766e; }
+    &amp;.err { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; } }
+  .mu-warn { background: #fff7e6; border: 1px solid #f59e0b; padding: 10px 14px; border-radius: 12px; }
+  .mu-btn { display: inline-block; margin-top: 20px; padding: 11px 28px; border-radius: 999px; font-weight: 600; border: 1px solid transparent; cursor: pointer; transition: all .25s;
+    &amp;.primary { background: #1d4ed8; color: #fff; }
+    &amp;:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(29,78,216,.25); }
+    &amp;[disabled] { opacity: .6; cursor: wait; transform: none; box-shadow: none; } }
+  .mu-empty { color: #64748b; padding: 14px 0; }
+  .mu-scroll { overflow-x: auto; }
+  .mu-table { width: 100%; min-width: 640px; border-collapse: collapse;
+    th { text-align: left; padding: 10px 8px; color: #475569; border-bottom: 2px solid #e2e8f0; font-size: 13px; text-transform: uppercase; }
+    td { padding: 12px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    td a { display: block; color: #1d4ed8; text-decoration: none; word-break: break-all; } }
+  .mu-pill { padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 12px; background: #fff7e6; color: #b45309; white-space: nowrap;
+    &amp;.verified, &amp;.approved { background: #e6fbf8; color: #0d9488; }
+    &amp;.rejected, &amp;.resubmission_required { background: #fef2f2; color: #b91c1c; } }
+}
+@media (prefers-reduced-motion: reduce) { .mu * { transition: none !important; } }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>motor_claims_upload</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Motor Claims Upload</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  var C = 'x_snc_motor_clai_0_motor_claims';
+  var D = 'x_snc_motor_clai_0_claim_documents';
+  var TYPES = [
+    { value: 'accident_photos', label: 'Accident Photos' },
+    { value: 'driving_licence', label: 'Driving Licence' },
+    { value: 'rc', label: 'Registration Certificate (RC)' },
+    { value: 'fir_copy', label: 'FIR Copy' },
+    { value: 'repair_estimate', label: 'Repair Estimate' },
+    { value: 'other', label: 'Other (e.g. Insurance Policy copy)' }
+  ];
+
+  data.loggedIn = gs.isLoggedIn();
+  data.docTable = D;
+  data.types = TYPES;
+  data.claims = [];
+  data.docs = [];
+  data.selected = '';
+  if (!data.loggedIn) return;
+  var me = gs.getUserID();
+
+  // This customer's claims only
+  var cl = new GlideRecord(C);
+  cl.addQuery('opened_by', me);
+  cl.orderByDesc('sys_created_on');
+  cl.setLimit(50);
+  cl.query();
+  var mine = {};
+  while (cl.next()) {
+    mine[cl.getUniqueValue()] = true;
+    data.claims.push({ id: cl.getUniqueValue(), number: cl.getValue('number') });
+  }
+
+  var param = (input && input.claim) || '';
+  if (!param) {
+    var num = ($sp.getParameter('claim') || '').toString().trim().toUpperCase();
+    for (var i = 0; i < data.claims.length; i++) if (data.claims[i].number == num) param = data.claims[i].id;
+  }
+  if (param && mine[param]) data.selected = param;
+
+  var action = input && input.action;
+
+  if (action == 'create') {
+    var okType = TYPES.some(function(t) { return t.value == input.type; });
+    if (!input.claim || !mine[input.claim]) data.error = 'Claim not found on your account.';
+    else if (!okType) data.error = 'Select a valid document type.';
+    else {
+      var d = new GlideRecord(D);
+      d.initialize();
+      d.setValue('claim', input.claim);
+      d.setValue('document_type', input.type);
+      d.setValue('document_status', 'pending_verfication');
+      d.setValue('uploaded_by', me);
+      d.setValue('upload_date', new GlideDateTime().getValue());
+      var id = d.insert();
+      if (id) {
+        if (!d.getValue('document_number'))
+          { d.setValue('document_number', 'DOC' + ('' + new GlideDateTime().getNumericValue()).slice(-8)); d.update(); }
+        data.newId = id;
+      } else data.error = 'Could not save the document record.';
+    }
+  }
+
+  if (action == 'discard') {
+    var x = new GlideRecord(D);
+    if (input.docId && x.get(input.docId) && x.getValue('uploaded_by') == me) {
+      var at = new GlideRecord('sys_attachment');
+      at.addQuery('table_name', D);
+      at.addQuery('table_sys_id', x.getUniqueValue());
+      at.query();
+      if (!at.hasNext()) x.deleteRecord();
+    }
+  }
+
+  // Documents list (own claims only)
+  var g = new GlideRecord(D);
+  g.addQuery('claim.opened_by', me);
+  if (data.selected) g.addQuery('claim', data.selected);
+  g.orderByDesc('sys_created_on');
+  g.setLimit(50);
+  g.query();
+  while (g.next()) {
+    var files = [];
+    var a = new GlideRecord('sys_attachment');
+    a.addQuery('table_name', D);
+    a.addQuery('table_sys_id', g.getUniqueValue());
+    a.query();
+    while (a.next()) files.push({ id: a.getUniqueValue(), name: a.getValue('file_name') });
+    data.docs.push({
+      claim: g.getDisplayValue('claim'),
+      type: g.getDisplayValue('document_type'),
+      date: g.getDisplayValue('upload_date') || g.getDisplayValue('sys_created_on'),
+      status: g.getValue('document_status'),
+      statusLabel: g.getDisplayValue('document_status'),
+      files: files
+    });
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>23KD1A1560</sys_created_by>
+        <sys_created_on>2026-12-13 15:12:27</sys_created_on>
+        <sys_id>bba54107350193107f4499a631a6f29d</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Motor Claims Upload</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sp_widget_bba54107350193107f4499a631a6f29d</sys_update_name>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:14:52</sys_updated_on>
+        <template><![CDATA[<div class="mu">
+  <div class="mu-head">
+    <h1>Upload Documents</h1>
+    <p>Add the documents for your claim. Allowed: PDF, JPG, PNG (up to 10 MB each).</p>
+  </div>
+
+  <div class="mu-box" ng-if="!c.data.loggedIn">Please log in to upload documents.</div>
+
+  <div ng-if="c.data.loggedIn">
+    <div class="mu-box">
+      <div class="mu-msg ok" ng-if="c.ok">✔ {{c.ok}}</div>
+      <div class="mu-msg err" ng-if="c.err">⚠ {{c.err}}</div>
+
+      <div class="mu-warn" ng-if="!c.data.claims.length">You have no claims yet. <a href="?id=motorclaims_register">Register a claim</a> first.</div>
+
+      <div ng-if="c.data.claims.length">
+        <label>Claim number *</label>
+        <select ng-model="c.claim" ng-change="c.refresh()">
+          <option value="">Select your claim</option>
+          <option ng-repeat="cl in c.data.claims" value="{{cl.id}}">{{cl.number}}</option>
+        </select>
+
+        <label>Document type *</label>
+        <select ng-model="c.type">
+          <option value="">Select document type</option>
+          <option ng-repeat="t in c.data.types" value="{{t.value}}">{{t.label}}</option>
+        </select>
+
+        <label>Files * (you can choose more than one)</label>
+        <input type="file" id="mc-file" multiple accept=".pdf,.jpg,.jpeg,.png">
+
+        <button type="button" class="mu-btn primary" ng-click="c.upload()" ng-disabled="c.busy">
+          <span ng-if="!c.busy">Upload</span><span ng-if="c.busy">Uploading...</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mu-box">
+      <h3>Uploaded documents</h3>
+      <div class="mu-empty" ng-if="!c.data.docs.length">No documents uploaded yet.</div>
+      <div class="mu-scroll" ng-if="c.data.docs.length">
+        <table class="mu-table">
+          <thead><tr><th>Claim</th><th>Document type</th><th>Upload date</th><th>Attachment</th><th>Verification status</th></tr></thead>
+          <tbody>
+            <tr ng-repeat="d in c.data.docs">
+              <td><strong>{{d.claim}}</strong></td>
+              <td>{{d.type}}</td>
+              <td>{{d.date}}</td>
+              <td>
+                <a ng-repeat="f in d.files" ng-href="/sys_attachment.do?sys_id={{f.id}}" target="_blank">]]>📎<![CDATA[ {{f.name}}</a>
+                <span ng-if="!d.files.length">-</span>
+              </td>
+              <td><span class="mu-pill" ng-class="d.status">{{d.statusLabel}}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>bba54107350193107f4499a631a6f29d</id>
+        <sys_created_by>23KD1A1560</sys_created_by>
+        <sys_created_on>2026-12-13 15:12:27</sys_created_on>
+        <sys_id>7ba54507350193107f4499a631a6f214</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:12:27</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

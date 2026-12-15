@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page">
+    <sp_page action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <css>header, #sp-header, .sp-header, .navbar, .navbar-fixed-top,
+sp-widget[widget="header"] { display: none !important; height: 0 !important; min-height: 0 !important; }
+
+body, body.fixed-header, .sp-page-root, #sp-page-root, .page, .body {
+  padding-top: 0 !important; margin-top: 0 !important;
+}</css>
+        <draft>false</draft>
+        <dynamic_title_structure/>
+        <human_readable_url_structure/>
+        <id>motor_claims_management_home</id>
+        <internal>false</internal>
+        <omit_watcher>false</omit_watcher>
+        <public>true</public>
+        <roles/>
+        <seo_script/>
+        <short_description>Motor Claims Management Home</short_description>
+        <sys_class_name>sp_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 10:53:55</sys_created_on>
+        <sys_id>06f0514510cd13107f44807318b5ec1c</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>motor_claims_management_home</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sp_page_06f0514510cd13107f44807318b5ec1c</sys_update_name>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-14 13:01:33</sys_updated_on>
+        <title>Motor Claims Management Home</title>
+        <use_seo_script>false</use_seo_script>
+    </sp_page>
+    <sys_translated_text action="delete_multiple" query="documentkey=06f0514510cd13107f44807318b5ec1c"/>
+</record_update>

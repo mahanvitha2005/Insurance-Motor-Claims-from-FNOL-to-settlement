@@ -1,0 +1,1022 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=23570000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>Extract driving licence details from uploaded Claim Documents</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>process_driving_licence_document</internal_name>
+        <label_cache>[{"name":"eed69a08-bee0-4617-b80d-b050a9adb588.result","label":"5 - Retrieve Extracted Values➛Result","reference_display":"Result","type":"json","base_type":"json","usedInstances":{"f7b53e9c-4631-462b-99e8-b2c2bb99e34e":["verification_notes"]},"attributes":{"uiType":"json","uiTypeLabel":"JSON","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiUniqueId":"be0e0bed-a81b-4f9e-a350-b710e542508c"}},{"name":"Created_1.current.sys_id","label":"Trigger - Record Created➛Claim Documents Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_snc_motor_clai_0_claim_documents","column_name":"sys_id","usedInstances":{"83daf286-ef8c-4326-98c3-86fcb8c575f2":["source_record_id"],"d833e81f-2ffe-45d6-ac17-05ac8073c6f9":["source_record_id"]}},{"name":"Created_1.current","label":"Trigger - Record Created➛Claim Documents Record","reference":"x_snc_motor_clai_0_claim_documents","reference_display":"Claim Documents","type":"reference","base_type":"reference","usedInstances":{"aad71917-845c-4d0d-b0ee-00925daaa082":["source_record"],"562863b9-e1b7-4b7c-b31f-e1e6e59c543c":["source_record"]},"attributes":{}},{"name":"562863b9-e1b7-4b7c-b31f-e1e6e59c543c.parameter","label":"1 - Get Attachments on Record➛Attachment Records","reference":"sys_attachment","reference_display":"Attachment Records","type":"records","base_type":"records","usedInstances":{"ab1f9d1f-7cd3-4354-8320-893696f07fd4":["items"]},"attributes":{"uiType":"records","uiTypeLabel":"Records","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"ab1f9d1f-7cd3-4354-8320-893696f07fd4.item","label":"2 - For Each➛Attachment Record","reference":"sys_attachment","reference_display":"Attachment Record","type":"reference","base_type":"reference","usedInstances":{"d833e81f-2ffe-45d6-ac17-05ac8073c6f9":[null]},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"d833e81f-2ffe-45d6-ac17-05ac8073c6f9.task_id","label":"3 - DocIntel - Create a Document Task➛Task ID","reference_display":"Task ID","type":"string","base_type":"string","usedInstances":{"268e3858-ac2a-4ec0-8d6a-5479e9adda4c":["task_id"],"eed69a08-bee0-4617-b80d-b050a9adb588":["task"],"f7b53e9c-4631-462b-99e8-b2c2bb99e34e":["record"],"b1989cdf-8c28-4bd1-915c-e00ece728d69":["record"]},"attributes":{"uiType":"string","uiTypeLabel":"String","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","pwd2droppable":"true","uiUniqueId":"a7335496-1038-4dd2-8efb-a38349d0513f"}}]</label_cache>
+        <master_snapshot>d75d2bf6354153107f4499a631a6f260</master_snapshot>
+        <master_snapshot_digest/>
+        <name>Process Driving Licence Document</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>fd86e847350d53107f4499a631a6f2f6</remote_trigger_id>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>draft</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:23:27</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>2a9c0736354d13107f4499a631a6f2f2</sys_id>
+        <sys_mod_count>36</sys_mod_count>
+        <sys_name>Process Driving Licence Document</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_hub_flow_2a9c0736354d13107f4499a631a6f2f2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 04:36:37</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>4ccd330f584513107f449b8d38257bcd</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=2a9c0736354d13107f4499a631a6f2f2"/>
+    <sys_variable_value action="delete_multiple" query="document_key=2a9c0736354d13107f4499a631a6f2f2"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="x_snc_motor_clai_0_claim_documents">document_type=driving_licence<item display_value="Driving Licence" endquery="false" field="document_type" goto="false" newquery="false" operator="=" or="false" value="driving_licence"/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>true</on_insert>
+        <on_update>false</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 12:56:20</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>fd86e847350d53107f4499a631a6f2f6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 12:56:20</sys_updated_on>
+        <table>x_snc_motor_clai_0_claim_documents</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any","run_on_extended":"false"}</data>
+        <identifier>2a9c0736354d13107f4499a631a6f2f2</identifier>
+        <identifier_type>flow</identifier_type>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 12:56:20</sys_created_on>
+        <sys_id>fd86e847350d53107f4499a631a6f2f7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 12:56:20</sys_updated_on>
+        <trigger display_value="">fd86e847350d53107f4499a631a6f2f6</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=2a9c0736354d13107f4499a631a6f2f2^sys_idNOT INfd86e847350d53107f4499a631a6f2f7"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=2a9c0736354d13107f4499a631a6f2f2"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=2a9c0736354d13107f4499a631a6f2f2^sys_idNOT INa69c0736354d13107f4499a631a6f2f5"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>2a9c0736354d13107f4499a631a6f2f2</id>
+        <name>Process Driving Licence Document</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:23:27</sys_created_on>
+        <sys_id>a69c0736354d13107f4499a631a6f2f5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 06:23:27</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=a69c0736354d13107f4499a631a6f2f5"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=2a9c0736354d13107f4499a631a6f2f2^sys_idNOT IN3cbcc736354d13107f4499a631a6f29a,a0bcc736354d13107f4499a631a6f259"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Process Driving Licence Document">2a9c0736354d13107f4499a631a6f2f2</model>
+        <model_id>2a9c0736354d13107f4499a631a6f2f2</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_2a9c0736354d13107f4499a631a6f2f2</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:23:52</sys_created_on>
+        <sys_id>3cbcc736354d13107f4499a631a6f29a</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 08:28:13</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=3cbcc736354d13107f4499a631a6f29a"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Process Driving Licence Document">2a9c0736354d13107f4499a631a6f2f2</model>
+        <model_id>2a9c0736354d13107f4499a631a6f2f2</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_2a9c0736354d13107f4499a631a6f2f2</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:23:51</sys_created_on>
+        <sys_id>a0bcc736354d13107f4499a631a6f259</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 08:28:13</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=a0bcc736354d13107f4499a631a6f259"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=2a9c0736354d13107f4499a631a6f2f2"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=2a9c0736354d13107f4499a631a6f2f2"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=2a9c0736354d13107f4499a631a6f2f2^sys_idNOT IN94bc4736354d13107f4499a631a6f215"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">2a9c0736354d13107f4499a631a6f2f2</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:23:50</sys_created_on>
+        <sys_id>94bc4736354d13107f4499a631a6f215</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 08:30:24</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VYXW/iOBT9K1GediVGygeU0rdZ6GgrzU4lyuw+dKvIiW2w1thM4qRlRv3ve50PCPmg0NAZ+tIK29jnHp977jX3P0yOfMLNK3OGfE7MnsmEIqFAfLZeERhWetgTaKnnlkhgpGS4Nq9UGJOeSUO5nJHliiMFiyniEQzKEJPQvLJ7ZoJ4TO7W0Q2GneD76Tb5nmY+DZ+fvEgE3lLCzl7AEfOs9N/SwzKIl0SoCBZjFsEx67/z74z1AmNSWhAsGMchEebV/UPPXKEQDlMayI/KFNNoAhqgkUOswLVdx7Es57Jv+xeubzvYRcSyYMMqMxX0qoGgbejkSRGBCd6wUuMuJAjfCr7erFgA9RlPS/QUse+w+6Wl11EC2AOSzW0+ejkj2XCwkCwgtyvFpMhGMpzZpOTxUnzJ8GsuCUUxVwWXMBJHsB9ZacgaRI6I3i3k47Q48BMTaXT5JJcB4ptPSKmQ+bEikSacMg7Uexk3kYzDFP30enw7nXj/fJyN/7yeetPru9n0Zjy7npjPaVzet1jvmCHMsXhZOM8bAXxihOsLjNaRBzfZM6MgZCv1MVAsKTT43NvqeiwFZikrNW0HxVS0q+0i+n3itqxWeQelEwuJF0r2tGr+jS3LxThkCRNzj8O96ds9VsEXFwhhgloU7NOSgsscNIBUDXSU49yn5XzkEDH3LesXyTk3q9eqeSkx4ZPtdiZMzuegbyZWceo9jwg8yFPSQxh7JR71UsD0kryz2Ooaf1ndYSxgC29zQ3WNp0RuGP3MIgjgHjL0jnyLs2v4AHZFC/LSE2A5/ZyfMI2FIeFm4Y8RxCFwp4zCAunNEs1zymFDTgJVUgn9GpU//cWiCPReCqINQ8pZDcLmdBCfUQScQYk6Ynk4ZfrXrySpcFspZUdnvm1T6hPqWEOd97bl+tS2htYAUexaVuCUMr8OphWlqgjmTRzguPyPUqnyA5RYpTgHb5Vz5SAZJbsaLEjQEsltZnwaaPaJoDkaWsUu3aP8ciPLbHiyq859oZ24a0A4QfANfKht6gUH+CPl8hGsurs3+ij4bx7KWOCqO+kjDCaM7Qrjt5zO39/OJ6kMyX48uyvOySG3l1LIGon1CbzRpbY/In1igSW64Ib+YDTyA+RQOrwYEseueOMWRiO2d+GJL4gvaVJvmz82Cidp0tsRztgBYM0ljwbY3R9zYTa6Yzb3PnzwcUGEB1BDeHKA09XscM4ZJsXcabO9dnSyze+uGU8vR8HAHg6DIbyBIONpn/jI7jsDNBpeuJeDSsbXoOyDqRqY+SkvI/261UBa3OBrNnVej/63lG1ElNLlqHMNF9D0plug7MxS4dS3ZKQeI0PjixQfbrbrjDsC9TB9Lb9RMT8ElL5246ei8qVa1JoLQPIHjO8g0S1rC2dn9zqrKCrZjbXz64z0Lwcj6jb7ER01+dEWTDvMs+9FDsyfpDUTm5qSQ/WfNKZRaxfxCglXZFJuL/b0P6cixT45Kc7bkeJ27rmKXGx9kr4G7Duqd2kTcsKipyEQT9Kyl0+kARMGnGkwauS/aRJs+GtDLQgwzKHXhvMNDaarie+pMXVkG33/UlxZb18rfTBs5K3Z+VW1im5O+7YmeIgGA7el0x5V39ZNgF7Ae/Y17uicSZpScG+hO27f6p6Npa4k2V1FHFjEThp1cyXrFnVjLXsp6u5Vat8vAw0ozrT+PPwP1lCWqAYgAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=2a9c0736354d13107f4499a631a6f2f2^sys_idNOT IN6fbd330f584513107f449b8d38257b29,20b157be354d13107f4499a631a6f20f,0b825332358d13107f4499a631a6f252,aa30d7fa354d13107f4499a631a6f2b8,3101df3e354d13107f4499a631a6f2c9"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Run script include on FDIH engine.">66ecf09053241210aec2ddeeff7b12d8</action_type>
+        <action_type_parent display_value="Run script include on FDIH engine.">8c2334d453e01210aec2ddeeff7b1229</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">2a9c0736354d13107f4499a631a6f2f2</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id>ab1f9d1f-7cd3-4354-8320-893696f07fd4</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 04:36:37</sys_created_on>
+        <sys_id>6fbd330f584513107f449b8d38257b29</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 04:36:37</sys_updated_on>
+        <ui_id>aabf7e20-d108-4b41-a911-7e8030221b7c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/41RTU/jMBT8Lz6nUVIKKb2thJB2tVAJdrkgFL3Yz+1bOY5x7EIX8d/3OU3ahRM3z7yvmfHjmyAlVgIvUOrisjg/my/KeVkAyrlSiFpXTTlXUmTCQovcSdbFwHAHJibMT0W9M7B/ODFyS0Z5tGL1+JQJB55nA3qxevtUCnuHtYEGDQ/+uF/f8vBXBU1jk6JPAtNqhn/6zjLqvEr3y0zga0CrkI9oMD1mogWrIHR+f2Q8glpbcyK2ZMPBWQuvPf3lxYuiKFKnRjYjR99HWI+ZTHF0JHHtArGWgQnQmCmrzsTW3h7EpzRRQzThvzRjz/vQJdVJxqhJ32+7l7vp4DXZweBYNJ0Ec0QQgqcmBuzTD0T6xdH8/Bg6Gmx5e92Cc2Q3tfPdjoaNLLDNN4ZBrk33wkp62tgcZHKTc3KQXzN/NdAP4ClZu+E1PJyNx07/EOm3peeI39MnLy5VcVEsz2e41DBbSFCzpS6bmcZKVgAV1yvxPsRaP8dk6BDQGEV9SJMbeunJhW8saYej6/enf8WMro/cAgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=6fbd330f584513107f449b8d38257b29"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="DocIntel - Process a Document Task">1ca82b5feb702110f2549bf12a522896</action_type>
+        <action_type_parent display_value="DocIntel - Process a Document Task">5fe85713eb702110f2549bf12a522824</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">2a9c0736354d13107f4499a631a6f2f2</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>ab1f9d1f-7cd3-4354-8320-893696f07fd4</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:45:42</sys_created_on>
+        <sys_id>20b157be354d13107f4499a631a6f20f</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 17:09:23</sys_updated_on>
+        <ui_id>268e3858-ac2a-4ec0-8d6a-5479e9adda4c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/41SwW7bMAz9lUJn27Adp3FyGxAUKLCtwJb10hUGLVGJMFlyZTmtF+TfR9leEKw97KhH8vG9Rz2dmBJsw3iJHDBPsS6yPMtSmS+LdS2zHJZ5TjUWMQMNUqeH7ldFMxE7gu4DcjqJcrHAMpNxLiXGxVLcxsCzVZwugZfpasFv5TqZB89nGhWqazUMjzMDIfygtHBo2ObpOWItONrm0bHN6Z+SH1qsNNSoafAbSqQKR2L4Xx9/Z3ek5+Z++5GzsIMAd8VunQhqsojhm0cjkLZJ0B1GrAEjwFs3sI13PQEOQTwYPVw6Dsr4yWYDb536TeSLPLri37Bu6CqhqqCBXVWqOSnq2FreN2j8zW7q4QerOD60XlkzkXuo9XsubnXfmK+Tx5A9Sui1v8q+72gPtsFV0DmLlt8P9vUS8J0yYwBzUVsO+vIC752qe49duFevdu/zm8DPH9wNNQZbVQNtq8y+ap09qnEXSW+SvaZHIrV9JY2d2psEeLCcUOaQ3BG+HeFHcCr4/0I0NBw2/jDqpcf78C+WnBdlmco4XUmIC17IuCy4iFGAlLJYFzUX7DwGX730wdr0HSgsZdS4j0MLtdLKDz/7NF0IYXkVNFT0IRxpsm4Md46xmo5ClB13qvWfSPQR58TOz38AzTqX6XgDAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=20b157be354d13107f4499a631a6f20f"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Retrieve Extracted Values">be5ce26253730110f9a4ddeeff7b125b</action_type>
+        <action_type_parent display_value="Retrieve Extracted Values">49bbe22253730110f9a4ddeeff7b12d7</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">2a9c0736354d13107f4499a631a6f2f2</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>ab1f9d1f-7cd3-4354-8320-893696f07fd4</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:49:25</sys_created_on>
+        <sys_id>0b825332358d13107f4499a631a6f252</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 17:09:23</sys_updated_on>
+        <ui_id>eed69a08-bee0-4617-b80d-b050a9adb588</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/41SW2vbMBT+K0PPtvE1if02KIXBtsLW9aUUcywdJWKy5Mpy2izkv+8odkO67WGP5/bdpMcjU4I1bF1kxUaWaVWkaZZlqayhFAJRynWX5XXOImagR9r0MP6kag96CuXxKDZFgZtMxrmUGJeVWMXAs3WcVsA36brgK1kn4apV4nSiU6HGQcPhYUGgDt8pLRwa1jw+RWwAR1QeHWuOf4z8YcBWQ4eaDr+hRJpwJIT/NfF2ez+7eO8poFPlrnCtE0FHFjF89WgEEo8EPWLEejACvHUH1ng3UcMhiDujD5eNnTJ+NtjD66h+EXiRR1f4DWXRLuSXbrvkQ9Mby6cejf+wyOU7qzjeDV5ZMwN76PR7HG711Juvs7GQNkqYtL9KexqJA4fgJuhbxMrvO/tyifRWmbPxZagtB32pwHunusnjGF5oUvd/5zY3P//jpVBjsNT2MAzKbNvB2b06c5H0PtlqKhKp7QtpHNXWJMCD3YSyhuSW+jfn9gM4Fbx/IRg6Dow/jHqe8FP4CSXnsl51eVxmgv5kx7u4Lqo6rhDos0ro+ArY6Rx6+zwFa3NUSyjtHC8tjNypwX8kCXtc/J+efgOzAw4tNQMAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=0b825332358d13107f4499a631a6f252"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Get Attachments on Record">082e70db0f4273003788001ea8767e02</action_type>
+        <action_type_parent display_value="Get Attachments on Record">31de959973c93300a3942ea3c4f6a774</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">2a9c0736354d13107f4499a631a6f2f2</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:39:17</sys_created_on>
+        <sys_id>aa30d7fa354d13107f4499a631a6f2b8</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 17:09:23</sys_updated_on>
+        <ui_id>562863b9-e1b7-4b7c-b31f-e1e6e59c543c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/81TTWvjMBD9K0FnY5ykrENuZUNgYbeFdumlFDORxolAlrz6SJsN+e878lc+aEsOe+jNetLMvPfm+XnPpGBzls0mmGdilZU3k3yaZdN8NsuyMcIs/5ZjNmUJ01AhvSylwqL5TtgWVIgYfQrpagW7pyPCN1IJi5rNn18SVoOlGo+WzfcXV35XY6FghYoKH72Vek3l19LqC5fEa3TX8nqHahxCkOvbGysil3HC8M2jFkjjSlAOE1aBFuCN3Q2IRRD3Wh2BjdS+VVnBm5N/qTXxyuLLEkkY7zwYjkXnT2+NkRzvay+NbhEPK9X7ZlSo9F0rITqLJQTlT5wNjvphHVlHGh2n8nFjXh/6gUupG4HdpTIc1HACTzasgkcXtxHk7wtzWuTn5UpQYUUTiwrqmpCitmYrmylEukrXig5pqcwrsXNyrVPgUWFKbkK6JHzRwE9gZZT7i9pQ8aGxqfgTIsFWcCetaN2hB45bWftbarfFTsUh6aLLbz7NyOyYB2eCpVVY5LT9k/ju999pwx5FMU55sOSfPxz+Y6YXhodo3OjHog/2FaSHP6JhPXroWX8gpgu46GYVUhxTPvk85d6GK0M+nZxH3O1cQWECvokzPwj87emDLxr9c9vO8z84/7Xy//IPL/ZDbLwFAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=aa30d7fa354d13107f4499a631a6f2b8"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="DocIntel - Create a Document Task">dc85af9beb702110f2549bf12a5228d6</action_type>
+        <action_type_parent display_value="DocIntel - Create a Document Task">bea253dbeb302110f2549bf12a522840</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">2a9c0736354d13107f4499a631a6f2f2</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>ab1f9d1f-7cd3-4354-8320-893696f07fd4</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:42:46</sys_created_on>
+        <sys_id>3101df3e354d13107f4499a631a6f2c9</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 04:31:51</sys_updated_on>
+        <ui_id>d833e81f-2ffe-45d6-ac17-05ac8073c6f9</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=3101df3e354d13107f4499a631a6f2c9"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=2a9c0736354d13107f4499a631a6f2f2"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=2a9c0736354d13107f4499a631a6f2f2^sys_idNOT INcbd09b3e354d13107f4499a631a6f24b"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">ae2967fe350153107f4499a631a6f2b9</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">2a9c0736354d13107f4499a631a6f2f2</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:42:03</sys_created_on>
+        <sys_id>cbd09b3e354d13107f4499a631a6f24b</sys_id>
+        <sys_mod_count>16</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 04:36:37</sys_updated_on>
+        <ui_id>ab1f9d1f-7cd3-4354-8320-893696f07fd4</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6VSTW/bMAz9Lzonhj8St86twFCgh61AV/QyFIYs0YkwWdIkOaln+L+PjB1v6HUnm4/k43siR2b76PoYXu1DCOpo2OHH+4YpQxj+j8zwDtiBqQhdYBt25rqneBz3ZX5fFk21hay52+6aO7FtiqzFEErYV2K/K0TiuMf+CH6asFmq4DQf3v6HQ5yUlh4WoWuOHcZPqTg4qDVvQOOoFxDWSzKgJIZZJdsqSytR5GWRp2l+v8saFJLlsuAgS6y7dT4txj+9A7Fj6Fde/JCKPN0w+IhgJOCglusAG9ZxI3m0fmCH6HsEPHD5bPSwVpyUiUjHqPYjqN/InaUpFbaAjgTMyTWsl6ecYXGySsCzi8qaGYm80UuPsLrvzLdZPi0BWt7reFsCIn1APnCkmVQsktrvJ3t5uQ18VObqb0lqK7heIx6jV00fIdAaQEOHRHXHnVPmWDtvz+rajFq65KgxSFptLziUTi7hgoQn+EQ8eUT8yxV+416Ri69Ig83T1X39q6e5s49FcT2bxoIgvHLxAenOsIib3ulmZ6YwH4YEoQIOfCXs6XbplBhwyUr8C12s/0lS/2LTHxDIb9YzAwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=2a9c0736354d13107f4499a631a6f2f2^sys_idNOT IN66d33bf2358153107f4499a631a6f2a1"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>2a9c0736354d13107f4499a631a6f2f2</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{562863b9-e1b7-4b7c-b31f-e1e6e59c543c.parameter}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 09:14:55</sys_created_on>
+        <sys_id>66d33bf2358153107f4499a631a6f2a1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 09:14:55</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>1cdb8666-9d13-4b1e-a89a-aec6900631b0</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=2a9c0736354d13107f4499a631a6f2f2"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_2a9c0736354d13107f4499a631a6f2f2</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:23:52</sys_created_on>
+        <sys_id>30bcc736354d13107f4499a631a6f296</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 06:23:52</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_2a9c0736354d13107f4499a631a6f2f2</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:23:52</sys_created_on>
+        <sys_id>f8bcc736354d13107f4499a631a6f2c6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 06:23:52</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_2a9c0736354d13107f4499a631a6f2f2"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_2a9c0736354d13107f4499a631a6f2f2"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>Extract driving licence details from uploaded Claim Documents</description>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>process_driving_licence_document</internal_name>
+        <label_cache>[{"name":"eed69a08-bee0-4617-b80d-b050a9adb588.result","label":"5 - Retrieve Extracted Values➛Result","reference_display":"Result","type":"json","base_type":"json","usedInstances":{"f7b53e9c-4631-462b-99e8-b2c2bb99e34e":["verification_notes"]},"attributes":{"uiType":"json","uiTypeLabel":"JSON","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiUniqueId":"be0e0bed-a81b-4f9e-a350-b710e542508c"}},{"name":"Created_1.current.sys_id","label":"Trigger - Record Created➛Claim Documents Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_snc_motor_clai_0_claim_documents","column_name":"sys_id","usedInstances":{"83daf286-ef8c-4326-98c3-86fcb8c575f2":["source_record_id"],"d833e81f-2ffe-45d6-ac17-05ac8073c6f9":["source_record_id"]}},{"name":"Created_1.current","label":"Trigger - Record Created➛Claim Documents Record","reference":"x_snc_motor_clai_0_claim_documents","reference_display":"Claim Documents","type":"reference","base_type":"reference","usedInstances":{"aad71917-845c-4d0d-b0ee-00925daaa082":["source_record"],"562863b9-e1b7-4b7c-b31f-e1e6e59c543c":["source_record"],"f7b53e9c-4631-462b-99e8-b2c2bb99e34e":["record"]},"attributes":{}},{"name":"562863b9-e1b7-4b7c-b31f-e1e6e59c543c.parameter","label":"1 - Get Attachments on Record➛Attachment Records","reference":"sys_attachment","reference_display":"Attachment","type":"records","base_type":"records","usedInstances":{"ab1f9d1f-7cd3-4354-8320-893696f07fd4":["items"]},"attributes":{"uiType":"records","uiTypeLabel":"Records","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"ab1f9d1f-7cd3-4354-8320-893696f07fd4.item","label":"2 - For Each➛Attachment Record","reference":"sys_attachment","reference_display":"Attachment","type":"reference","base_type":"reference","usedInstances":{"d833e81f-2ffe-45d6-ac17-05ac8073c6f9":[null]},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"d833e81f-2ffe-45d6-ac17-05ac8073c6f9.task_id","label":"3 - DocIntel - Create a Document Task➛Task ID","reference_display":"Task ID","type":"string","base_type":"string","usedInstances":{"268e3858-ac2a-4ec0-8d6a-5479e9adda4c":["task_id"],"eed69a08-bee0-4617-b80d-b050a9adb588":["task"]},"attributes":{"uiType":"string","uiTypeLabel":"String","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","pwd2droppable":"true","uiUniqueId":"a7335496-1038-4dd2-8efb-a38349d0513f"}}]</label_cache>
+        <master>true</master>
+        <name>Process Driving Licence Document</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="Process Driving Licence Document">2a9c0736354d13107f4499a631a6f2f2</parent_flow>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:34</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>d75d2bf6354153107f4499a631a6f260</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 12:56:19</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=d75d2bf6354153107f4499a631a6f260"/>
+    <sys_variable_value action="delete_multiple" query="document_key=d75d2bf6354153107f4499a631a6f260"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=d75d2bf6354153107f4499a631a6f260"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=d75d2bf6354153107f4499a631a6f260^sys_idNOT IN9b5d2bf6354153107f4499a631a6f261"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>d75d2bf6354153107f4499a631a6f260</id>
+        <name>Process Driving Licence Document</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:34</sys_created_on>
+        <sys_id>9b5d2bf6354153107f4499a631a6f261</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 08:46:34</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=9b5d2bf6354153107f4499a631a6f261"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=d75d2bf6354153107f4499a631a6f260^sys_idNOT IN175d2bf6354153107f4499a631a6f263,5b5d2bf6354153107f4499a631a6f279"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Process Driving Licence Document">d75d2bf6354153107f4499a631a6f260</model>
+        <model_id>d75d2bf6354153107f4499a631a6f260</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_d75d2bf6354153107f4499a631a6f260</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:34</sys_created_on>
+        <sys_id>175d2bf6354153107f4499a631a6f263</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 12:56:19</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=175d2bf6354153107f4499a631a6f263"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Process Driving Licence Document">d75d2bf6354153107f4499a631a6f260</model>
+        <model_id>d75d2bf6354153107f4499a631a6f260</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_d75d2bf6354153107f4499a631a6f260</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:35</sys_created_on>
+        <sys_id>5b5d2bf6354153107f4499a631a6f279</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 12:56:19</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=5b5d2bf6354153107f4499a631a6f279"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=d75d2bf6354153107f4499a631a6f260"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d75d2bf6354153107f4499a631a6f260"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=d75d2bf6354153107f4499a631a6f260^sys_idNOT IN535d2bf6354153107f4499a631a6f292"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">d75d2bf6354153107f4499a631a6f260</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:35</sys_created_on>
+        <sys_id>535d2bf6354153107f4499a631a6f292</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 08:46:35</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VYXW/iOBT9K1GediVGygeU0rdZ6GgrzU4lyuw+dKvIiW2w1thM4qRlRv3ve50PCPmg0NAZ+tIK29jnHp977jX3P0yOfMLNK3OGfE7MnsmEIqFAfLZeERhWetgTaKnnlkhgpGS4Nq9UGJOeSUO5nJHliiMFiyniEQzKEJPQvLJ7ZoJ4TO7W0Q2GneD76Tb5nmY+DZ+fvEgE3lLCzl7AEfOs9N/SwzKIl0SoCBZjFsEx67/z74z1AmNSWhAsGMchEebV/UPPXKEQDlMayI/KFNNoAhqgkUOswLVdx7Es57Jv+xeubzvYRcSyYMMqMxX0qoGgbejkSRGBCd6wUuMuJAjfCr7erFgA9RlPS/QUse+w+6Wl11EC2AOSzW0+ejkj2XCwkCwgtyvFpMhGMpzZpOTxUnzJ8GsuCUUxVwWXMBJHsB9ZacgaRI6I3i3k47Q48BMTaXT5JJcB4ptPSKmQ+bEikSacMg7Uexk3kYzDFP30enw7nXj/fJyN/7yeetPru9n0Zjy7npjPaVzet1jvmCHMsXhZOM8bAXxihOsLjNaRBzfZM6MgZCv1MVAsKTT43NvqeiwFZikrNW0HxVS0q+0i+n3itqxWeQelEwuJF0r2tGr+jS3LxThkCRNzj8O96ds9VsEXFwhhgloU7NOSgsscNIBUDXSU49yn5XzkEDH3LesXyTk3q9eqeSkx4ZPtdiZMzuegbyZWceo9jwg8yFPSQxh7JR71UsD0kryz2Ooaf1ndYSxgC29zQ3WNp0RuGP3MIgjgHjL0jnyLs2v4AHZFC/LSE2A5/ZyfMI2FIeFm4Y8RxCFwp4zCAunNEs1zymFDTgJVUgn9GpU//cWiCPReCqINQ8pZDcLmdBCfUQScQYk6Ynk4ZfrXrySpcFspZUdnvm1T6hPqWEOd97bl+tS2htYAUexaVuCUMr8OphWlqgjmTRzguPyPUqnyA5RYpTgHb5Vz5SAZJbsaLEjQEsltZnwaaPaJoDkaWsUu3aP8ciPLbHiyq859oZ24a0A4QfANfKht6gUH+CPl8hGsurs3+ij4bx7KWOCqO+kjDCaM7Qrjt5zO39/OJ6kMyX48uyvOySG3l1LIGon1CbzRpbY/In1igSW64Ib+YDTyA+RQOrwYEseueOMWRiO2d+GJL4gvaVJvmz82Cidp0tsRztgBYM0ljwbY3R9zYTa6Yzb3PnzwcUGEB1BDeHKA09XscM4ZJsXcabO9dnSyze+uGU8vR8HAHg6DIbyBIONpn/jI7jsDNBpeuJeDSsbXoOyDqRqY+SkvI/261UBa3OBrNnVej/63lG1ElNLlqHMNF9D0plug7MxS4dS3ZKQeI0PjixQfbrbrjDsC9TB9Lb9RMT8ElL5246ei8qVa1JoLQPIHjO8g0S1rC2dn9zqrKCrZjbXz64z0Lwcj6jb7ER01+dEWTDvMs+9FDsyfpDUTm5qSQ/WfNKZRaxfxCglXZFJuL/b0P6cixT45Kc7bkeJ27rmKXGx9kr4G7Duqd2kTcsKipyEQT9Kyl0+kARMGnGkwauS/aRJs+GtDLQgwzKHXhvMNDaarie+pMXVkG33/UlxZb18rfTBs5K3Z+VW1im5O+7YmeIgGA7el0x5V39ZNgF7Ae/Y17uicSZpScG+hO27f6p6Npa4k2V1FHFjEThp1cyXrFnVjLXsp6u5Vat8vAw0ozrT+PPwP1lCWqAYgAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=d75d2bf6354153107f4499a631a6f260^sys_idNOT IN975d2bf6354153107f4499a631a6f28c,9b5d2bf6354153107f4499a631a6f28d,1f5d2bf6354153107f4499a631a6f28e,9f5d2bf6354153107f4499a631a6f28f,1f5d2bf6354153107f4499a631a6f290"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Get Attachments on Record">082e70db0f4273003788001ea8767e02</action_type>
+        <action_type_parent display_value="Get Attachments on Record">31de959973c93300a3942ea3c4f6a774</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>082e70db0f4273003788001ea8767e02</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">d75d2bf6354153107f4499a631a6f260</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:35</sys_created_on>
+        <sys_id>975d2bf6354153107f4499a631a6f28c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 08:46:35</sys_updated_on>
+        <ui_id>562863b9-e1b7-4b7c-b31f-e1e6e59c543c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/9VUTY/aMBD9K8jnKAqwKojbCoRUqd2Vlmovq1U02BOw5DipP9iliP/ecWLCx5YVhx7aW/w843nzZl5edkwKNmHZeICjTCyz4m4wGmbZcDQeZ1kfYTz6MsJsyBKmoUSKLKTCvPlO2AaUDxh9CmlrBdvnI8LXUgmDmk1eXhNWg6Ech4ZNdhdXtxJQsERFoXNi0HtoGfyBlNvWAbLOSL2K528xdXEAKyMClX7C8N2hFkgcClAWE1aCFuAqs+0QgyAetToCa6ld22QJ71b+onpENguRBVJfPErQHfMoTwsXM3BAVDx33nRqVZKjbRURWIBXbnqKtQGPtZOVblMcLNUhu1K+1A+tGKx74GQa3hIJrEOrgXtspFisq7enA8u51I0q8VJVHFR3AkfaLb0LfHbMyx8XMrfIB6FRYUkV8xLqmpC8NtVGNlWIdJmuFB3SQlVvxM7KlU6Bhw5TGgGkc8JnDfwMRoZ2v9MzlLxPmN3aqQJrj02T2vlPHyi3EsRm81avkMKNrN09Fdhg7GufRAPwu0/3b3zcNVt5QxM1yGmJTkyw201pURyKvJ9yb0hRt9//BWfcwOzgjEVDrfd0oHaFcXSIqLhvZiPFhU1m8ab3dXb0yuBzr9A632iV4eDcKDTJnLYL+DrUvGKb+9OA/9JAxQLB8PVcohIXv6wr3jof0LnBuhn/6wZ7/Q0Y282MYwYAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=975d2bf6354153107f4499a631a6f28c"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="DocIntel - Create a Document Task">dc85af9beb702110f2549bf12a5228d6</action_type>
+        <action_type_parent display_value="DocIntel - Create a Document Task">bea253dbeb302110f2549bf12a522840</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>dc85af9beb702110f2549bf12a5228d6</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">d75d2bf6354153107f4499a631a6f260</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>ab1f9d1f-7cd3-4354-8320-893696f07fd4</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:35</sys_created_on>
+        <sys_id>9b5d2bf6354153107f4499a631a6f28d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 08:46:35</sys_updated_on>
+        <ui_id>d833e81f-2ffe-45d6-ac17-05ac8073c6f9</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=9b5d2bf6354153107f4499a631a6f28d"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="DocIntel - Process a Document Task">1ca82b5feb702110f2549bf12a522896</action_type>
+        <action_type_parent display_value="DocIntel - Process a Document Task">5fe85713eb702110f2549bf12a522824</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>1ca82b5feb702110f2549bf12a522896</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">d75d2bf6354153107f4499a631a6f260</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>ab1f9d1f-7cd3-4354-8320-893696f07fd4</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:35</sys_created_on>
+        <sys_id>1f5d2bf6354153107f4499a631a6f28e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 08:46:35</sys_updated_on>
+        <ui_id>268e3858-ac2a-4ec0-8d6a-5479e9adda4c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/42SQW+bQBCF/0q0Z0CAcUx8q2JZitQ2UuPmkkRo2J21V10WsixOqOX/3llALmpy6JE3MzvvfcPTiSnB1oznyAHTGMssSZMklukyuyllksIyTanGAmagQup00P4qaCZgR9CdV04nkS8WmCcyTKXEMFuK6xB4sgrjJfA8Xi34tbyJpsHzmUaFahsN/eP0Ain8oLSwaNj66SVgDVja5tCy9emf0v/a1VCiptYdrb2623wWwPWNFyxKpOc5TtLXafLHTK+t8GaSgOG7QyOQXEjQLQasAiPA1bZna2c7EiyCuDe6v3QclHFjygreW/Wbli7SYLZ3zdq+LYQqvDc2qxQTKOrY1Lyr0Lir3dgjN+DggTZy19kLxFpxbEdQAiV02t3OtbHhvnGqNuOIg1J/NMBr3VXm+wiMXd6a3atryRw2HoUPNyWVD4f67cJtq8xAbSrqmoOetSJYftgq1P6iU9BiOFLAwDmrys554yfWqd3HU43iZ8dCjZ5UUUHTKLMvGlsf1eCEglXRXtNHJHX9RglatTcRcA8kojNCtCV9M8iPYJWn842eoWG/8adRrx3eecNLzrM8j2UYrySEGc9kmGdchChASpndZCUX7Bx4sLca2vYvTApRvHYexfgvElxl1OCAQwOl0sr1z10cL4SoeeFdFfTXWXJZ2+EYE/ZiPKJfwq1q3BeKccSJ8PnlD1wPJrncAwAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=1f5d2bf6354153107f4499a631a6f28e"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Retrieve Extracted Values">be5ce26253730110f9a4ddeeff7b125b</action_type>
+        <action_type_parent display_value="Retrieve Extracted Values">49bbe22253730110f9a4ddeeff7b12d7</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>be5ce26253730110f9a4ddeeff7b125b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">d75d2bf6354153107f4499a631a6f260</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>ab1f9d1f-7cd3-4354-8320-893696f07fd4</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:35</sys_created_on>
+        <sys_id>9f5d2bf6354153107f4499a631a6f28f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 08:46:35</sys_updated_on>
+        <ui_id>eed69a08-bee0-4617-b80d-b050a9adb588</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/41SS2/bMAz+K4POtmHHeTm3oUGAAdsKrF0vRWHQEpUIk2VXj7ZZkP8+yjaydNthR34i+T2oxxNTgm3YqizKtZznizLPi6LIZQVzIRClXDXFrJqxhBlokTo9uB9UvYAOsTydxLoscV3IdCYlpvOFWKbAi1WaL4Cv81XJl7LK4lStxPlMo0K5XsPxYdpACD8oLSwatnl8SlgPlqg8WrY5/fH0v1o1NKip9X4U+166P/axsiiRFnOcoM/TzLcrvLMiyigShm8ejUDil6AdJqwFI8B39sg23gYCLIK4Nfp46Tgo40d/Lbw59ZNIy1lyxbuhKOpJ1AWtp3joddvx0KLxHyYbcgse7oiN+2Av0XWKoxvjESghaH9zjY0Nt71XnRlHPDT6PTnvdGjN1zEldtlzdaHgSBj2MYJoanIo7w7d6yWvnTJDWtOj7jjoq1YEyw87hVoM3IPJerhMwsB7q5rgo+gTC+r+7xON4L+OhBpjSnULfa/Mvu5t96IGJWSszfaaikzq7pUcOLU3GfAYRkbng2xH+HaAH8CqmMwXWkPDkfG7Uc8BP0XBc85ltWxm6bwQ9Msb3qRVuajSBQJ9fwkNXwI7J8wd3Y0G536HSSbq5xCjGKOdQqzHc8QRblXvP5KoF5zyOj/9AkiPgMyZAwAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=9f5d2bf6354153107f4499a631a6f28f"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">d75d2bf6354153107f4499a631a6f260</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id>ab1f9d1f-7cd3-4354-8320-893696f07fd4</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:35</sys_created_on>
+        <sys_id>1f5d2bf6354153107f4499a631a6f290</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 08:46:35</sys_updated_on>
+        <ui_id>f7b53e9c-4631-462b-99e8-b2c2bb99e34e</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVy07jMBT9lcrrNnL6mrY71AppJAYkGLFhkHVj34Il5zG2U+hE/fe5SZwSAWJAYoOmm8r3lXNO7olvKqYVW7EpKh4v47mcxJPJmPPxYhon80kSj9UEEGM2ZBmkSJUWZW4VnXdgyjpQVWuL4FGJOJKltZj5w4HySrvCwP46lFFE3mujKM9WN7dDVoCliR4tW1XPUu+FZCBBQ6WXHabnGP2+qM8ql2VKuITugmehcxMyg+8bylBTDSfmQ4aPHjOFBGQLxuGQpZAp8Lnds5W3JQWItLrIzP5Yca8z3xJN4dHpP/TkKa/rtkjMZBDheBRBoDa83YCHK5osfWmPeuVaoms1UbiF0vh1P9YWXBRe51nb4iExXXduyjQ7bxVhxwG991E6AoFFzbNG3tLaXt3nD5cdyFOdNZIEiiaXYI4n8N7qpPQ1nIqhwUbjFIpCZ3eisPlON80EJY3uDB2irckf6JlO32URyBp3RKpCdErxTRO+BqtrEj9oDDUfhszt3dqAc09USEPxu6yRtMQCBdGo0Eggmk2om6XVhT+hR+0wAD8Mw9Ins7c2TC6fFqo382nxH4XLpEhzWgohDWjBm79UdOvmXrpgXRcMNr2Cj5niHZA7U/xsVuF1CsEXL2Jn/d7BeZsIrph9misWX8kVgcaXt8W/zMDHb35ue5vU7L/rGWGHVm+1hBq3yHIi/qvkfKKqClHNl8AXowSRj6bz+NsoWXA1SviMwxJUMlssIouO3sBrd8bnDf6Yy96hReeyU41GuVfE6SyGKTHyKFqxntksJAfXIXm8gD7Na/GcN78v5Lj/5h66/QswJWqAfgkAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=1f5d2bf6354153107f4499a631a6f290"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=d75d2bf6354153107f4499a631a6f260"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=d75d2bf6354153107f4499a631a6f260^sys_idNOT INdb5d2bf6354153107f4499a631a6f28a"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">ae2967fe350153107f4499a631a6f2b9</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Process Driving Licence Document">d75d2bf6354153107f4499a631a6f260</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:35</sys_created_on>
+        <sys_id>db5d2bf6354153107f4499a631a6f28a</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 12:56:19</sys_updated_on>
+        <ui_id>ab1f9d1f-7cd3-4354-8320-893696f07fd4</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6VTy27bMBD8F55tQQ/biX0LEgQI0DZAEuRSBMaKXNlEKVLlw44q6N+7tB4Jcs3J3tnd2Zkx3TETfBO8ezE3zsmDZrvfbwsmdcToe8c01Mh2THqsHVuwE6gQ665bb/LrTVFul5iVV8tVecWXZZFVVOIG11u+XhU8acDSvkfb97QspGsUtK/f4eBHqYTFUejcY7vuS0sKOpFtRbXN0i0v8k2Rp2l+vcpKupjlogAUGyJUUKKi0YfR4RfDvm1iaZEbKybgx7jzNKP0EUXk6YLhu0ctkM5XoBwuWA1agDe2ZTtvAwEWQTxq1c4TR6k90bE4++7kP7qYpWkcrJAMcRyac7kfkxzg6g48PBM198GOo/xoJEc3RCGwgqD87WdsGHhsvDR6WPFQqmnbqFDrX0MSbCaYfjhCgiMR2ESjUfroo3o+mvPTpPJe6ksoY1MZDmquwHsry+Cjno6hwpqI9jU0jdSHfWPNSV6WSUudHBQVSaXMmY7GZ5oAj8ITyhWSe8LvLvArWBld/CQaWu4XzLXuVoFzH14oxP3fEJUMzkYP+yGGuMKtbPwNHTjhKLd/iy9/4J4z5dKRhJeIPUz/l9ho6QVJ/hk6G/sniv/A+v9N6n89eQMAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=d75d2bf6354153107f4499a631a6f260^sys_idNOT INe186e847350d53107f4499a631a6f2b1"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>d75d2bf6354153107f4499a631a6f260</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{562863b9-e1b7-4b7c-b31f-e1e6e59c543c.parameter}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 12:56:19</sys_created_on>
+        <sys_id>e186e847350d53107f4499a631a6f2b1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 12:56:19</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>1cdb8666-9d13-4b1e-a89a-aec6900631b0</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=d75d2bf6354153107f4499a631a6f260"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_d75d2bf6354153107f4499a631a6f260</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:35</sys_created_on>
+        <sys_id>575d2bf6354153107f4499a631a6f280</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 08:46:35</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_d75d2bf6354153107f4499a631a6f260</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:34</sys_created_on>
+        <sys_id>935d2bf6354153107f4499a631a6f275</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 08:46:34</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_d75d2bf6354153107f4499a631a6f260"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_d75d2bf6354153107f4499a631a6f260"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>2a9c0736354d13107f4499a631a6f2f2</sys_id>
+        <latest_snapshot>d75d2bf6354153107f4499a631a6f260</latest_snapshot>
+        <compiler_build>glide-australia-02-11-2026__patch3-hotfix1-06-18-2026_06-19-2026_0938.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=2a9c0736354d13107f4499a631a6f2f2^sys_idNOT INef5d2bf6354153107f4499a631a6f2be"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.OncePerRecord</binding_strategy>
+        <plan>{"@class":"com.snc.process_flow.engine.serialization.plan_data.ChunkingPlanData","chunk_data":{"table":"sys_flow_trigger_plan","id":"ef5d2bf6354153107f4499a631a6f2be","name":"plan","plan_signature":null},"plan_data":"CHUNKING_PLAN"}</plan>
+        <plan_id>2a9c0736354d13107f4499a631a6f2f2</plan_id>
+        <snapshot>8ae6a887350d53107f4499a631a6f286</snapshot>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 08:46:36</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>ef5d2bf6354153107f4499a631a6f2be</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 12:56:20</sys_updated_on>
+        <trigger display_value="">fd86e847350d53107f4499a631a6f2f6</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=2a9c0736354d13107f4499a631a6f2f2"/>
+</record_update>

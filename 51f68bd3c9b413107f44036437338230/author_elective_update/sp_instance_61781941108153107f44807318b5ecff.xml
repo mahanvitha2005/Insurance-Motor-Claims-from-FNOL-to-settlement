@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="DELETE">
+        <active>true</active>
+        <advanced_placeholder_dimensions>false</advanced_placeholder_dimensions>
+        <async_load>false</async_load>
+        <async_load_device_type>desktop,tablet,mobile</async_load_device_type>
+        <async_load_trigger>viewport</async_load_trigger>
+        <class_name/>
+        <color>default</color>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>1</order>
+        <placeholder_dimensions>{&#13;	"mobile": {&#13;		"height": "250px",&#13;		"width": "100%"&#13;	},&#13;	"desktop": {&#13;		"height": "250px",&#13;		"width": "100%"&#13;	},&#13;	"tablet": {&#13;		"height": "250px",&#13;		"width": "100%"&#13;	}&#13;}</placeholder_dimensions>
+        <placeholder_dimensions_script><![CDATA[function evaluateConfig(options) { return {	"mobile": {		"height": "250px",		"width": "100%"	},	"desktop": {		"height": "250px",		"width": "100%"	},	"tablet": {		"height": "250px",		"width": "100%"	}}; }]]></placeholder_dimensions_script>
+        <placeholder_template>&lt;!-- 
+	AngularJS template with configurable options.
+	Use the `options` object to control dynamic behavior.
+	Example: Display an element when max row count is 10:
+	&lt;div ng-if="options.maxRowCount === 10"&gt;&lt;/div&gt;
+	The `skeleton-container` class is used for loading placeholders.
+--&gt;
+	&lt;div class="skeleton-container"&gt;
+	&lt;!-- Header Skeleton --&gt;
+	&lt;div class="skeleton-box skeleton-header"&gt;&lt;/div&gt;
+	&lt;!-- Body Skeleton --&gt;
+	&lt;div class="skeleton-box skeleton-line"&gt;&lt;/div&gt;
+	&lt;div class="skeleton-box skeleton-line small"&gt;&lt;/div&gt;
+	&lt;div class="skeleton-box skeleton-line medium"&gt;&lt;/div&gt;
+&lt;/div&gt;</placeholder_template>
+        <preserve_placeholder_size>false</preserve_placeholder_size>
+        <roles/>
+        <short_description/>
+        <size>md</size>
+        <sp_column display_value="1">6192d141100153107f44807318b5ecdb</sp_column>
+        <sp_widget display_value="HTML">8679ef89cb21120000f8d856634c9c4f</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 11:26:40</sys_created_on>
+        <sys_id>61781941108153107f44807318b5ecff</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Track My Claim</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sp_instance_61781941108153107f44807318b5ecff</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 11:28:16</sys_updated_on>
+        <title>Track My Claim</title>
+        <url/>
+        <widget_parameters><![CDATA[{
+	"html": {
+		"value": "<h3 style=\"text-align: center;\">&nbsp;</h3>\r\n<h3 style=\"text-align: center;\">Track My Claim</h3>\r\n<p style=\"text-align: center;\">&nbsp;Check claim Progress</p>",
+		"displayValue": "<h3 style=\"text-align: center;\">&nbsp;</h3>\n<h3 style=\"text-align: center;\">Track My Claim</h3>\n<p style=\"text-align: center;\">&nbsp;Check claim Progress</p>"
+	}
+}]]></widget_parameters>
+    </sp_instance>
+    <sys_translated_text action="DELETE" query="documentkey=61781941108153107f44807318b5ecff"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</application>
+        <file_path/>
+        <instance_id>b105706197b0175007d2fd81c153afde</instance_id>
+        <instance_name>sya-nov-3729-0044</instance_name>
+        <name>sp_instance_61781941108153107f44807318b5ecff</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_instance"&gt;&lt;sp_instance action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;advanced_placeholder_dimensions&gt;false&lt;/advanced_placeholder_dimensions&gt;&lt;async_load&gt;false&lt;/async_load&gt;&lt;async_load_device_type&gt;desktop,tablet,mobile&lt;/async_load_device_type&gt;&lt;async_load_trigger&gt;viewport&lt;/async_load_trigger&gt;&lt;class_name/&gt;&lt;color&gt;default&lt;/color&gt;&lt;css/&gt;&lt;glyph/&gt;&lt;id/&gt;&lt;order&gt;1&lt;/order&gt;&lt;placeholder_dimensions&gt;{&amp;#13;	"mobile": {&amp;#13;		"height": "250px",&amp;#13;		"width": "100%"&amp;#13;	},&amp;#13;	"desktop": {&amp;#13;		"height": "250px",&amp;#13;		"width": "100%"&amp;#13;	},&amp;#13;	"tablet": {&amp;#13;		"height": "250px",&amp;#13;		"width": "100%"&amp;#13;	}&amp;#13;}&lt;/placeholder_dimensions&gt;&lt;placeholder_dimensions_script&gt;&lt;![CDATA[function evaluateConfig(options) { return {	"mobile": {		"height": "250px",		"width": "100%"	},	"desktop": {		"height": "250px",		"width": "100%"	},	"tablet": {		"height": "250px",		"width": "100%"	}}; }]]&gt;&lt;/placeholder_dimensions_script&gt;&lt;placeholder_template&gt;&amp;lt;!-- 
+	AngularJS template with configurable options.
+	Use the `options` object to control dynamic behavior.
+	Example: Display an element when max row count is 10:
+	&amp;lt;div ng-if="options.maxRowCount === 10"&amp;gt;&amp;lt;/div&amp;gt;
+	The `skeleton-container` class is used for loading placeholders.
+--&amp;gt;
+	&amp;lt;div class="skeleton-container"&amp;gt;
+	&amp;lt;!-- Header Skeleton --&amp;gt;
+	&amp;lt;div class="skeleton-box skeleton-header"&amp;gt;&amp;lt;/div&amp;gt;
+	&amp;lt;!-- Body Skeleton --&amp;gt;
+	&amp;lt;div class="skeleton-box skeleton-line"&amp;gt;&amp;lt;/div&amp;gt;
+	&amp;lt;div class="skeleton-box skeleton-line small"&amp;gt;&amp;lt;/div&amp;gt;
+	&amp;lt;div class="skeleton-box skeleton-line medium"&amp;gt;&amp;lt;/div&amp;gt;
+&amp;lt;/div&amp;gt;&lt;/placeholder_template&gt;&lt;preserve_placeholder_size&gt;false&lt;/preserve_placeholder_size&gt;&lt;roles/&gt;&lt;short_description/&gt;&lt;size&gt;md&lt;/size&gt;&lt;sp_column display_value="1"&gt;6192d141100153107f44807318b5ecdb&lt;/sp_column&gt;&lt;sp_widget display_value="HTML"&gt;8679ef89cb21120000f8d856634c9c4f&lt;/sp_widget&gt;&lt;sys_class_name&gt;sp_instance&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-07 11:26:40&lt;/sys_created_on&gt;&lt;sys_id&gt;61781941108153107f44807318b5ecff&lt;/sys_id&gt;&lt;sys_mod_count&gt;2&lt;/sys_mod_count&gt;&lt;sys_name&gt;Track My Claim&lt;/sys_name&gt;&lt;sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0"&gt;51f68bd3c9b413107f44036437338230&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Motor Claims Management"&gt;51f68bd3c9b413107f44036437338230&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_instance_61781941108153107f44807318b5ecff&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-07 11:28:16&lt;/sys_updated_on&gt;&lt;title&gt;Track My Claim&lt;/title&gt;&lt;url/&gt;&lt;widget_parameters&gt;&lt;![CDATA[{
+	"html": {
+		"value": "&lt;h3 style=\"text-align: center;\"&gt;&amp;nbsp;&lt;/h3&gt;\r\n&lt;h3 style=\"text-align: center;\"&gt;Track My Claim&lt;/h3&gt;\r\n&lt;p style=\"text-align: center;\"&gt;&amp;nbsp;Check claim Progress&lt;/p&gt;",
+		"displayValue": "&lt;h3 style=\"text-align: center;\"&gt;&amp;nbsp;&lt;/h3&gt;\n&lt;h3 style=\"text-align: center;\"&gt;Track My Claim&lt;/h3&gt;\n&lt;p style=\"text-align: center;\"&gt;&amp;nbsp;Check claim Progress&lt;/p&gt;"
+	}
+}]]&gt;&lt;/widget_parameters&gt;&lt;/sp_instance&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=61781941108153107f44807318b5ecff"/&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1509583113</payload_hash>
+        <record_name>Track My Claim</record_name>
+        <reverted_from/>
+        <source>51f68bd3c9b413107f44036437338233</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 11:28:16</sys_created_on>
+        <sys_id>c5d8d9c1108153107f44807318b5ecb4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a25042f9bd0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 11:28:16</sys_updated_on>
+        <type>Instance</type>
+        <update_guid>c9d8d9c1f0815310f61bed2f27550cb3</update_guid>
+        <update_guid_history>c9d8d9c1f0815310f61bed2f27550cb3:1509583113,31c8d9c1cc8153105d8b4884dd21c009:-770447119,3178594155815310dfa66191479b9601:2093328706</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Track My Claim">6ae8b632354913107f4499a631a6f21c</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 04:57:25</sys_created_on>
+        <sys_db_object display_value="" name="sp_instance">sp_instance</sys_db_object>
+        <sys_id>79074201c79044a5a3e0de10f03eff49</sys_id>
+        <sys_metadata>61781941108153107f44807318b5ecff</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Track My Claim</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_scope_delete display_value="">6f4671e526914e4f8e3409945a9427d9</sys_scope_delete>
+        <sys_update_name>sp_instance_61781941108153107f44807318b5ecff</sys_update_name>
+        <sys_update_version display_value="sp_instance_61781941108153107f44807318b5ecff">c5d8d9c1108153107f44807318b5ecb4</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 04:57:25</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

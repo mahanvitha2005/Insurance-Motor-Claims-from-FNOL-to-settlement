@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_view_config_element_attribute">
+    <sys_sg_view_config_element_attribute action="INSERT_OR_UPDATE">
+        <creation_method/>
+        <description>es-button-slot-3_TextValue</description>
+        <name display_value="TextValue">601f19c2b7321010df65f6efce11a925</name>
+        <sys_class_name>sys_sg_view_config_element_attribute</sys_class_name>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-13 09:44:10</sys_created_on>
+        <sys_id>3a8abf3235c153107f4499a631a6f294</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>601f19c2b7321010df65f6efce11a925</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_view_config_element_attribute_3a8abf3235c153107f4499a631a6f294</sys_update_name>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-13 09:44:10</sys_updated_on>
+        <translated_value>View Updates</translated_value>
+        <value/>
+        <view_config_element display_value="es-button-slot-3_element">b28abf3235c153107f4499a631a6f291</view_config_element>
+    </sys_sg_view_config_element_attribute>
+    <sys_translated_text action="delete_multiple" query="documentkey=3a8abf3235c153107f4499a631a6f294"/>
+</record_update>

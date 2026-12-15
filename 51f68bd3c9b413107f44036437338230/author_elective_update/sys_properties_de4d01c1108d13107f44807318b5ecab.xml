@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="DELETE">
+        <choices/>
+        <description>If true, portal css would be in rem units</description>
+        <ignore_cache>true</ignore_cache>
+        <is_private>false</is_private>
+        <name>glide.service_portal.resize_text.motor_claims_management.enable_rem_conversion</name>
+        <read_roles/>
+        <suffix/>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 10:37:50</sys_created_on>
+        <sys_id>de4d01c1108d13107f44807318b5ecab</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>glide.service_portal.resize_text.motor_claims_management.enable_rem_conversion</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_properties_de4d01c1108d13107f44807318b5ecab</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 10:37:50</sys_updated_on>
+        <type>boolean</type>
+        <value>true</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="DELETE" query="documentkey=de4d01c1108d13107f44807318b5ecab"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</application>
+        <file_path/>
+        <instance_id>b105706197b0175007d2fd81c153afde</instance_id>
+        <instance_name>sya-nov-3729-0044</instance_name>
+        <name>sys_properties_de4d01c1108d13107f44807318b5ecab</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties"><sys_properties action="INSERT_OR_UPDATE"><choices/><description>If true, portal css would be in rem units</description><ignore_cache>true</ignore_cache><is_private>false</is_private><name>glide.service_portal.resize_text.motor_claims_management.enable_rem_conversion</name><read_roles/><suffix/><sys_class_name>sys_properties</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 10:37:50</sys_created_on><sys_id>de4d01c1108d13107f44807318b5ecab</sys_id><sys_mod_count>0</sys_mod_count><sys_name>glide.service_portal.resize_text.motor_claims_management.enable_rem_conversion</sys_name><sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package><sys_policy/><sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope><sys_update_name>sys_properties_de4d01c1108d13107f44807318b5ecab</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-07 10:37:50</sys_updated_on><type>boolean</type><value>true</value><write_roles/></sys_properties><sys_translated_text action="delete_multiple" query="documentkey=de4d01c1108d13107f44807318b5ecab"/></record_update>]]></payload>
+        <payload_hash>-1325253420</payload_hash>
+        <record_name>glide.service_portal.resize_text.motor_claims_management.enable_rem_conversion</record_name>
+        <reverted_from/>
+        <source>51f68bd3c9b413107f44036437338233</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 10:37:51</sys_created_on>
+        <sys_id>2a4d01c1108d13107f44807318b5ece2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a25014d0720000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 10:37:51</sys_updated_on>
+        <type>System Property</type>
+        <update_guid>6a4d01c15d8d1310534ea350408889e1</update_guid>
+        <update_guid_history>6a4d01c15d8d1310534ea350408889e1:-1325253420</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 10:40:48</sys_created_on>
+        <sys_db_object display_value="" name="sys_properties">sys_properties</sys_db_object>
+        <sys_id>23c192abaed44c6f809131a9660edae9</sys_id>
+        <sys_metadata>de4d01c1108d13107f44807318b5ecab</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>glide.service_portal.resize_text.motor_claims_management.enable_rem_conversion</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_scope_delete display_value="">6f4671e526914e4f8e3409945a9427d9</sys_scope_delete>
+        <sys_update_name>sys_properties_de4d01c1108d13107f44807318b5ecab</sys_update_name>
+        <sys_update_version display_value="sys_properties_de4d01c1108d13107f44807318b5ecab">2a4d01c1108d13107f44807318b5ece2</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 10:40:48</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

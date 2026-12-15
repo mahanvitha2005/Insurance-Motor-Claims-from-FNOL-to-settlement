@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_input_attribute">
+    <sys_sg_input_attribute action="DELETE">
+        <input display_value="Vehicle RC">e4a440c3358553107f4499a631a6f23a</input>
+        <name>HiddenAttachmentSources</name>
+        <sys_class_name>sys_sg_input_attribute</sys_class_name>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-13 11:46:32</sys_created_on>
+        <sys_id>9786d0c3358953107f4499a631a6f235</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HiddenAttachmentSources</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_input_attribute_9786d0c3358953107f4499a631a6f235</sys_update_name>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-13 11:46:32</sys_updated_on>
+        <translated_value/>
+        <value>camera, gallery, files</value>
+    </sys_sg_input_attribute>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</application>
+        <file_path/>
+        <instance_id>b105706197b0175007d2fd81c153afde</instance_id>
+        <instance_name>sya-nov-3729-0044</instance_name>
+        <name>sys_sg_input_attribute_9786d0c3358953107f4499a631a6f235</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_input_attribute"><sys_sg_input_attribute action="INSERT_OR_UPDATE"><input display_value="Vehicle RC">e4a440c3358553107f4499a631a6f23a</input><name>HiddenAttachmentSources</name><sys_class_name>sys_sg_input_attribute</sys_class_name><sys_created_by>23KD1A1552</sys_created_by><sys_created_on>2026-12-13 11:46:32</sys_created_on><sys_id>9786d0c3358953107f4499a631a6f235</sys_id><sys_mod_count>0</sys_mod_count><sys_name>HiddenAttachmentSources</sys_name><sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package><sys_policy/><sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope><sys_update_name>sys_sg_input_attribute_9786d0c3358953107f4499a631a6f235</sys_update_name><sys_updated_by>23KD1A1552</sys_updated_by><sys_updated_on>2026-12-13 11:46:32</sys_updated_on><translated_value/><value>camera, gallery, files</value></sys_sg_input_attribute></record_update>]]></payload>
+        <payload_hash>-1537908962</payload_hash>
+        <record_name>HiddenAttachmentSources</record_name>
+        <reverted_from/>
+        <source>51f68bd3c9b413107f44036437338233</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-13 11:46:32</sys_created_on>
+        <sys_id>63861447358953107f4499a631a6f229</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a26f39dc6c0000001</sys_recorded_at>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-13 11:46:32</sys_updated_on>
+        <type>Input Attribute</type>
+        <update_guid>6386144731895310c149f79143bcdb28</update_guid>
+        <update_guid_history>6386144731895310c149f79143bcdb28:-1537908962</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-14 14:22:20</sys_created_on>
+        <sys_db_object display_value="" name="sys_sg_input_attribute">sys_sg_input_attribute</sys_db_object>
+        <sys_id>ba6f0651b54b4438bbe6c75ecdf91064</sys_id>
+        <sys_metadata>9786d0c3358953107f4499a631a6f235</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HiddenAttachmentSources</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_scope_delete display_value="">6f4671e526914e4f8e3409945a9427d9</sys_scope_delete>
+        <sys_update_name>sys_sg_input_attribute_9786d0c3358953107f4499a631a6f235</sys_update_name>
+        <sys_update_version display_value="sys_sg_input_attribute_9786d0c3358953107f4499a631a6f235">63861447358953107f4499a631a6f229</sys_update_version>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-14 14:22:20</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

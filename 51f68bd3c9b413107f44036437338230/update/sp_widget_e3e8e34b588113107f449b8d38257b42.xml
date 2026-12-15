@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.errors = [];
+  c.ok = '';
+  c.busy = false;
+  c.f = { subject: '', claim: '', urgency: '3', description: '', email: c.data.email || '', phone: '' };
+
+  function len(s) { return (s || '').toString().trim().length; }
+
+  c.submit = function() {
+    c.errors = [];
+    c.ok = '';
+    var f = c.f;
+    if (len(f.subject) < 5) c.errors.push('Enter a subject (at least 5 characters).');
+    if (len(f.description) < 10) c.errors.push('Describe your question (at least 10 characters).');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((f.email || '').trim())) c.errors.push('Enter a valid email address.');
+    if (f.phone && !/^[0-9+\-\s]{7,20}$/.test(f.phone.trim())) c.errors.push('Enter a valid phone number or leave it empty.');
+    if (c.errors.length) return;
+
+    c.busy = true;
+    c.server.get({ action: 'submit', form: f }).then(function(r) {
+      c.busy = false;
+      var res = r.data.result;
+      c.data.requests = r.data.requests;
+      if (res && res.ok) {
+        c.ok = 'Request ' + res.number + ' sent. We will contact you soon.';
+        c.f.subject = ''; c.f.description = ''; c.f.claim = ''; c.f.phone = ''; c.f.urgency = '3';
+      } else if (res) {
+        c.errors = res.errors;
+      }
+    });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ms {
+  max-width: 900px; margin: 0 auto; padding: 24px 16px; font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b;
+  * { box-sizing: border-box; }
+  .ms-head h1 { color: #1d4ed8; font-weight: 700; margin: 0 0 4px; }
+  .ms-head p { color: #64748b; margin-bottom: 20px; }
+  .ms-box { background: #fff; border-radius: 20px; padding: 26px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+  h3 { color: #0d9488; margin: 0 0 14px; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  input[type=text], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; transition: border .2s, box-shadow .2s; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,.15); background: #fff; }
+  .ms-row { display: flex; gap: 14px; flex-wrap: wrap; &gt; div { flex: 1 1 220px; } }
+  .ms-msg { padding: 10px 14px; border-radius: 12px; margin-bottom: 14px;
+    &amp;.ok { background: #e6fbf8; border: 1px solid #99e6dc; color: #0f766e; }
+    &amp;.err { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; } }
+  .ms-btn { display: inline-block; margin-top: 20px; padding: 11px 28px; border-radius: 999px; font-weight: 600; border: 1px solid transparent; cursor: pointer; transition: all .25s;
+    &amp;.primary { background: #1d4ed8; color: #fff; }
+    &amp;:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(29,78,216,.25); }
+    &amp;[disabled] { opacity: .6; cursor: wait; transform: none; box-shadow: none; } }
+  .ms-empty { color: #64748b; padding: 14px 0; }
+  .ms-scroll { overflow-x: auto; }
+  .ms-table { width: 100%; min-width: 600px; border-collapse: collapse;
+    th { text-align: left; padding: 10px 8px; color: #475569; border-bottom: 2px solid #e2e8f0; font-size: 13px; text-transform: uppercase; }
+    td { padding: 12px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; } }
+  .ms-pill { background: #e6fbf8; color: #0d9488; padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 12px; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .ms * { transition: none !important; } }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>motor_claims_support</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Motor Claims Support</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  var C = 'x_snc_motor_clai_0_motor_claims';
+  var TAG = '[Motor Claims] ';
+
+  data.loggedIn = gs.isLoggedIn();
+  data.claims = [];
+  data.requests = [];
+  data.email = '';
+  if (!data.loggedIn) return;
+  var me = gs.getUserID();
+
+  var u = new GlideRecord('sys_user');
+  if (u.get(me)) data.email = u.getValue('email') || '';
+
+  // This customer's claim numbers only
+  var cl = new GlideRecord(C);
+  cl.addQuery('opened_by', me);
+  cl.orderByDesc('sys_created_on');
+  cl.setLimit(50);
+  cl.query();
+  var mine = [];
+  while (cl.next()) { mine.push(cl.getValue('number')); data.claims.push(cl.getValue('number')); }
+
+  if (input && input.action == 'submit') data.result = submit(input.form || {});
+
+  function submit(f) {
+    var errs = [];
+    var subject = (f.subject || '').toString().trim().substring(0, 100);
+    var desc = (f.description || '').toString().trim().substring(0, 2000);
+    var email = (f.email || '').toString().trim().substring(0, 100);
+    var phone = (f.phone || '').toString().trim().substring(0, 20);
+    var claim = (f.claim || '').toString().trim();
+    var urgency = ['1', '2', '3'].indexOf((f.urgency || '').toString()) >= 0 ? f.urgency.toString() : '3';
+
+    if (subject.length < 5) errs.push('Enter a subject.');
+    if (desc.length < 10) errs.push('Describe your question.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) errs.push('Enter a valid email address.');
+    if (claim && mine.indexOf(claim) < 0) errs.push('That claim number is not on your account.');
+    if (errs.length) return { ok: false, errors: errs };
+
+    var body = [
+      desc,
+      '',
+      'Claim number: ' + (claim || 'None'),
+      'Contact email: ' + email,
+      'Contact phone: ' + (phone || 'Not given'),
+      'Raised from: Motor Claims portal'
+    ].join('\n');
+
+    var gr = new GlideRecord('incident');
+    gr.initialize();
+    gr.setValue('caller_id', me);
+    gr.setValue('short_description', TAG + subject);
+    gr.setValue('description', body);
+    gr.setValue('urgency', urgency);
+    gr.setValue('contact_type', 'self-service');
+    var id = gr.insert();
+    if (!id) return { ok: false, errors: ['The request could not be saved. Please try again.'] };
+    return { ok: true, number: gr.getValue('number') };
+  }
+
+  // This customer's portal support requests
+  var g = new GlideRecord('incident');
+  g.addQuery('caller_id', me);
+  g.addQuery('short_description', 'STARTSWITH', TAG);
+  g.orderByDesc('sys_created_on');
+  g.setLimit(20);
+  g.query();
+  while (g.next()) {
+    data.requests.push({
+      number: g.getValue('number'),
+      subject: (g.getValue('short_description') || '').replace(TAG, ''),
+      created: g.getDisplayValue('sys_created_on'),
+      priority: g.getDisplayValue('priority'),
+      state: g.getDisplayValue('state')
+    });
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>23KD1A1560</sys_created_by>
+        <sys_created_on>2026-12-14 03:05:42</sys_created_on>
+        <sys_id>e3e8e34b588113107f449b8d38257b42</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Motor Claims Support</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sp_widget_e3e8e34b588113107f449b8d38257b42</sys_update_name>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-14 03:07:49</sys_updated_on>
+        <template><![CDATA[<div class="ms">
+  <div class="ms-head">
+    <h1>Contact Support</h1>
+    <p>Have a question about your claim or policy? Send us a request and we will get back to you.</p>
+  </div>
+
+  <div class="ms-box" ng-if="!c.data.loggedIn">Please log in to contact support.</div>
+
+  <div ng-if="c.data.loggedIn">
+    <div class="ms-box">
+      <div class="ms-msg ok" ng-if="c.ok">✔ {{c.ok}}</div>
+      <div class="ms-msg err" ng-if="c.errors.length">
+        <div ng-repeat="e in c.errors">⚠ {{e}}</div>
+      </div>
+
+      <label>Subject *</label>
+      <input type="text" ng-model="c.f.subject" maxlength="100" placeholder="e.g. Question about my claim status">
+
+      <label>Claim number (optional)</label>
+      <select ng-model="c.f.claim">
+        <option value="">Not about a specific claim</option>
+        <option ng-repeat="n in c.data.claims" value="{{n}}">{{n}}</option>
+      </select>
+
+      <label>Priority</label>
+      <select ng-model="c.f.urgency">
+        <option value="3">Low</option>
+        <option value="2">Medium</option>
+        <option value="1">High</option>
+      </select>
+
+      <label>Description *</label>
+      <textarea rows="5" ng-model="c.f.description" maxlength="2000" placeholder="Tell us how we can help"></textarea>
+
+      <div class="ms-row">
+        <div><label>Your email *</label><input type="text" ng-model="c.f.email" maxlength="100"></div>
+        <div><label>Phone</label><input type="text" ng-model="c.f.phone" maxlength="20" placeholder="Optional"></div>
+      </div>
+
+      <button type="button" class="ms-btn primary" ng-click="c.submit()" ng-disabled="c.busy">
+        <span ng-if="!c.busy">Send Request</span><span ng-if="c.busy">Sending...</span>
+      </button>
+    </div>
+
+    <div class="ms-box">
+      <h3>My support requests</h3>
+      <div class="ms-empty" ng-if="!c.data.requests.length">No support requests yet.</div>
+      <div class="ms-scroll" ng-if="c.data.requests.length">
+        <table class="ms-table">
+          <thead><tr><th>Request</th><th>Subject</th><th>Created</th><th>Priority</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr ng-repeat="r in c.data.requests">
+              <td><strong>{{r.number}}</strong></td>
+              <td>{{r.subject}}</td>
+              <td>{{r.created}}</td>
+              <td>{{r.priority}}</td>
+              <td><span class="ms-pill">{{r.state}}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>e3e8e34b588113107f449b8d38257b42</id>
+        <sys_created_by>23KD1A1560</sys_created_by>
+        <sys_created_on>2026-12-14 03:05:42</sys_created_on>
+        <sys_id>a3e8e34b588113107f449b8d38257b47</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-14 03:05:42</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

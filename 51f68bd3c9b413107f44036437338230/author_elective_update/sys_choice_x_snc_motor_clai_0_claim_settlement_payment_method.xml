@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="payment_method" table="x_snc_motor_clai_0_claim_settlement" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>payment_method</element>
+            <name>x_snc_motor_clai_0_claim_settlement</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 09:18:21</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>payment_method</sys_name>
+            <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+            <sys_update_name>sys_choice_x_snc_motor_clai_0_claim_settlement_payment_method</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 09:18:21</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>payment_method</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Bank Transfer</label>
+            <language>en</language>
+            <name>x_snc_motor_clai_0_claim_settlement</name>
+            <sequence>10</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 09:18:20</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 09:18:38</sys_updated_on>
+            <value>bank_transfer</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>payment_method</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>UPI</label>
+            <language>en</language>
+            <name>x_snc_motor_clai_0_claim_settlement</name>
+            <sequence>20</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 09:18:46</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 09:18:54</sys_updated_on>
+            <value>upi</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>payment_method</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Cheque</label>
+            <language>en</language>
+            <name>x_snc_motor_clai_0_claim_settlement</name>
+            <sequence>30</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 09:19:02</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 09:19:14</sys_updated_on>
+            <value>cheque</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

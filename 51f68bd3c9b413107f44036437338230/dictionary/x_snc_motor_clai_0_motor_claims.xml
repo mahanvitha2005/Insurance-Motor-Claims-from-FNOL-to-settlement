@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="cfa12b67c1b013107f44b9851e20c805" extends="task" label="Motor Claims" max_length="40" name="x_snc_motor_clai_0_motor_claims" type="collection">
+        <element label="Accident Narrative" max_length="40" name="accident_narrative" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Claim Notes" max_length="4000" name="claim_notes" type="string"/>
+        <element label="Attachments" mandatory="true" max_length="40" name="u_file_attachment" type="file_attachment"/>
+        <element label="Accident Date/Time" max_length="40" name="accident_date_time" type="glide_date_time"/>
+        <element label="Missing Documents Notification Sent" max_length="40" name="missing_documents_notification_sent" type="boolean"/>
+        <element choice="1" label="Claim Status" max_length="40" name="claim_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Under Assessment" sequence="50" value="under_assessment"/>
+                <element inactive_on_update="false" label="Estimate Approval" sequence="60" value="estimate_approval"/>
+                <element inactive_on_update="false" label="Closed" sequence="80" value="closed"/>
+                <element inactive_on_update="false" label="Triage" sequence="30" value="triage"/>
+                <element inactive_on_update="false" label="FNOL Registered" sequence="10" value="fnol_registered"/>
+                <element inactive_on_update="false" label="Surveyor Assigned" sequence="40" value="surveyor_assigned"/>
+                <element inactive_on_update="false" label="Documents Pending" sequence="20" value="documents_pending"/>
+                <element inactive_on_update="false" label="Settlement" sequence="70" value="settlement"/>
+            </choice>
+        </element>
+        <element choice="1" label="Claim Type" max_length="40" name="claim_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Cashless" sequence="10" value="cashless"/>
+                <element inactive_on_update="false" label="Reimbursement" sequence="20" value="reimbursement"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Garage Assigned" max_length="40" name="garage_assigned" type="string"/>
+        <element choice="1" label="Reported Through" max_length="40" name="reported_through" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Garage" sequence="50" value="garage"/>
+                <element inactive_on_update="false" label="Call Centre" sequence="40" value="call_centre"/>
+                <element inactive_on_update="false" label="Agent" sequence="30" value="agent"/>
+                <element inactive_on_update="false" label="Mobile App" sequence="20" value="mobile_app"/>
+                <element inactive_on_update="false" label="Customer Portal" sequence="10" value="customer_portal"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Surveyor Report" max_length="4000" name="surveyor_report" type="string"/>
+        <element attributes="encode_utf8=false" label="Surveyor Assigned" max_length="32" name="surveyor_assigned" type="string"/>
+        <element label="Assigned Surveyor" max_length="32" name="assigned_surveyor" reference="x_snc_motor_clai_0_motor_surveyor" type="reference"/>
+        <element label="FNOL Date/Time" max_length="40" name="fnol_date_time" type="glide_date_time"/>
+        <element label="Missing Documents" max_length="1000" name="missing_documents" type="string"/>
+        <element label="Vehicle" max_length="32" name="vehicle" reference="x_snc_motor_clai_0_insured_vehicle" type="reference"/>
+        <element label="Accident Location" max_length="40" name="accident_location" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="AI Claim Summary" max_length="4000" name="ai_claim_summary" type="string"/>
+        <element label="Policy" max_length="32" name="policy" reference="x_snc_motor_clai_0_insurance_policy" type="reference"/>
+    </element>
+</database>

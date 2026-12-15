@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_view">
+    <sys_ui_view action="INSERT_OR_UPDATE">
+        <group/>
+        <hidden>false</hidden>
+        <name>edit_sys_di_task_doc_qna</name>
+        <roles/>
+        <sys_class_name>sys_ui_view</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 11:01:55</sys_created_on>
+        <sys_id>eaf563edb88553107f444fccb2cc518f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Edit_sys_di_task_doc_qna</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_ui_view_eaf563edb88553107f444fccb2cc518f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 11:01:55</sys_updated_on>
+        <title>Edit_sys_di_task_doc_qna</title>
+        <user/>
+    </sys_ui_view>
+</record_update>

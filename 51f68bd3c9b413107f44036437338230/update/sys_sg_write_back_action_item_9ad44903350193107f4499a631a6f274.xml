@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_write_back_action_item">
+    <sys_sg_write_back_action_item action="INSERT_OR_UPDATE">
+        <attach_in_activity_stream/>
+        <description/>
+        <execution_script><![CDATA[(function WriteBackAction(input) {
+    //Type appropriate comment here, and begin script below
+
+    // var claims = new GlideRecord('x_snc_motor_clai_0_claim_documents');
+    // claims.initialize();
+    // //gr.short_description = parm_input.short_description; // Map other inputs as needed
+    // var recordSysId = claims.insert();
+
+    // // 2. Link the mobile attachment to the newly created record
+    // if (recordSysId) {
+    //     actionResult.addAttachment(
+    //         'file_attachment', // Exact Name of your mobile attachment input
+    //         'x_snc_motor_clai_0_claim_documents', // Target table name (e.g., 'incident')
+    //         recordSysId // sys_id of the target record
+    //     );
+    // }
+
+    var claims = new GlideRecord('sys_attachment');
+    claims.initialize();
+    //gr.short_description = parm_input.short_description; // Map other inputs as needed
+    var recordSysId = claims.insert();
+
+    // 2. Link the mobile attachment to the newly created record
+    if (recordSysId) {
+        actionResult.addAttachment(
+            'file_attachment', // Exact Name of your mobile attachment input
+            'sys_attachment', // Target table name (e.g., 'incident')
+            recordSysId // sys_id of the target record
+        );
+    }
+
+})(input);]]></execution_script>
+        <name>Save Attachment records in Motor Claim Docs table</name>
+        <parameter_screen/>
+        <query_condition/>
+        <sys_class_name>sys_sg_write_back_action_item</sys_class_name>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-13 15:08:48</sys_created_on>
+        <sys_id>9ad44903350193107f4499a631a6f274</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Save Attachment records in Motor Claim Docs table</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_write_back_action_item_9ad44903350193107f4499a631a6f274</sys_update_name>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:30:31</sys_updated_on>
+        <table/>
+        <template/>
+        <type>script</type>
+        <use_current_record_as_condition>true</use_current_record_as_condition>
+        <use_fields_for_ref_lookup>false</use_fields_for_ref_lookup>
+    </sys_sg_write_back_action_item>
+    <sys_translated_text action="delete_multiple" query="documentkey=9ad44903350193107f4499a631a6f274"/>
+</record_update>

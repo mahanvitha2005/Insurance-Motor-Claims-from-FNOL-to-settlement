@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_di_key">
+    <sys_di_key action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <additional_details/>
+        <description>Extract the following information from the uploaded driving licence.
+
+1. Driving Licence Number:
+Look for labels such as "Driving Licence Number", "Driving License Number", "DL No.", "DL Number", "Licence Number", "License Number", or "Driving License No.". Extract the complete number exactly as printed. Preserve all letters, digits and characters in their original order.
+
+2. Holder Name:
+Extract the full name of the licence holder.
+
+3. Date of Birth:
+Extract the holder's date of birth.
+
+4. Validity Date:
+Extract the licence validity end date, such as "Valid Till".
+
+5. Vehicle Class:
+Extract the permitted vehicle class, such as LMV, MCWG or HMV.
+
+Return the information in this exact format:
+
+Driving Licence Number: [value]
+Holder Name: [value]
+Date of Birth: [value]
+Validity Date: [value]
+Vehicle Class: [value]
+
+Extract only information visible in the document. Do not guess or invent missing information. If a value is unavailable, write Not Found.</description>
+        <display_name>driving_licence_number</display_name>
+        <group_index>0</group_index>
+        <key_config/>
+        <key_group/>
+        <mandatory>true</mandatory>
+        <metadata>{"hybridFieldType":"Field","key_prediction_type":"extraction"}</metadata>
+        <name>driving_licence_number</name>
+        <order>0</order>
+        <prediction_method/>
+        <stp_threshold/>
+        <synonym/>
+        <sys_class_name>sys_di_key</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 06:00:34</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>6f574b7a350d13107f4499a631a6f201</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>driving_licence_number</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_di_key_6f574b7a350d13107f4499a631a6f201</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 06:00:34</sys_updated_on>
+        <target_field>verification_notes</target_field>
+        <target_table>x_snc_motor_clai_0_claim_documents</target_table>
+        <task_definition display_value="Driving Licence Extraction">bc258f36350d13107f4499a631a6f2a9</task_definition>
+        <total_used_positive_samples>0</total_used_positive_samples>
+        <type>Text</type>
+    </sys_di_key>
+</record_update>

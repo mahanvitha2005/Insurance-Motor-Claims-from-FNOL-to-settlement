@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_motor_clai_0.DrivingLicenceExtractionHelper</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>DrivingLicenceExtractionHelper</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DrivingLicenceExtractionHelper = Class.create();
+
+DrivingLicenceExtractionHelper.prototype = {
+    initialize: function() {},
+
+    getVerificationNotes: function(documentTaskId, claimDocumentId) {
+
+        gs.info('CLAIMSENSE: Extraction processing started');
+        gs.info('CLAIMSENSE: Task ID = ' + documentTaskId);
+        gs.info('CLAIMSENSE: Claim Document ID = ' + claimDocumentId);
+
+        var values = {
+            driving_licence_number: '',
+            holder_name: '',
+            date_of_birth: '',
+            validity_date: '',
+            vehicle_class: ''
+        };
+
+        // Retrieve extracted values
+        var gr = new GlideRecord('sys_di_extracted_value');
+        gr.addQuery('task', documentTaskId);
+        gr.query();
+
+        var count = 0;
+
+        while (gr.next()) {
+
+            count++;
+
+            // Correct column name is key, not field
+            var keyId = gr.getValue('key');
+            var keyName = '';
+            var extractedData = gr.getValue('data') || '';
+
+            if (keyId) {
+                var keyRecord = new GlideRecord('sys_di_key');
+
+                if (keyRecord.get(keyId)) {
+                    keyName = keyRecord.getValue('name') || '';
+                }
+            }
+
+            gs.info('CLAIMSENSE: Key ID = ' + keyId);
+            gs.info('CLAIMSENSE: Key Name = ' + keyName);
+            gs.info('CLAIMSENSE: Extracted Data = ' + extractedData);
+
+            if (keyName &&
+                Object.prototype.hasOwnProperty.call(values, keyName)) {
+
+                values[keyName] = extractedData;
+            }
+        }
+
+        gs.info('CLAIMSENSE: Total extracted rows = ' + count);
+
+        // Prepare verification notes
+        var notes =
+            'Driving Licence Number: ' + values.driving_licence_number + '\n' +
+            'Holder Name: ' + values.holder_name + '\n' +
+            'Date of Birth: ' + values.date_of_birth + '\n' +
+            'Validity Date: ' + values.validity_date + '\n' +
+            'Vehicle Class: ' + values.vehicle_class;
+
+        // Update Claim Documents record
+        var claimDoc = new GlideRecord(
+            'x_snc_motor_clai_0_claim_documents'
+        );
+
+        if (!claimDoc.get(claimDocumentId)) {
+            gs.error('CLAIMSENSE: Claim Documents record not found');
+            return 'ERROR: Claim Documents record not found.';
+        }
+
+        claimDoc.setValue('verification_notes', notes);
+
+        var updatedId = claimDoc.update();
+
+        if (!updatedId) {
+            gs.error('CLAIMSENSE: Failed to update Claim Documents');
+            return 'ERROR: Failed to update Verification Notes.';
+        }
+
+        gs.info('CLAIMSENSE: Verification Notes updated successfully');
+
+        return 'SUCCESS: Verification Notes updated with extracted values.';
+    },
+
+    type: 'DrivingLicenceExtractionHelper'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 13:21:11</sys_created_on>
+        <sys_id>266dabf6354153107f4499a631a6f2a3</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>DrivingLicenceExtractionHelper</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_script_include_266dabf6354153107f4499a631a6f2a3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 16:30:08</sys_updated_on>
+    </sys_script_include>
+</record_update>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>true</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start>2026-12-13 05:25:21</entered_run_start>
+        <entered_time>1970-01-01 00:00:00</entered_time>
+        <max_drift/>
+        <name>ClaimSense - Auto Complete Driving Licence Tasks</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as display_value="System Administrator">6816f79cc0a8016401c5a33be04be441</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month>1</run_month>
+        <run_period>1970-01-01 00:00:03</run_period>
+        <run_start>2026-12-13 05:25:21</run_start>
+        <run_time>1970-01-01 00:00:00</run_time>
+        <run_type>periodically</run_type>
+        <run_weekinmonth>1</run_weekinmonth>
+        <script><![CDATA[(function() {
+    gs.info('CLAIMSENSE CHECK: Scheduled script started');
+    var required = {
+        driving_licence_number: false,
+        holder_name: false,
+        date_of_birth: false,
+        validity_date: false,
+        vehicle_class: false
+    };
+
+    var task = new GlideRecord('sys_di_task');
+    task.addQuery('source_table', 'x_snc_motor_clai_0_claim_documents');
+    task.addQuery('status', 'IN', 'new,inprogress');
+    task.query();
+
+    gs.info('CLAIMSENSE CHECK: Matching tasks = ' + task.getRowCount());
+
+    var helper = new x_snc_motor_clai_0.ClaimSenseTaskStatusHelper();
+
+    while (task.next()) {
+
+        var taskId = task.getUniqueValue();
+
+        var found = {
+            driving_licence_number: false,
+            holder_name: false,
+            date_of_birth: false,
+            validity_date: false,
+            vehicle_class: false
+        };
+
+        var extracted = new GlideRecord('sys_di_extracted_value');
+        extracted.addQuery('task', taskId);
+        extracted.query();
+
+        while (extracted.next()) {
+
+            var keyId = extracted.getValue('key');
+            var data = extracted.getValue('data') || '';
+
+            if (!keyId || data.trim() === '') {
+                continue;
+            }
+
+            var key = new GlideRecord('sys_di_key');
+
+            if (key.get(keyId)) {
+                var keyName = key.getValue('name');
+
+                if (Object.prototype.hasOwnProperty.call(found, keyName)) {
+                    found[keyName] = true;
+                }
+            }
+        }
+
+        if (
+            found.driving_licence_number &&
+            found.holder_name &&
+            found.date_of_birth &&
+            found.validity_date &&
+            found.vehicle_class
+        ) {
+            var result = helper.markTaskDone(taskId);
+
+            gs.info('CLAIMSENSE AUTO STATUS: ' + taskId + ' : ' + result);
+        }
+    }
+
+})();]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 05:00:55</sys_created_on>
+        <sys_id>f6328817588513107f449b8d38257b8c</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>ClaimSense - Auto Complete Driving Licence Tasks</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sysauto_script_f6328817588513107f449b8d38257b8c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-15 04:05:08</sys_updated_on>
+        <time_zone>floating</time_zone>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

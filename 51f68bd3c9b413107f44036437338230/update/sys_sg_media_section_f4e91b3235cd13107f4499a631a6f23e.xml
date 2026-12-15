@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_media_section">
+    <sys_sg_media_section action="INSERT_OR_UPDATE">
+        <access_control_type>user_roles</access_control_type>
+        <active>true</active>
+        <button_instance/>
+        <card_size/>
+        <column_count/>
+        <custom_height/>
+        <custom_width/>
+        <data_item/>
+        <headline>Drive Safe....Claim Easy!</headline>
+        <hide_header>false</hide_header>
+        <hide_section_if_empty>false</hide_section_if_empty>
+        <image_attachment display_value="Welcome to Motor Claims.png" sys_id="77681b7a358d13107f4499a631a6f26a">77681b7a358d13107f4499a631a6f26a</image_attachment>
+        <is_custom_size>false</is_custom_size>
+        <is_hidden_preference_name/>
+        <orientation>horizontal</orientation>
+        <required_roles/>
+        <row_count/>
+        <sys_class_name>sys_sg_media_section</sys_class_name>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-13 07:21:29</sys_created_on>
+        <sys_id>f4e91b3235cd13107f4499a631a6f23e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Welcome to Motor Claims</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_media_section_f4e91b3235cd13107f4499a631a6f23e</sys_update_name>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-13 07:21:29</sys_updated_on>
+        <table/>
+        <text>Your journey to hassle-free motor insurance claims starts here. Register, upload documents and track your claim easily.</text>
+        <title>Welcome to Motor Claims</title>
+        <type>image</type>
+        <video_url/>
+        <visible_condition/>
+        <wide_column_count/>
+    </sys_sg_media_section>
+    <sys_translated_text action="delete_multiple" query="documentkey=f4e91b3235cd13107f4499a631a6f23e"/>
+</record_update>

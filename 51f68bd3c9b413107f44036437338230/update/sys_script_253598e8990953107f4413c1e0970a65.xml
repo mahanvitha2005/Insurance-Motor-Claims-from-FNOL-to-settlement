@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_snc_motor_clai_0_estimate_line_item</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Calculate Part Depreciation</name>
+        <order>200</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[
+(function executeRule(current, previous) {
+
+    // 1. Get the Claim Estimation record
+    var estimationGR = new GlideRecord(
+        'x_snc_motor_clai_0_claim_estimate'
+    );
+
+    if (!estimationGR.get(current.getValue('claim_estimation'))) {
+        gs.addErrorMessage('Please select a valid Claim Estimation record.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    // 2. Get the related Motor Claim
+    var claimGR = new GlideRecord(
+        'x_snc_motor_clai_0_motor_claims'
+    );
+
+    if (!claimGR.get(estimationGR.getValue('claim'))) {
+        gs.addErrorMessage('Unable to find the related Motor Claim.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    // 3. Get the related Vehicle
+    var vehicleGR = claimGR.vehicle.getRefRecord();
+
+    if (!vehicleGR.isValidRecord()) {
+        gs.addErrorMessage('Unable to find the related Vehicle.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    // 4. Read vehicle information
+    var vehicleType = vehicleGR.getDisplayValue('vehicle_type');
+    var manufacturingYear = parseInt(
+        vehicleGR.getValue('manufacturing_year'), 10
+    );
+
+    var currentYear = new GlideDateTime().getYearLocalTime();
+
+    if (!manufacturingYear || manufacturingYear > currentYear) {
+        gs.addErrorMessage('Please check the Vehicle Manufacturing Year.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    var vehicleAge = currentYear - manufacturingYear;
+
+    // 5. Calculate Total Cost
+    var quantity = parseFloat(current.getValue('quantity')) || 0;
+    var unitCost = parseFloat(current.getValue('unit_cost')) || 0;
+    var totalCost = quantity * unitCost;
+
+    current.setValue('total_cost', totalCost);
+
+    // 6. Find the matching Depreciation Rule
+    var today = new GlideDate().getValue();
+
+    var ruleGR = new GlideRecord(
+        'x_snc_motor_clai_0_depreciation_rule'
+    );
+
+    ruleGR.addQuery('active', true);
+    ruleGR.addQuery('minimum_vehicle_age', '<=', vehicleAge);
+    ruleGR.addQuery('maximum_vehicle_age', '>=', vehicleAge);
+    ruleGR.addQuery('effective_from', '<=', today);
+
+    var endDateCondition = ruleGR.addQuery('effective_to', '>=', today);
+    endDateCondition.addOrCondition('effective_to', '');
+
+    ruleGR.query();
+
+    var matchingRuleFound = false;
+    var depreciationPercentage = 0;
+
+    while (ruleGR.next()) {
+
+        if (
+            ruleGR.getDisplayValue('vehicle_type') == vehicleType &&
+            ruleGR.getDisplayValue('part_category') ==
+                current.getDisplayValue('part_category')
+        ) {
+            depreciationPercentage = parseFloat(
+                ruleGR.getValue('depreciation_percentage')
+            ) || 0;
+
+            matchingRuleFound = true;
+            break;
+        }
+    }
+
+    if (!matchingRuleFound) {
+        gs.addErrorMessage(
+            'No active Depreciation Rule matches this vehicle type, part category and vehicle age.'
+        );
+        current.setAbortAction(true);
+        return;
+    }
+
+    // 7. Calculate depreciation
+    var depreciationAmount =
+        totalCost * depreciationPercentage / 100;
+
+    current.setValue(
+        'depreciation_amount',
+        depreciationAmount
+    );
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 17:17:12</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>253598e8990953107f4413c1e0970a65</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Calculate Part Depreciation</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_script_253598e8990953107f4413c1e0970a65</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 17:17:12</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=253598e8990953107f4413c1e0970a65"/>
+</record_update>

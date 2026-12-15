@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_navigation_tab_map">
+    <sys_sg_navigation_tab_map action="INSERT_OR_UPDATE">
+        <navigation display_value="Motor Claims Navigation">b9934d192c4113107f4433d422bd0f84</navigation>
+        <navigation_tab display_value="Motor Claims">ca934d192c4113107f4433d422bd0f8c</navigation_tab>
+        <order/>
+        <sys_class_name>sys_sg_navigation_tab_map</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 04:33:58</sys_created_on>
+        <sys_id>0e934d192c4113107f4433d422bd0f90</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_navigation_tab_map_0e934d192c4113107f4433d422bd0f90</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 04:33:58</sys_updated_on>
+    </sys_sg_navigation_tab_map>
+</record_update>

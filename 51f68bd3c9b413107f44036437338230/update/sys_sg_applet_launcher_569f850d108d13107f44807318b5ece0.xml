@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_applet_launcher">
+    <sys_sg_applet_launcher action="INSERT_OR_UPDATE">
+        <access_control_type>user_roles</access_control_type>
+        <active>true</active>
+        <available_offline>false</available_offline>
+        <header_button/>
+        <header_titles>db419d4910cd13107f44807318b5ec44</header_titles>
+        <hide_empty_sections>true</hide_empty_sections>
+        <name>Motor Claims Home</name>
+        <required_roles/>
+        <search_config/>
+        <sys_class_name>sys_sg_applet_launcher</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 10:47:56</sys_created_on>
+        <sys_id>569f850d108d13107f44807318b5ece0</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Welcome to Motor Claims Management</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_applet_launcher_569f850d108d13107f44807318b5ece0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 10:55:23</sys_updated_on>
+        <title>Welcome to Motor Claims Management</title>
+    </sys_sg_applet_launcher>
+</record_update>

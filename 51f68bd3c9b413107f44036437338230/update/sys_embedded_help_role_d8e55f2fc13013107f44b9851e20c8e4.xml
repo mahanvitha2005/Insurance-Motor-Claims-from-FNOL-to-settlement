@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>1000</order>
+        <role display_value="x_snc_motor_clai_0.insured_vehicle_user" name="x_snc_motor_clai_0.insured_vehicle_user">1ce55f2fc13013107f44b9851e20c8df</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 04:43:44</sys_created_on>
+        <sys_id>d8e55f2fc13013107f44b9851e20c8e4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>1ce55f2fc13013107f44b9851e20c8df</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_embedded_help_role_d8e55f2fc13013107f44b9851e20c8e4</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 04:43:44</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>

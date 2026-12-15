@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="item_category" table="x_snc_motor_clai_0_insurance_estimated_item" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>item_category</element>
+            <name>x_snc_motor_clai_0_insurance_estimated_item</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 11:05:15</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>item_category</sys_name>
+            <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+            <sys_update_name>sys_choice_x_snc_motor_clai_0_insurance_estimated_item_item_category</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 11:05:15</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>item_category</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Body</label>
+            <language>en</language>
+            <name>x_snc_motor_clai_0_insurance_estimated_item</name>
+            <sequence>0</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 11:05:15</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 11:05:15</sys_updated_on>
+            <value>Body</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>item_category</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Paint</label>
+            <language>en</language>
+            <name>x_snc_motor_clai_0_insurance_estimated_item</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 11:05:15</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 11:05:15</sys_updated_on>
+            <value>Paint</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>item_category</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Electrical</label>
+            <language>en</language>
+            <name>x_snc_motor_clai_0_insurance_estimated_item</name>
+            <sequence>2</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 11:05:15</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 11:05:15</sys_updated_on>
+            <value>Electrical</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>item_category</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Glass</label>
+            <language>en</language>
+            <name>x_snc_motor_clai_0_insurance_estimated_item</name>
+            <sequence>3</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 11:05:15</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 11:05:15</sys_updated_on>
+            <value>Glass</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>item_category</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Tyre</label>
+            <language>en</language>
+            <name>x_snc_motor_clai_0_insurance_estimated_item</name>
+            <sequence>4</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 11:05:15</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 11:05:15</sys_updated_on>
+            <value>Tyre</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>item_category</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Labor</label>
+            <language>en</language>
+            <name>x_snc_motor_clai_0_insurance_estimated_item</name>
+            <sequence>5</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 11:05:16</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 11:05:16</sys_updated_on>
+            <value>Labor</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

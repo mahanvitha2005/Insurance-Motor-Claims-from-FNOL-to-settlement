@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="d80bb3abc17413107f44b9851e20c8ae" label="Deductible Rule" max_length="40" name="x_snc_motor_clai_0_deductible_rule" type="collection">
+        <element label="Active" max_length="40" name="active" type="boolean"/>
+        <element choice="1" label="Deductible Type" max_length="40" name="deductible_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Percentage" sequence="20" value="percentage"/>
+                <element inactive_on_update="false" label="Fixed Amount" sequence="10" value="fixed"/>
+            </choice>
+        </element>
+        <element choice="1" label="Policy Type" max_length="40" name="policy_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Comprehensive" sequence="10" value="comprehensive"/>
+                <element inactive_on_update="false" label="Own Damage" sequence="30" value="own_damage"/>
+                <element inactive_on_update="false" label="Third Party" sequence="20" value="third_party"/>
+            </choice>
+        </element>
+        <element choice="1" label="Vehicle Type" max_length="40" name="vehicle_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="All Vehicle Types" sequence="40" value="all_vehicle_types"/>
+                <element inactive_on_update="false" label="Two Wheeler" sequence="20" value="two_wheeler"/>
+                <element inactive_on_update="false" label="Commercial Vehicle" sequence="30" value="commercial_vehicle"/>
+                <element inactive_on_update="false" label="Private Car" sequence="10" value="private_car"/>
+            </choice>
+        </element>
+        <element label="Deductible Percentage" max_length="20" name="deductible_percentage" type="decimal"/>
+        <element label="Rule Name" max_length="40" name="rule_name" type="string"/>
+        <element label="Deductible Amount" max_length="15" name="deductible_amount" type="decimal"/>
+        <element label="Effective From" max_length="40" name="effective_from" type="glide_date"/>
+        <element label="Effective To" max_length="40" name="effective_to" type="glide_date"/>
+        <element choice="1" label="Claim Type" max_length="40" name="claim_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Cashless" sequence="10" value="cashless"/>
+                <element inactive_on_update="false" label="Reimbursement" sequence="20" value="reimbursement"/>
+            </choice>
+        </element>
+    </element>
+</database>

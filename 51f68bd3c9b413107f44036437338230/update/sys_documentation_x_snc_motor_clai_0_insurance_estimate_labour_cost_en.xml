@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="labour_cost" label="Labour Cost" language="en" table="x_snc_motor_clai_0_insurance_estimate">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>labour_cost</element>
+            <help/>
+            <hint/>
+            <label>Labour Cost</label>
+            <language>en</language>
+            <name>x_snc_motor_clai_0_insurance_estimate</name>
+            <plural>Labour Costs</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 06:57:01</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Labour Cost</sys_name>
+            <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+            <sys_update_name>sys_documentation_x_snc_motor_clai_0_insurance_estimate_labour_cost_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 06:57:01</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

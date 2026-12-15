@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl">
+    <sys_security_acl action="DELETE">
+        <active>true</active>
+        <admin_overrides>true</admin_overrides>
+        <advanced>false</advanced>
+        <applies_to/>
+        <condition/>
+        <controlled_by_refs/>
+        <decision_type>allow</decision_type>
+        <description>Default access control on x_snc_motor_clai_0_motor_claims</description>
+        <local_or_existing>Existing</local_or_existing>
+        <name>x_snc_motor_clai_0_motor_claims</name>
+        <operation display_value="delete">delete</operation>
+        <script/>
+        <security_attribute/>
+        <sys_class_name>sys_security_acl</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 09:20:58</sys_created_on>
+        <sys_id>37bb871fc9b413107f44036437338292</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_motor_clai_0_motor_claims</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_security_acl_37bb871fc9b413107f44036437338292</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:20:58</sys_updated_on>
+        <type display_value="record">record</type>
+    </sys_security_acl>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</application>
+        <file_path/>
+        <instance_id>b105706197b0175007d2fd81c153afde</instance_id>
+        <instance_name>sya-nov-3729-0044</instance_name>
+        <name>sys_security_acl_37bb871fc9b413107f44036437338292</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl"><sys_security_acl action="INSERT_OR_UPDATE"><active>true</active><admin_overrides>true</admin_overrides><advanced>false</advanced><applies_to/><condition/><controlled_by_refs/><decision_type>allow</decision_type><description>Default access control on x_snc_motor_clai_0_motor_claims</description><local_or_existing>Existing</local_or_existing><name>x_snc_motor_clai_0_motor_claims</name><operation display_value="delete">delete</operation><script/><security_attribute/><sys_class_name>sys_security_acl</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 09:20:58</sys_created_on><sys_id>37bb871fc9b413107f44036437338292</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_snc_motor_clai_0_motor_claims</sys_name><sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package><sys_policy/><sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope><sys_update_name>sys_security_acl_37bb871fc9b413107f44036437338292</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 09:20:58</sys_updated_on><type display_value="record">record</type></sys_security_acl></record_update>]]></payload>
+        <payload_hash>1090171199</payload_hash>
+        <record_name>x_snc_motor_clai_0_motor_claims</record_name>
+        <reverted_from/>
+        <source>51f68bd3c9b413107f44036437338233</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 09:20:59</sys_created_on>
+        <sys_id>bfbb871fc9b413107f440364373382b3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2360ea5730000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:20:59</sys_updated_on>
+        <type>Access Control</type>
+        <update_guid>b3bb871f13b4131023b8bc8839489eb3</update_guid>
+        <update_guid_history>b3bb871f13b4131023b8bc8839489eb3:1090171199</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 09:21:36</sys_created_on>
+        <sys_db_object display_value="" name="sys_security_acl">sys_security_acl</sys_db_object>
+        <sys_id>06b7454ef23e4118898c4d0d827c1440</sys_id>
+        <sys_metadata>37bb871fc9b413107f44036437338292</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_motor_clai_0_motor_claims</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_parent display_value="">33bb871fc9b413107f440364373382c0</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_scope_delete display_value="">6f4671e526914e4f8e3409945a9427d9</sys_scope_delete>
+        <sys_update_name>sys_security_acl_37bb871fc9b413107f44036437338292</sys_update_name>
+        <sys_update_version display_value="sys_security_acl_37bb871fc9b413107f44036437338292">bfbb871fc9b413107f440364373382b3</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 09:21:36</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

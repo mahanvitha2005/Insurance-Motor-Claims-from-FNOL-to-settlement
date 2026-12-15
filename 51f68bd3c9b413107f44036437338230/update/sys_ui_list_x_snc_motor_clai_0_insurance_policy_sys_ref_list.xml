@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_list parent="" relationship="" sys_domain="global" table="x_snc_motor_clai_0_insurance_policy" version="2" view="sys_ref_list">
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>policy_status</element>
+            <list_id display_value="x_snc_motor_clai_0_insurance_policy" element="NULL" name="x_snc_motor_clai_0_insurance_policy" parent="NULL" relationship="NULL" sys_domain="global" view="09f22e33292103107f44f3a98c182477">1a970d41100d13107f44807318b5ec64</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>0</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 10:12:59</sys_created_on>
+            <sys_id>1a970d41100d13107f44807318b5ec65</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 10:12:59</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>policy_number</element>
+            <list_id display_value="x_snc_motor_clai_0_insurance_policy" element="NULL" name="x_snc_motor_clai_0_insurance_policy" parent="NULL" relationship="NULL" sys_domain="global" view="09f22e33292103107f44f3a98c182477">1a970d41100d13107f44807318b5ec64</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>1</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 10:12:59</sys_created_on>
+            <sys_id>92970d41100d13107f44807318b5ec66</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 10:12:59</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>insured_declared_value_idv</element>
+            <list_id display_value="x_snc_motor_clai_0_insurance_policy" element="NULL" name="x_snc_motor_clai_0_insurance_policy" parent="NULL" relationship="NULL" sys_domain="global" view="09f22e33292103107f44f3a98c182477">1a970d41100d13107f44807318b5ec64</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>2</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 10:12:59</sys_created_on>
+            <sys_id>2a970d41100d13107f44807318b5ec66</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 10:12:59</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>policy_type</element>
+            <list_id display_value="x_snc_motor_clai_0_insurance_policy" element="NULL" name="x_snc_motor_clai_0_insurance_policy" parent="NULL" relationship="NULL" sys_domain="global" view="09f22e33292103107f44f3a98c182477">1a970d41100d13107f44807318b5ec64</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>3</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 10:12:59</sys_created_on>
+            <sys_id>ae970d41100d13107f44807318b5ec66</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 10:12:59</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>policy_start_date</element>
+            <list_id display_value="x_snc_motor_clai_0_insurance_policy" element="NULL" name="x_snc_motor_clai_0_insurance_policy" parent="NULL" relationship="NULL" sys_domain="global" view="09f22e33292103107f44f3a98c182477">1a970d41100d13107f44807318b5ec64</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>4</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 10:12:59</sys_created_on>
+            <sys_id>26970d41100d13107f44807318b5ec67</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 10:12:59</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>policy_end_date</element>
+            <list_id display_value="x_snc_motor_clai_0_insurance_policy" element="NULL" name="x_snc_motor_clai_0_insurance_policy" parent="NULL" relationship="NULL" sys_domain="global" view="09f22e33292103107f44f3a98c182477">1a970d41100d13107f44807318b5ec64</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>5</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 10:12:59</sys_created_on>
+            <sys_id>aa970d41100d13107f44807318b5ec67</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 10:12:59</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>sys_created_on</element>
+            <list_id display_value="x_snc_motor_clai_0_insurance_policy" element="NULL" name="x_snc_motor_clai_0_insurance_policy" parent="NULL" relationship="NULL" sys_domain="global" view="09f22e33292103107f44f3a98c182477">1a970d41100d13107f44807318b5ec64</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>6</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 10:12:59</sys_created_on>
+            <sys_id>22970d41100d13107f44807318b5ec68</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 10:12:59</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>sys_created_by</element>
+            <list_id display_value="x_snc_motor_clai_0_insurance_policy" element="NULL" name="x_snc_motor_clai_0_insurance_policy" parent="NULL" relationship="NULL" sys_domain="global" view="09f22e33292103107f44f3a98c182477">1a970d41100d13107f44807318b5ec64</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>7</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 10:12:59</sys_created_on>
+            <sys_id>a6970d41100d13107f44807318b5ec68</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 10:12:59</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>coverage_description</element>
+            <list_id display_value="x_snc_motor_clai_0_insurance_policy" element="NULL" name="x_snc_motor_clai_0_insurance_policy" parent="NULL" relationship="NULL" sys_domain="global" view="09f22e33292103107f44f3a98c182477">1a970d41100d13107f44807318b5ec64</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>8</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 10:12:59</sys_created_on>
+            <sys_id>2e970d41100d13107f44807318b5ec68</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 10:12:59</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>premium_amount</element>
+            <list_id display_value="x_snc_motor_clai_0_insurance_policy" element="NULL" name="x_snc_motor_clai_0_insurance_policy" parent="NULL" relationship="NULL" sys_domain="global" view="09f22e33292103107f44f3a98c182477">1a970d41100d13107f44807318b5ec64</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>9</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 10:12:59</sys_created_on>
+            <sys_id>a2970d41100d13107f44807318b5ec69</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 10:12:59</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>policyholder</element>
+            <list_id display_value="x_snc_motor_clai_0_insurance_policy" element="NULL" name="x_snc_motor_clai_0_insurance_policy" parent="NULL" relationship="NULL" sys_domain="global" view="09f22e33292103107f44f3a98c182477">1a970d41100d13107f44807318b5ec64</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>10</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 10:12:59</sys_created_on>
+            <sys_id>2a970d41100d13107f44807318b5ec69</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 10:12:59</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element/>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <name>x_snc_motor_clai_0_insurance_policy</name>
+            <parent/>
+            <position/>
+            <relationship/>
+            <sum>false</sum>
+            <sys_class_name>sys_ui_list</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-07 10:12:59</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>1a970d41100d13107f44807318b5ec64</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_snc_motor_clai_0_insurance_policy</sys_name>
+            <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+            <sys_update_name>sys_ui_list_x_snc_motor_clai_0_insurance_policy_sys_ref_list</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-07 10:12:59</sys_updated_on>
+            <sys_user/>
+            <view display_value="Reference List" name="sys_ref_list">09f22e33292103107f44f3a98c182477</view>
+            <view_name/>
+        </sys_ui_list>
+    </sys_ui_list>
+</record_update>

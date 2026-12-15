@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_motor_clai_0.ClaimSenseTaskStatusHelper</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>ClaimSenseTaskStatusHelper</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var ClaimSenseTaskStatusHelper = Class.create();
+
+ClaimSenseTaskStatusHelper.prototype = {
+    initialize: function() {},
+
+    markTaskDone: function(taskId) {
+
+        if (!taskId) {
+            return 'ERROR: Task ID is missing';
+        }
+
+        var task = new GlideRecord('sys_di_task');
+
+        if (!task.get(taskId)) {
+            return 'ERROR: Document Task not found';
+        }
+
+        task.setValue('status', 'done');
+        task.update();
+
+        return 'SUCCESS: Document Task status updated to Done';
+    },
+
+    type: 'ClaimSenseTaskStatusHelper'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 04:47:14</sys_created_on>
+        <sys_id>c6008413588513107f449b8d38257b12</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ClaimSenseTaskStatusHelper</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_script_include_c6008413588513107f449b8d38257b12</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 04:47:14</sys_updated_on>
+    </sys_script_include>
+</record_update>

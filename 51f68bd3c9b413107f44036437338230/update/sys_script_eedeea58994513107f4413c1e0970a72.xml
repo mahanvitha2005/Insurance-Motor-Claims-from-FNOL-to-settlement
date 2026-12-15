@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>true</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_snc_motor_clai_0_claim_documents</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Recalculate Missing Documents</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[
+(function executeRule(current, previous) {
+
+    // Get the affected claim ID
+    var claimId = '';
+
+    if (current.operation() == 'delete') {
+        claimId = previous.getValue('claim');
+    } else {
+        claimId = current.getValue('claim');
+    }
+
+    if (!claimId) {
+        return;
+    }
+
+    // Recalculate missing documents for a claim
+    function calculateMissingDocuments(targetClaimId) {
+
+        var requiredDocuments = [
+            'driving_licence',
+            'rc',
+            'accident_photos',
+            'repair_estimate'
+        ];
+
+        var approvedDocuments = {};
+
+        // Find approved documents linked to this claim
+        var docGR = new GlideRecord(
+            'x_snc_motor_clai_0_claim_documents'
+        );
+
+        docGR.addQuery('claim', targetClaimId);
+        docGR.addQuery('document_status', 'approved');
+        docGR.query();
+
+        while (docGR.next()) {
+
+            var documentType = docGR.getValue('document_type');
+
+            if (documentType) {
+                approvedDocuments[documentType] = true;
+            }
+        }
+
+        // Identify documents that are not approved
+        var missingDocuments = [];
+
+        for (var i = 0; i < requiredDocuments.length; i++) {
+
+            if (approvedDocuments[requiredDocuments[i]] !== true) {
+                missingDocuments.push(requiredDocuments[i]);
+            }
+        }
+
+        // Update the Motor Claims record
+        var claimGR = new GlideRecord(
+            'x_snc_motor_clai_0_motor_claims'
+        );
+
+        if (claimGR.get(targetClaimId)) {
+
+            var missingValue = missingDocuments.join(', ');
+
+            if (claimGR.getValue('missing_documents') != missingValue) {
+
+                claimGR.setValue('missing_documents', missingValue);
+                claimGR.update();
+            }
+        }
+    }
+
+    // Recalculate the current claim
+    calculateMissingDocuments(claimId);
+
+    // If a document was moved to another claim,
+    // recalculate its previous claim as well.
+    if (current.operation() == 'update' &&
+        previous.getValue('claim') &&
+        previous.getValue('claim') != claimId) {
+
+        calculateMissingDocuments(previous.getValue('claim'));
+    }
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 09:58:41</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>eedeea58994513107f4413c1e0970a72</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>Recalculate Missing Documents</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_script_eedeea58994513107f4413c1e0970a72</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 15:58:20</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=eedeea58994513107f4413c1e0970a72"/>
+</record_update>

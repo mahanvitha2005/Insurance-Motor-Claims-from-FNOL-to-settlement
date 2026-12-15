@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>false</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>sys_di_extracted_value</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>ClaimSense - Complete Driving Licence Ta</name>
+        <order>90</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[
+(function executeRule(current, previous) {
+
+    // Get the Document Task reference
+    var taskId = current.getValue('task');
+
+    if (!taskId) {
+        return;
+    }
+
+    // Get the Document Task
+    var task = new GlideRecord('sys_di_task');
+
+    if (!task.get(taskId)) {
+        return;
+    }
+
+    // Process only ClaimSense driving licence documents
+    if (task.getValue('source_table') !=
+        'x_snc_motor_clai_0_claim_documents') {
+        return;
+    }
+
+    // Do not process an already completed task
+    var status = task.getValue('status');
+
+    if (status == 'done') {
+        return;
+    }
+
+    // Only complete tasks currently awaiting processing
+    if (status != 'new' && status != 'inprogress') {
+        return;
+    }
+
+    // Required extraction fields
+    var required = {
+        driving_licence_number: false,
+        holder_name: false,
+        date_of_birth: false,
+        validity_date: false,
+        vehicle_class: false
+    };
+
+    // Read all extracted values for this task
+    var extracted = new GlideRecord('sys_di_extracted_value');
+    extracted.addQuery('task', taskId);
+    extracted.query();
+
+    while (extracted.next()) {
+
+        var keyId = extracted.getValue('key');
+        var data = extracted.getValue('data');
+
+        if (!keyId || !data || data.trim() == '') {
+            continue;
+        }
+
+        var key = new GlideRecord('sys_di_key');
+
+        if (key.get(keyId)) {
+
+            var keyName = key.getValue('name');
+
+            if (Object.prototype.hasOwnProperty.call(
+                required, keyName)) {
+
+                required[keyName] = true;
+            }
+        }
+    }
+
+    // Verify that all five values are available
+    for (var field in required) {
+        if (!required[field]) {
+            return;
+        }
+    }
+
+    // All five values extracted: complete the task
+    task.setValue('status', 'done');
+    task.update();
+
+    gs.info('ClaimSense: Driving Licence Document Task automatically marked Done: ' + taskId);
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 17:16:34</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>4da1a98b35c193107f4499a631a6f2f9</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>ClaimSense - Complete Driving Licence Ta</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_script_4da1a98b35c193107f4499a631a6f2f9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 17:26:46</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=4da1a98b35c193107f4499a631a6f2f9"/>
+</record_update>

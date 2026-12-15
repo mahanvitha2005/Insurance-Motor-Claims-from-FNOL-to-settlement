@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_input_choice">
+    <sys_sg_input_choice action="INSERT_OR_UPDATE">
+        <image_url/>
+        <input display_value="Claim Type">8d11f50910c553107f44807318b5ec31</input>
+        <label>Reimbursement</label>
+        <order>200</order>
+        <selected_image_url/>
+        <sys_class_name>sys_sg_input_choice</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 11:05:20</sys_created_on>
+        <sys_id>c32ddad12c4d13107f4433d422bd0f13</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Reimbursement</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_input_choice_c32ddad12c4d13107f4433d422bd0f13</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 11:05:20</sys_updated_on>
+        <value>reimbursement</value>
+    </sys_sg_input_choice>
+</record_update>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+    <sp_container action="DELETE">
+        <aria_label/>
+        <background_color/>
+        <background_image/>
+        <background_style>default</background_style>
+        <bootstrap_alt>false</bootstrap_alt>
+        <class_name/>
+        <container_class_name/>
+        <name>Motor Claims Management Home - Container 2</name>
+        <order>2</order>
+        <semantic_tag/>
+        <sp_page display_value="motor_claims_management_home">06f0514510cd13107f44807318b5ec1c</sp_page>
+        <subheader>false</subheader>
+        <sys_class_name>sp_container</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 11:00:32</sys_created_on>
+        <sys_id>c7721901100153107f44807318b5ec48</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Motor Claims Management Home - Container 2</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sp_container_c7721901100153107f44807318b5ec48</sys_update_name>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-13 05:19:09</sys_updated_on>
+        <title/>
+        <width>container</width>
+    </sp_container>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</application>
+        <file_path/>
+        <instance_id>b105706197b0175007d2fd81c153afde</instance_id>
+        <instance_name>sya-nov-3729-0044</instance_name>
+        <name>sp_container_c7721901100153107f44807318b5ec48</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container"><sp_container action="INSERT_OR_UPDATE"><aria_label/><background_color/><background_image/><background_style>default</background_style><bootstrap_alt>false</bootstrap_alt><class_name/><container_class_name/><name>Motor Claims Management Home - Container 2</name><order>2</order><semantic_tag/><sp_page display_value="motor_claims_management_home">06f0514510cd13107f44807318b5ec1c</sp_page><subheader>false</subheader><sys_class_name>sp_container</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 11:00:32</sys_created_on><sys_id>c7721901100153107f44807318b5ec48</sys_id><sys_mod_count>3</sys_mod_count><sys_name>Motor Claims Management Home - Container 2</sys_name><sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package><sys_policy/><sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope><sys_update_name>sp_container_c7721901100153107f44807318b5ec48</sys_update_name><sys_updated_by>23KD1A1560</sys_updated_by><sys_updated_on>2026-12-13 05:19:09</sys_updated_on><title/><width>container</width></sp_container></record_update>]]></payload>
+        <payload_hash>156104253</payload_hash>
+        <record_name>Motor Claims Management Home - Container 2</record_name>
+        <reverted_from/>
+        <source>9e23baba358513107f4499a631a6f288</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>23KD1A1560</sys_created_by>
+        <sys_created_on>2026-12-13 05:19:09</sys_created_on>
+        <sys_id>38edf67235c913107f4499a631a6f287</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a26dd7333b0000001</sys_recorded_at>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-13 05:19:09</sys_updated_on>
+        <type>Container</type>
+        <update_guid>78edf672d2c913108c460195d47b2686</update_guid>
+        <update_guid_history>78edf672d2c913108c460195d47b2686:156104253,e4c9b6b66249131088c134c73a53a1df:123349788,48c976b640491310d488bba9b8656ea7:156104253,cf721901b601531072c93eeebd876349:188858718</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Motor Claims Management Home - Container 2">1aedba7235c913107f4499a631a6f275</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>23KD1A1560</sys_created_by>
+        <sys_created_on>2026-12-13 05:19:16</sys_created_on>
+        <sys_db_object display_value="" name="sp_container">sp_container</sys_db_object>
+        <sys_id>7df23ac468cc4137861f2d9bd3aecc29</sys_id>
+        <sys_metadata>c7721901100153107f44807318b5ec48</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Motor Claims Management Home - Container 2</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_scope_delete display_value="">6f4671e526914e4f8e3409945a9427d9</sys_scope_delete>
+        <sys_update_name>sp_container_c7721901100153107f44807318b5ec48</sys_update_name>
+        <sys_update_version display_value="sp_container_c7721901100153107f44807318b5ec48">38edf67235c913107f4499a631a6f287</sys_update_version>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-13 05:19:16</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

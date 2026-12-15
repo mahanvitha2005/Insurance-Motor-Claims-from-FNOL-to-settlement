@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>false</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>labelCacheCleanUpExecuted=true</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <compiler_build/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>Sends daily reminders for motor claims pending for more than seven days</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>claim_pending_reminder_flows</internal_name>
+        <label_cache>[{"name":"d2427be8-38c7-46c3-a4bd-fa833218cf5d.item","label":"2➛Motor Claims Record","reference":"x_snc_motor_clai_0_motor_claims","reference_display":"Motor Claims Record","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{},"attributes":{"pills_draggable_outside_block":"false","pills_draggable_inside_block":"true"}},{"name":"28033a89-e0ca-4aeb-a3a5-4b624485e45d.__action_status__.message","label":"1➛Action Status➛Message","reference":"","reference_display":"","type":"string","base_type":"string","parent_table_name":null,"column_name":"","choices":[{"label":null,"value":null,"order":0.0}],"usedInstances":{"10639d9a-3ce5-47e4-ad0a-68a7c1df31c3":["record"]},"attributes":{"":""}},{"name":"28033a89-e0ca-4aeb-a3a5-4b624485e45d.Records","label":"1➛Motor Claims Records","reference":"x_snc_motor_clai_0_motor_claims","reference_display":"Motor Claims Records","type":"records","base_type":"records","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}}]</label_cache>
+        <latest_snapshot/>
+        <master_snapshot/>
+        <master_snapshot_digest/>
+        <name>Claim Pending Reminder Flows</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>draft</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>123456</sys_created_by>
+        <sys_created_on>2026-12-14 08:14:47</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>c7af209b580d13107f449b8d38257b23</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_name>Claim Pending Reminder Flows</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_hub_flow_c7af209b580d13107f449b8d38257b23</sys_update_name>
+        <sys_updated_by>123456</sys_updated_by>
+        <sys_updated_on>2026-12-14 08:36:11</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>ea84bcd3584d13107f449b8d38257b48</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=c7af209b580d13107f449b8d38257b23"/>
+    <sys_variable_value action="delete_multiple" query="document_key=c7af209b580d13107f449b8d38257b23"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=c7af209b580d13107f449b8d38257b23"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=c7af209b580d13107f449b8d38257b23^sys_idNOT IN83af209b580d13107f449b8d38257b24"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>c7af209b580d13107f449b8d38257b23</id>
+        <name>Claim Pending Reminder Flows</name>
+        <sys_created_by>123456</sys_created_by>
+        <sys_created_on>2026-12-14 08:14:47</sys_created_on>
+        <sys_id>83af209b580d13107f449b8d38257b24</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>123456</sys_updated_by>
+        <sys_updated_on>2026-12-14 08:14:47</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=83af209b580d13107f449b8d38257b24"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=c7af209b580d13107f449b8d38257b23"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=c7af209b580d13107f449b8d38257b23"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=c7af209b580d13107f449b8d38257b23"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=c7af209b580d13107f449b8d38257b23^sys_idNOT INd6bfac1b580d13107f449b8d38257bbd"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Claim Pending Reminder Flows">c7af209b580d13107f449b8d38257b23</flow>
+        <generation_source/>
+        <name>Daily</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>123456</sys_created_by>
+        <sys_created_on>2026-12-14 08:15:00</sys_created_on>
+        <sys_id>d6bfac1b580d13107f449b8d38257bbd</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>123456</sys_updated_by>
+        <sys_updated_on>2026-12-14 08:15:26</sys_updated_on>
+        <trigger_definition display_value="Daily">89142dc0c32222002841b63b12d3ae8a</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/21Sy27bMBD8lYJnVaDspG10KxIYCJA0QG3kEgTCSlzZRPlQSMqJavjfu5Ro1Wkj8MLZ3dmZEZ8OTEGNipVsIzWyjEkT0BlQm6FDQrdKCqzCVNNgBATrBlYG12PGWmf1BnWnIFBzC8oTaJ1Ax8qC84ztQfW4HvytIC5iMKAja+Ibq3Qtrr7yz7yg84lflZzToaqQnoiHx9RESLOTSjg0rHx6zlgHjthC3HWYZd9J8+ujZhkFLEFcoGh4s1zQx/ni20VRf1nWxUIsAfGSpv5J473e8EEmEbt7P3QeAL4FNALFnM5/GToE8WDUMHfsyMtkQcObl78xUTlskfw0KYz5WqWgJri9gQBrom5C7+bcrGzQT0kIbKFX4focmxoeuiCtmUYC1Oo0bVWvzY8pCTYTnP2X3pMI7KLRKD35aNc7+/rzpHIlzZhKKirbgJpvEIKTdR+ingNDhZqIKg1dJ8226pzdy3GYtOh8jD9vlX2lpV5uTQ5NFJ5TrpCvCL8Z4UdwMrq4JxoaPmbMD/5agfd/vVCI1UsflUzOkodqiuE4P8KVRJWesG+c7MJ3Wrk/vfnj8x+CTzmKSAMAAA==</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>daily</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=c7af209b580d13107f449b8d38257b23^sys_idNOT IN621030db580d13107f449b8d38257bf6,cb3434d3584d13107f449b8d38257bfc"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Claim Pending Reminder Flows">c7af209b580d13107f449b8d38257b23</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>123456</sys_created_by>
+        <sys_created_on>2026-12-14 08:16:39</sys_created_on>
+        <sys_id>621030db580d13107f449b8d38257bf6</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>123456</sys_updated_by>
+        <sys_updated_on>2026-12-14 08:22:16</sys_updated_on>
+        <ui_id>28033a89-e0ca-4aeb-a3a5-4b624485e45d</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VWTU/jMBD9K92co8qlpbA9gQpISGWRoOLCspYTO62FE2djpx9U/PcdO1+lDaVd5dDVniLPOJ7nN+/Zfl45nDoDBwU9hEjn9PwMoW4XoX6/65OO53X7voe80++O60QkZDBTyURjvYwZhGZEpGWMKB9ClKtYkOVTniEtLVtvEPenXNCERc7g+cV1YpLAapolzmC1kdoXjiAeEzD1EWq3xhmeGoj2M4AakvvFeJT/OiyCMqEGStd12EKziDLAEBChmOuEJKJEy2RZRhJG6H0kqsCURxpWc8zkheJvUK97YuYFDHblsyxXDnFOURYOrogmjzpJfZ0m+dQMrAI+VuU2SyJrOM/ho3e3mv9m5pPN+ZSt/9B5B74pC0gq9PDvanYOrXliamYbvI81l9B1p2v6QjxRbF+KNIx+ZL10SoRPNWLLMlefaC5VQDaLTUNNh/J2BY9TOX8ounHDI4srTwrpE1GOiNYJ91JteFk5AcUBZ4JiHgkemUrQNiMfJlgIFXBI4phHExwncsbtqrCXsD0RMGgHQs4NF3wStYlvdt4GYZH2DcSvbPiJJNywcAfLwM+uKTiFX/N6WPkJjzWeczphuqpezKJSz4l4rcvnisNFo+z2nHfXUUs1FESpimyQKf6dGg4y6nP2sG2U/cWiuIQdzFhOlNGAta1/ttO2pxsWzRq9rpelwj74SzNqCm6dJlv5w06VPeAVDN0btba85WeI82Ml04Od8fFouTGJ1o8sUUi/sePlHDVzvNTZf9ueB7lz23ZGhv+O6w43RcbNF87o7bzQ+p1KZ9BknDAFlKo1Z3QQQtt+6LhZ+DAb7IGlsMEdWbQeSjC1CHMngEjZxJ5a6za4LaO5B3qNeaB3vB4omlV7OxU9a/hyOhY3fGWE890vO1TJzJcR5Qbjug8+3gAP16PL8e3T9Wh8QclSBnPGXi/IRF6c/fIF4SFWmuhUffuZQjHqC6kYrctEqRBf3TYN1zrMsnuwVlh2uE5bHZXFi3gzNqpboHjmNWhbdLzGbfzyOhZX7nVH7RZZz6v0lC1XuXKBVeTjUIIasJE8RmuDUG1b685kW8Mi26QZLM7CDOMc6Abu3AJ2WPd6s79tvN7Q//l6O857CQBxAQrBWQuVTBNL5QwUlyqbSEiksrUavMVe/gBYVWKDMBEAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=621030db580d13107f449b8d38257bf6"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Notification">0d8dd9f10f11101051218e8ebc767e27</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Claim Pending Reminder Flows">c7af209b580d13107f449b8d38257b23</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>d2427be8-38c7-46c3-a4bd-fa833218cf5d</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>123456</sys_created_by>
+        <sys_created_on>2026-12-14 08:34:43</sys_created_on>
+        <sys_id>cb3434d3584d13107f449b8d38257bfc</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>123456</sys_updated_by>
+        <sys_updated_on>2026-12-14 08:36:01</sys_updated_on>
+        <ui_id>ccf543b8-3197-4575-bfe8-709d2701b687</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/9VWy27bOhD9FYNry5BEyZK9KxIEKNCmF03bTVAQfAxjAtSjEpXG18i/dyjJjuU8blM0i7vUcMg5c2bOjK53xCiyJkmUK7XSUaijKAqjMI3iKIcchMyWGdCczEnJC0DPsnJGG8mdqUq03nLbefNSL9UySbM0D1VEozDTSbISuaJ5nGYiz9BVmba2fPttvHFmuSlm/0CpTHkz+wyFKRU06Cc3xqoGSrK+/j4nNW8wsMOT9e7k6HeRWy7AouvlFPrTCblt7a0NaMBAEkbTh/GNz0f2qvGA13RO4M5hHoB4NLctzEnBS8Vd1WzJ2jUdGhrg6lNptwePjSkdvke8711r/sWgNJ4fxV2TdtvCLZSOQcGNZVyOEA8+bKT0cW76nDt+haGl6xoY4shNZSS0A3cKNO+sOzu2DQ6f6v6N/orjwr6ERFa2K8rLgUiuNUgHimkDVrGqZP0dcgi2rzxauhbBQ+1J8zQMHOmrTfXzQPDF0A97vmwluT186Svgjdxc+Ei+hh7BnHDnGiM65xPaTQu7Jj6Gj2y+PFNOsFD4HAte19iSrG6qW9NDwDyLxY3Fj4W21U9E3pqbcjHQsMBC88UF2s978zfeGE/bR3ym7+ch4klPteDYSAvzDzBdNQX3HdFn2F/7WpofHbzvu3wVQUbjPFgtYxkkQNNAKEqDKBISgIOOVUTu575QqKu2HUsyNAv70XnqSF+JkXM2cOKBsp49f1k2pnbvMKtbGJm+n+8HhHpJZvHRgGhAojCORsNup+IkzgTkAc1lFiRLSQOeCBVonlOK70idqoVxUNzfP54Tr58I/w3VHso/Yj3FPk4BVcmu7wmjTubA+Xgye3/+MAmilyfBaPmTUfCM6v++0k9F/Sbqnep0qsgpsW+uyWmFJ5pTuMXoKpRBFqc0SELJA1xoIuAi1mmSLPOleFvN5S+vtvihb4/efNDdHWtLyYoKm49JXLYsPPoo2sdK++hPZ2f709ep7jfA7lX3pe+1p8GPwntk+3B8d3Y5HIyyi18pu6Ffn1BdHv6PVHfYhH9FdhNe31x1k/JORCeFEFrAKsDFhosuw6WRxzwLIA0l1TEN8c/yD0T3nNS+/wLUub5GAQsAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=cb3434d3584d13107f449b8d38257bfc"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=c7af209b580d13107f449b8d38257b23"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=c7af209b580d13107f449b8d38257b23^sys_idNOT INa471bc1b580d13107f449b8d38257bb1"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">a871bc1b580d13107f449b8d38257bb0</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Claim Pending Reminder Flows">c7af209b580d13107f449b8d38257b23</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>123456</sys_created_by>
+        <sys_created_on>2026-12-14 08:22:31</sys_created_on>
+        <sys_id>a471bc1b580d13107f449b8d38257bb1</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>123456</sys_updated_by>
+        <sys_updated_on>2026-12-14 08:34:43</sys_updated_on>
+        <ui_id>d2427be8-38c7-46c3-a4bd-fa833218cf5d</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51TTWvjMBD9Lzo7xl8JSW6lpVDobiEtvSwljKVxIipLXklO6jX+7zuKHbf0tOzJnjdf7z2Pe2Za37TevZgb5+RBs+2vt4hJHTB675kUbMvSjag2abLhebbKsyTJ1kVarvIyzUQOKFYsYhpqpErpsXYUnkC1Ie77bJ3kOaw3C0w4LArAcgE5LBdFucqKYr3EYiniHXJjhRsGahXSNQq61/+fwI9SCYuTmAYscfNo2bb/lvpXcQpKVFT6MKn7JtZ3TQjtSGECHqee3YzSI5DIkojhh0ctkNZXoBxGrAYtwBvbsa23LQEWQTxp1c0VR6k9jWOh9sPJP7QxTZJQWCEJ4jgm53A/+TjC1R14eKbR3Ld2KuVHIzm60QqBFbTK337FxoKnxkujxxYPpbp2G9XW+ufoBJsHXD8bIa0jEtgEoYH6pKN6Pprz7sryXuqLKVNSGQ5qjsB7K8vWBz49Q4U1DdrX0DRSH/aNNSd5aSYudXxQFMSVMmdaGk45Bh6Ix+QrxPeE313gV7AyqPhBY6h5iJjr3K0C5z61kIn7321gMiqbNOxHG0ILt7LxN7TghBPd4S1c/Th79pRLRxReAvZw/adCoqMLkvwrdDb2PZD/xIa/zB5v3p0DAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=c7af209b580d13107f449b8d38257b23"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=c7af209b580d13107f449b8d38257b23"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_c7af209b580d13107f449b8d38257b23"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_c7af209b580d13107f449b8d38257b23"/>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=c7af209b580d13107f449b8d38257b23"/>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=c7af209b580d13107f449b8d38257b23"/>
+</record_update>

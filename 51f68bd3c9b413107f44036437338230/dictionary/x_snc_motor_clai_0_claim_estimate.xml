@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="38fa0500340513107f44bd73df38e5bf" label="Claim Estimate" max_length="40" name="x_snc_motor_clai_0_claim_estimate" type="collection">
+        <element attributes="edge_encryption_enabled=true" label="Estimate Date" max_length="40" name="estimate_date" type="glide_date"/>
+        <element attributes="encode_utf8=false" label="Garage" max_length="32" name="garage" reference="x_snc_motor_clai_0_motor_garage" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Labour Cost" max_length="40" name="labour_cost" type="string"/>
+        <element attributes="edge_encryption_enabled=true" choice="1" label="Estimate Status" max_length="40" name="estimate_status" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Draft" sequence="0" value="draft"/>
+                <element inactive_on_update="false" label="Under Review" sequence="2" value="under_review"/>
+                <element inactive_on_update="false" label="Approved" sequence="3" value="approved"/>
+                <element inactive_on_update="false" label="Submitted" sequence="1" value="submitted"/>
+                <element inactive_on_update="false" label="Rejected" sequence="4" value="rejected"/>
+                <element inactive_on_update="false" label="Revision Required" sequence="5" value="revision_required"/>
+            </choice>
+        </element>
+        <element attributes="encode_utf8=false" label="Claim" max_length="32" name="claim" reference="x_snc_motor_clai_0_motor_claims" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Total Estimate" max_length="40" name="total_estimate" type="string"/>
+        <element attributes="edge_encryption_enabled=true" display="true" label="Estimate Number" max_length="40" name="estimate_number" type="string"/>
+        <element attributes="encode_utf8=false" label="Submitted By" max_length="32" name="submitted_by" reference="sys_user" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Parts Cost" max_length="40" name="parts_cost" type="string"/>
+        <index name="index">
+            <element name="claim"/>
+        </index>
+        <index name="index2">
+            <element name="garage"/>
+        </index>
+        <index name="index3">
+            <element name="submitted_by"/>
+        </index>
+    </element>
+</database>

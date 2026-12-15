@@ -1,0 +1,1042 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=2243000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>claim_auto_garage_assignment</internal_name>
+        <label_cache>[{"name":"Created_1.current.claim_type","label":"Trigger - Record Created➛Motor Claims Record➛Claim Type","reference":"","reference_display":"Claim Type","type":"choice","base_type":"choice","parent_table_name":"x_snc_motor_clai_0_motor_claims","column_name":"claim_type","choices":[{"label":"-- None --","sequence":-1.0,"used":false,"reference":false,"image":"","rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"sequence":10.0,"used":false,"label":"Cashless","reference":false,"image":"","rawLabel":"Cashless","selected":false,"missing":false,"value":"cashless","parameters":{"name":"x_snc_motor_clai_0_motor_claims","dependent_values":[""],"dependent_values_map":{"":"Cashless"}}},{"sequence":20.0,"used":false,"label":"Reimbursement","reference":false,"image":"","rawLabel":"Reimbursement","selected":false,"missing":false,"value":"reimbursement","parameters":{"name":"x_snc_motor_clai_0_motor_claims","dependent_values":[""],"dependent_values_map":{"":"Reimbursement"}}}],"usedInstances":{"7594486d-6c51-4ddc-af56-9a831f82ee3c":["condition"]}},{"name":"Created_1.current","label":"Trigger - Record Created➛Motor Claims Record","reference":"x_snc_motor_clai_0_motor_claims","reference_display":"Motor Claims","type":"reference","base_type":"reference","usedInstances":{"6718a634-4c72-45dd-9e68-7345c97fd3bd":["record"],"de7970c2-ae9f-4372-bbe0-53fccdefe8da":["record"],"fdf75fa2-0d8a-4dac-a076-4a699116528c":["record"],"4a410584-3dc5-469a-bbb8-3f9c1c5cb5e9":["record"]},"attributes":{}},{"name":"ebe41151-4029-4774-8462-c6810c0878f9.Record.garage_name","label":"3➛Motor garage  Record➛Garage Name","reference":"","reference_display":"Garage Name","type":"string","base_type":"string","parent_table_name":"x_snc_motor_clai_0_motor_garage","column_name":"garage_name","usedInstances":{"de7970c2-ae9f-4372-bbe0-53fccdefe8da":["assigned_garage","garage_assigned"]}},{"name":"8eacf8dd-6afc-4a02-b9e4-39d2d097a93a.Record.garage_name","label":"6➛Motor garage  Record➛Garage Name","reference":"","reference_display":"Garage Name","type":"string","base_type":"string","parent_table_name":"x_snc_motor_clai_0_motor_garage","column_name":"garage_name","usedInstances":{"4a410584-3dc5-469a-bbb8-3f9c1c5cb5e9":["garage_assigned"]}}]</label_cache>
+        <master_snapshot>49913cffc1bc13107f44b9851e20c879</master_snapshot>
+        <master_snapshot_digest/>
+        <name>Claim Auto Garage Assignment</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>ba30fc3fc1bc13107f44b9851e20c86a</remote_trigger_id>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:06:44</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>3e8de8f7c1bc13107f44b9851e20c8c6</sys_id>
+        <sys_mod_count>30</sys_mod_count>
+        <sys_name>Claim Auto Garage Assignment</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_hub_flow_3e8de8f7c1bc13107f44b9851e20c8c6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:44:09</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>5316387bc1fc13107f44b9851e20c860</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=3e8de8f7c1bc13107f44b9851e20c8c6"/>
+    <sys_variable_value action="delete_multiple" query="document_key=3e8de8f7c1bc13107f44b9851e20c8c6"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="x_snc_motor_clai_0_motor_claims">^EQ<item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>true</on_insert>
+        <on_update>false</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:18:29</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>ba30fc3fc1bc13107f44b9851e20c86a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:18:29</sys_updated_on>
+        <table>x_snc_motor_clai_0_motor_claims</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_on_extended":"false","run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any"}</data>
+        <identifier>3e8de8f7c1bc13107f44b9851e20c8c6</identifier>
+        <identifier_type>flow</identifier_type>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:44:09</sys_created_on>
+        <sys_id>7216387bc1fc13107f44b9851e20c810</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 13:19:04</sys_updated_on>
+        <trigger display_value="">ba30fc3fc1bc13107f44b9851e20c86a</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=3e8de8f7c1bc13107f44b9851e20c8c6^sys_idNOT IN7216387bc1fc13107f44b9851e20c810"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=3e8de8f7c1bc13107f44b9851e20c8c6"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=3e8de8f7c1bc13107f44b9851e20c8c6^sys_idNOT INfa8de8f7c1bc13107f44b9851e20c8c7"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>3e8de8f7c1bc13107f44b9851e20c8c6</id>
+        <name>Claim Auto Garage Assignment</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:06:44</sys_created_on>
+        <sys_id>fa8de8f7c1bc13107f44b9851e20c8c7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:06:44</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=fa8de8f7c1bc13107f44b9851e20c8c7"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=3e8de8f7c1bc13107f44b9851e20c8c6^sys_idNOT IN7edd643bc1bc13107f44b9851e20c8e3,f2dd643bc1bc13107f44b9851e20c8fb"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Claim Auto Garage Assignment">3e8de8f7c1bc13107f44b9851e20c8c6</model>
+        <model_id>3e8de8f7c1bc13107f44b9851e20c8c6</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_3e8de8f7c1bc13107f44b9851e20c8c6</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:08:06</sys_created_on>
+        <sys_id>7edd643bc1bc13107f44b9851e20c8e3</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:24:21</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=7edd643bc1bc13107f44b9851e20c8e3"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Claim Auto Garage Assignment">3e8de8f7c1bc13107f44b9851e20c8c6</model>
+        <model_id>3e8de8f7c1bc13107f44b9851e20c8c6</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_3e8de8f7c1bc13107f44b9851e20c8c6</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:08:06</sys_created_on>
+        <sys_id>f2dd643bc1bc13107f44b9851e20c8fb</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:24:21</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=f2dd643bc1bc13107f44b9851e20c8fb"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=3e8de8f7c1bc13107f44b9851e20c8c6"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=3e8de8f7c1bc13107f44b9851e20c8c6"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=3e8de8f7c1bc13107f44b9851e20c8c6^sys_idNOT INaadd68f7c1bc13107f44b9851e20c8d0"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">3e8de8f7c1bc13107f44b9851e20c8c6</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:08:05</sys_created_on>
+        <sys_id>aadd68f7c1bc13107f44b9851e20c8d0</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:44:07</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VYXW/iOBT9K1GediVGygeU0rdZ2tFWmplqKbP7UHUjJ7HBWmMziZOWHfW/73U+ICQOhRJm6ROKndjnHp977jUPP0yGfMzMK3OKfIbNnkm5xBFHbLpaYhiWatjjaKHmFoiHSIpoZV7JKME9k0RiMcWLJUMSXiaIxTAoohBH5pXdM1PEEny/im9DWAm+z5Yp1jSLaXh+9mIeeAsBK3sBQ9SzKg+LGN4MaQx7rP4sPviiZo1xORvMKQsjzM2rh8eeuUQRbCMVhB+1KapwBCRAIwdbgWu7jmNZzmXf9i9c33ZCF2HLggXrnNRwSw01m6Dxs8Q8xOGajwZrEUbhHWer9RtzID1naIGeY/ovrH5pqfcIBuwBzufWj15BRz4czAUN8N1SUsHzkRxnPilYsuBfc/yKSExQwmRJJIwkMayHlwqyAlEgIvdz8TQpN/xEeRZdMclEgNj6CUkZUT+ROFaEE8qAei/nJhZJlKGf3IzvJtfeXx+n499vJt7k5n46uR1Pb67Nlywu73uiVswRFli8PJyX9el/opipA+TJwgc0PTMOIrqUHwNJ01J9L72NoseChzRjpaHqoJyKt1VdRr9L1pbVKuygsmMp7r9v/mgKOB88TLcXFwiFGLXo1icV3VYj10CTGhKq0e1ScDGyj4T7lvU/ibgwp7dq+AlxGXtSeCgMvQpLkPKwsApRhJhdb/aDcTqbgewpXyYyflXUeWwvryo4Sjh84K3Po6njjLY1f59pDGgeIAvv8fckJ/0DWBIpqSrwk8/FBpOEG4IbQRIBR9KAYzbKzYwMpJIGuV2gWUE0LMxwICvaIN/i6tMXGseUzyrBtGHJXmiCYasqotJyj8Hw2GWKN48krcVTS/WD89y2CfExcayhynLbcn1iW0NrgEjoWlbgVPK8CaYVpawJ5iT5fli2x5lU2R6nX6e4AG9Vc2UvKafbeVCSoCRSmMq4G2h2R9AcBa1mju5B7riWZT58va3OXaF13BmgMEXwRVjGuE/l38MfCRNP4LvHeyMREZ5FIuFh3ZTUFgaF3603TuOKPgr+2Y1i84bxS3Gov56bQ24OpZQ14qsOvNEltj/CfWyBJbrghv5gNPID5BAyvBhix6554waGFtu78MRXjj3V6abNH7VCTnX6P8AZjwDYcMmDAR7vj4Uwte6Yz70PH3yaY+4B1MhjyukadjhjNMTlXLfZ3tg63eT3sRlPLkfBwB4OgyHceCDjSR/7yO47AzQaXriXg1rGN6Dsgik1zPyUe1C8ijMgLW7wLZ86r4v9KWUbYylVOTq6hmefo3y/SvlUJ2Rk/iIiQ7Fr3G5eNO4xFMPsYnyqmi7kvFHNAclvML6FRHWGXwX/oEF3wosYh5vCPsS1IDu33qOmqHT7EI6+neH+5WBEXL0fkZHOjzZg2mGefS+ypxTSVlHpmpJ9EzPV5ndrF/GG3KrJpNpe7Oh/uiLF7pwU53SkuEf3XGUutl5J3wL2HdW7rAnprOgJjj1BtLZNiVH8NYlDw18Zco6BWwZdNuxsKBgnrCt599yoejBsFM3PyQqaOpM6KdfCgAkj+im0nKaq1XTT7d0ah0M0GLgtnfaofrfWAXoF79nXuIMlkuoUt7PQHbZufU1tqask1LYi9ixinUatr2THRa2tZa9FfXyV2vXPgAbFmdafx/8AjSMMZuQfAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=3e8de8f7c1bc13107f44b9851e20c8c6^sys_idNOT INfeede43bc1bc13107f44b9851e20c8d7,30dea0bbc1bc13107f44b9851e20c8f2,b03facbbc1bc13107f44b9851e20c86d,907434b7c1fc13107f44b9851e20c8a4,1cd4fcb7c1fc13107f44b9851e20c88d"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">3e8de8f7c1bc13107f44b9851e20c8c6</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:08:22</sys_created_on>
+        <sys_id>feede43bc1bc13107f44b9851e20c8d7</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:45:06</sys_updated_on>
+        <ui_id>02fe68f4-29ed-49e6-871e-d906d7fb2be5</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VXUW/iOBD+K1GeKZcQINC3UyuklXa30rbXl72V5cQOWGfsrO20pVX/+40TJ7CQArnCqad7ijKe2N/MfN948v3FZ8S/9EckmGbT6WgSB0EUBcF4HKU4TJJonCZBkoR+zxd4ScFTS2WQWeUUTA+YF40N6xRMhOmc49W9W8Gekd4z2NMF40RR4V9+/9Hzc6xgN0OVf/mytXQsHI4TysH1Fs727io8LRDLxyWcIVlav392n17VRqmIhRL1fPpkqCAUMGSYa9rzl1gQbKRaNRZFMbkRfG1YMGFgN986P2n2DOdFA+uXUYgqpdVa84pciipzdo0NvjWqSE2hnGsFVkM+Xpowm0S25NzBD157a/9n64+3/Qnd/CB8hXwTmuGCm6t/dmbY9cyBPbMK8CY3TELV/cjWBSe8Dl/yYim+VrX0G4T3LWSrVq7f4FyhIdk0twW1FXLlym4X8vFbXY0ZEyUut8hlinnzho1RLCmMzcuLnxGUMcoJYoIzYU+Csln6UE6XcAJa4jxnYo5yJR9YuSvEsuzPObz0My4fbS7YXPRxaiPvA7Fwfwb269J8jxWzWfgC28DHPXvgAj515yGdKpYb9MjInJr16bUXkeYR87/a1h3jUF2oMjz/tefrlb7iWOt1soGm6Gdhc1Cl3mUPlYUqPylR/A4RPFCXKMuBUrbhXtlisiXRqtAbfJlDW5hTsBO620p+XezWT44AVufmxvLUS1ZvYXUNpWJC6fFrU5nZBe9rtVCT/mSNZRKcprG0CX9XmJ10uSs4S8B36O2MsmrTcXc5VLk5pInp3qtsuuYZy9AS8slyTpGiKXBHI6woymQhCKqC2xCLTXbGlDbOeVcx3yiUXngSOOWZBfVKb6/x7iihw3HUEvqUeXUg7jTtQSBeGYjXBNIt7C4X+fBkehueSG/rS3KGGS+roQ3NN8pJlZLqjcv8QCH3MOLIm/5IUOFJQb1/FGiTQOtIcADriQeF8zSu01/XKcXJcIDHcRSGQRAGJA4mcRxOxkk2xvEwW2sUIS1SmDBg5wyoAtujmhp1nYPd/lONGV0bzRGoagpeS/FnEQSD2HgWFtTXq2EdBu4aSiIlp1hsdZQ7uBF+mzn8jq+jD9dV/pVb/L1qKNjddqYrU2uuz3XpF+wPwX4W9JOl2IQGg0lI0otJHMYXw4yML6YEjy7wNBnFEaHpMDvHeExGe6fQjVEglYIwG5feUBguN7WEj4ib7bf/tnc9umnvCIS19q42IbbBri/sbdvntg3qC+aEEgv+SyL7kKPymSZisneSxMM1n6rt1gp4Krv5UgIbUMoxQ4F7qf4NdwXxxa561arXXQ2HgdZquHNIt4A7DZSvbT+L5WdbP4vB//Nn8WMOXQCIcWAIqkqoZaHKVD4A/wpdLigstPtLOd2V8eNvLQYR05kVAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=feede43bc1bc13107f44b9851e20c8d7"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">3e8de8f7c1bc13107f44b9851e20c8c6</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>7594486d-6c51-4ddc-af56-9a831f82ee3c</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:12:20</sys_created_on>
+        <sys_id>30dea0bbc1bc13107f44b9851e20c8f2</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:45:06</sys_updated_on>
+        <ui_id>ebe41151-4029-4774-8462-c6810c0878f9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VX227bOBD9FUHPjleybMvO2yKBgQJtAzTZvHS7BCVSNrE0qZJUrsi/dyhRlmsrtrWxixT7JGhmSM7lnOHw67PPiH/uj0gwzabT0SQOgigKgvE4SnGYJNE4TYIkCf2eL/CSgqWWyiDzmFMQ3WFerGRYpyAiTOccP946DfaM9J5Ani4YJ4oK//zrt56fYwW7Gar88+cN1aHucJxQDqbXcLZ3U/nT4mL5OYczJEvr/49u6UUtlIpYV6KeTx8MFYSCDxnmmvb8JRYEG6keVxJFMbkSvBEsmDCwm2+NHzR7gvOigbXLKESV0kq3+kUuRZU4u8QGXxtVpKZQzrRyVkM+nldhrhLZknPnfvDSa+yfrD3etCd0fUH4AvkmNMMFNxf/7cyw65kDe2YV4FVumISq+5GtC054Hb7kxVJ8rmrprzy8bQFbpbl8BXOFhmTT3BbUVsiVK7teyPsvdTVmTJR+OSWXKearP2yMYklhbF6e/YygjFFOEBOcCXsSlM3Ch3K6hBPQEuc5E3OUK3nHyl0hlmV/zuGnn3F5b3PB5qKPUxt5H4CF+zOQX5biW6yYzcIn2AYW9+yBC1jqzkM6VSw36J6ROTXN6bUVkeYe83/b9A5xqC5UGZ7/0vP1o77gWOsm2QBT9L2wOahS77KHykKVS0ov/oQI7qhLlMVASdtwJ20x2aBoVeg1vMyhLcwpyAndbiU/K7v1kwMcq3NzZXHqJY+v+eoaSoWE0uLnpjKzCu9zpahBf7TGMgmO01jaiL9NzE683CacBeAb+HZCWrXxuDsdqtzs48R051U2bXDGMrSEfLKcU6RoCtjRCCuKMlkIgqrg1shik50xpY0z3mbMFwqlF54ETHlmQb3S2ltZd6TQ/jhqCn3IvDoQd5r2IBCvDMRbBdIt7C4X+fBofBseiW/NJTnDjJfV0Ibma+WkSkn1ymW+p5A7EHHgTX+gU+FRnXr7KNBGgdaRYI+vRx4UTtO4jn9dpxQnwwEex1EYBkEYkDiYxHE4GSfZGMfDrOEoQlqkMGHAzhlABbZHNTTqOgfb/acaM7o2mgO8qiF4KcXfRRAMYuNZt6C+Xu3WfsddQ0mk5BSLjY5yAzfCHzPnv8Pr6N11lV9yi7+VDQW72cx0JWrN9aku/YL9Jdj3gn6wEJvQYDAJSXo2icP4bJiR8dmU4NEZniajOCI0HWanGI/JaOcUujYKpFIQZuPSawzD5aYW8BGxE8s/KdYLTrVGVNhYSaNqeYh3WtyNsQfEVTP2Yj2wtmDra35T9rFtg/paOiIxg9+Jmu9ywD7RHE12zp942OCp2q7hzUN5BywloAGlHDMUuJ/qRbnNlU9W61Varzsb9jtas+HGebrhuONA+dv2xCyXbTwxg//nE/N9jmrgEOOAEFSVUMtClam8A/wVulQoLLR72xzvovn2AzJOw8XPFQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=30dea0bbc1bc13107f44b9851e20c8f2"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">3e8de8f7c1bc13107f44b9851e20c8c6</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>7594486d-6c51-4ddc-af56-9a831f82ee3c</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:13:59</sys_created_on>
+        <sys_id>b03facbbc1bc13107f44b9851e20c86d</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:45:06</sys_updated_on>
+        <ui_id>de7970c2-ae9f-4372-bbe0-53fccdefe8da</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1TXWvbMBT9K0HPiZETN03yNhIKg35AW/rSFSFL16lA/pgkt81M/vuubDnJuq600MEK89v91DnH99w2REmyIAlIGs/jqZjEk8mY0vEsidPpJI3HcsIBYjIkBc8BOw2I0kiMH7iufaJplga4A8niSNTGQOG2W6xLZSvNNzehDTPiXmmJdbK4vRuSihvc6MCQRfOs9FZImqegsfWyx/Qco9tUPpalqHPExVSfPA2Tq1AZfF1hBYc8nJgOCTw5KCQgkIxrC0OS80JyV5oNWThTYwJJy4tCb3Yd96pwHdGcP1n1A19OqO/LAJmJIMIuZEGgLp2tuONXuFm42uz0KpUA22kiIeO1dsvDXNdwUTlVFt2I46nup0td58V5pwjZLTj4H7VFEFB5nh55Ryu7ui8fL3uQJ6poJQkUdSm43kXcOaPS2nk4DQENrcY5rypVrFllygfVDiOUPFprDKJMl4/4plXrIuLC445QVR6dYH7Vpm+4UZ7EGa7B4e2Q2I1dam7tngpqyL7XHklHLFBgrQqtBKy9BD8sjKrcF3zqAQLw7TAcPR2/emGwP6j21u3B0a/xeNfAEBVCBvmtpnQimwZSSOL4KB4ldDwfJcfHyWiWTMcjMZ3FVNDZ8SybR921RmGFf+Elv/yFF97nvzeo0/vvRIGW9gW5gv8c5EjNAevk+9WC16E4uAnFnQs/zIbxlLbffzP+u2ZMj147NzHfX9fBzr0hn5gtBMtLPA0mNFeMHgS5/d1fZ746WPbV93njDWB7b1y3R/Ay+N4ez3Onh7OD864QbHH0Ya6YfSY/BBqf3hB/ssHdT9nwLNGKCQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=b03facbbc1bc13107f44b9851e20c86d"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent display_value="Look Up Record">b93f42810b30030085c083eb37673a63</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">3e8de8f7c1bc13107f44b9851e20c8c6</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id>51b918ed-ece5-47c5-978f-a58658327af3</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:36:52</sys_created_on>
+        <sys_id>907434b7c1fc13107f44b9851e20c8a4</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:45:06</sys_updated_on>
+        <ui_id>8eacf8dd-6afc-4a02-b9e4-39d2d097a93a</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VY227bOBD9FUHPjlfyTXbeFgkMFGgboMn2pdslKJGyiaVJlaRyRf69Q5GyvbZiW60CJNhHzgzJMzPnkJS+PYWMhOchmUWzfDYbT5MoGg6jaDIZZjhO0+EkS6MUj8JeKPCKQqTBKacwvMW8tON7pEWGVtJIhTKOGYr8YIEVXthIwnTB8cNXP+GT9QbOG4A7WzJOFBXh+bfvvbAA+4oaqsLzpx3XqUA5TimH0BuPdAe4eSjWQ1T5nO3j9rTgs3NIRSyUqBfSe0MFoYAhx1zTXrjCgmBI5WFtURSTK8E3hiUTBlYMbfC9Zo+w7zSycTmFrDLqfOsh8pVy5vwSG3xtVJmZUvnQbClZRrWrB6E5Lrm52La5gKvCMCncFJe2my15uRKfXTnC9QJ1Y8BSagBBC5uoRe7TyK+X8u5LjXLORFUT7+Qyw3w9wsYolpbG4nkKKacrWAitcFEwsUCFkresmgxYVv0Fh0E/5/IONtVsIfo4s8D7UFfcn4P9sjJ/xYrZLD7BMjAZADEODEGuhVqWqirlLfCv1JVDYaHdWuFzL9QP+oJjrTeZQ8nRj9LidnXwGSNXNDslU6wwf8ISt9Qn99yrtTI+SMHZhnKZFIRZFHpLMLha9O8SJhPoLv0nw3rJqdaICpsQca5qz331tJzdUlzHM6vFdbGdWlO6XmZ7to9NC3iZxZ3JbBRF70lotpNvTmftleNKcEQ+MTlIMrLhk5bKIFfLLf24mwPspEEe/3W2Y/8JwGr2X1m+BunDS1g9+XNGOWm6Y+bWsXPHDP6fd8ybpD4AIsh1jwnORPVgAKCvpYnxQeql8Q7PKnptFFHZsM4abovAyOCxtRJOgFMr4Rr2Dm4cngaI9S1QUWb3BqiNXgDDzgQwHHQjgKd1mutCNtS8fiPabtbxjzYe78YDBbcmxM9NAmu1Z9x2z8HzvoCHrRS8TTbnuXyBcx0/Jl9QZO81j4AlTPX7IadfdMfIgprN7nUUkeYO83+b/J5xqG6Ue5x1/zCND34bpVsPU5ajFXSOFfB+VjQDcmiEFUW5LAVB/uW8IZLtZM6UNj54/6D5QkE/IpAgzMAsaVBFB+volhfx8TzqUn7IgzoRv5sOIJGgSiRYJ9Iu7TaH1qjDJ2vXh9YcM151Az6Kiq12UqWkeuHgOtLIA4w48VQ7EVTcKajfP/aaJNB4/B3B+i6+sLs/mjKK09EAT5JhHEdRHJEkmiZJPJ2k+QQno3yjUVT9TyISVs6BKrA8qqlR9znaP39+7Xv3BFQ1BS+lsF/Wg8QEFhb0N6hhHQfuD5RUSk6x2DlRbuCe+GPu8Xu+jt/cqfIu/jeV7Ga30s7UWOvXejeU7C/BfpT0g6XYlEaDaUyys2kSJ2ejnEzOZgSPz/AsHSdDQrNR3uVT4PtPG3fMm9EVAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=907434b7c1fc13107f44b9851e20c8a4"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">3e8de8f7c1bc13107f44b9851e20c8c6</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>51b918ed-ece5-47c5-978f-a58658327af3</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:38:31</sys_created_on>
+        <sys_id>1cd4fcb7c1fc13107f44b9851e20c88d</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:45:06</sys_updated_on>
+        <ui_id>4a410584-3dc5-469a-bbb8-3f9c1c5cb5e9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VV207jMBD9lcrPbZQ0pdv2DbVCWomLBCteWBRN7Emx5FzWdoBu1H/fceKUCBALEvuAtm9zP3M6J75pmBRsxWYowmgZzXkcxfE0DKeLWZTO4zSaihgQIzZmBeRImRp5qQXZ96Bq52iatUawKJIo4LXWWNj9nuJCmkrB7tqnkYffSSUozlY3t2NWgaaOFjVbNc9C74WkIEVFqZc9pucY7a5ytih5nROuRPbOU1+58ZHR9w1FqMjBicIxw0eLhUACkoEyOGY5FAJsqXdsZXVNDlpaXBRqd8i4k4XtFs3h0cjfNHkWurwMaTPuSTiYiSeoc2cbsHBFnbmt9YGvUnI0HScCM6iVXQ99XcJFZWVZdCUWUtVXl6rOi/OOEXZoMPg/akMgsHJ7OuTdWtnVXflw2YM8kUVLiV9RlRzUwQJrtUxr6+A0DBW2HOdQVbLYJpUu72VbTFDyYKvICDJVPtBMI7dFANzhDohVCE7Iv2nd16ClW+KM2lDxfszMzqwVGPO0CnGY/Kodkm4xv0LSstBSkLSX4Iq5lpU9plH36IHvx/7o06O3Lowvnw5q0PPp8B8TU/AkL+koEq5AJuHAyM1LCZy56GjdRz8mh3eA7eXwoz2C18F7RbzwnQ5rR+ddwOvh6NP0sPhKevBrfHlB/E0G4fTND+3gktrLNwMJbOlot5gQFgKK4mcdhrFomgUCzxZCTOaQ8ckMwukkXeJsEi8FzVp+g2UMQffRDnwLN+G1Z+MfTPiY7t7BTq+7E4lKmFfo6kWHOa1mMenoeyY8Hxxd++DhMfo09UXzsP19IQ3+N2/S7R/rHdrpigkAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=1cd4fcb7c1fc13107f44b9851e20c88d"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=3e8de8f7c1bc13107f44b9851e20c8c6"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=3e8de8f7c1bc13107f44b9851e20c8c6^sys_idNOT INed5e247bc1bc13107f44b9851e20c801,ca64bc77c1fc13107f44b9851e20c8dc"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">215e247bc1bc13107f44b9851e20c801</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">3e8de8f7c1bc13107f44b9851e20c8c6</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:10:12</sys_created_on>
+        <sys_id>ed5e247bc1bc13107f44b9851e20c801</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:44:07</sys_updated_on>
+        <ui_id>7594486d-6c51-4ddc-af56-9a831f82ee3c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UTWsbMRD9K0Zns+x6Y9P4FlwCgbaBJuTShmVWmo1FtdJW0tpxjf97Z/bDMY1LS+ixN+lpPt6beWgvXBubNoZ7dxWCfrJi+eVxKrRljM57YaFGsRTSWaWjdlZMxQZMy9h+v/IIEVWRJbL1Hm1MpAFdF3HX4OHwtU3TXEkIa4MhUKLSoTGwe3hrvlxroyisJ9mAJ24RvVjuf3ni/MJAiYba3EWv7ROla0W3S5hX8yydy3y2yGdpOnt3kZWLvMxmKge8WFDcmLg60XxmDNyEoDCWd14xl1k6Ffgc0SqkfhWYgFNRg1UQnd+JZfQtASRc3VqzO0astY1UTXDsc9A/kCulKUdWSMIk9q/HazFMs4fl2mmJt03HrUMilGbIkc60tf3US+A9YAWtieMeCGkD1cOGSTONgVN1t3bbz2PDa207gcOjcRLM8QaRxlC2EQNvAw3WVKiooWloOEXj3UZ3ycSlTp4MXZLKuC01ZdclIJl4QjOC5Jrw9x38AF6zio9UhpJpg6EI0utm1NY1F4duKsX3lvn0+gYlRT8MCujTrqjNBgfSh+lrdxcd8GLxm2qyGvw3WbE1z9j4bMy/sGqVQpVdyuy8VSE/Z9XJhw55bdhR2W9cm/3BtQPyV7adz/+79tS1TLOEoGXR/atUjv+AN9v2ke3Ztwi9hxRKHYjJPWM349/NDzvaupan0Nb5b6zhBTv8BGLYXQoFBgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">5616f47bc1fc13107f44b9851e20c85d</block>
+        <comment/>
+        <connected_to>7594486d-6c51-4ddc-af56-9a831f82ee3c</connected_to>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">3e8de8f7c1bc13107f44b9851e20c8c6</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else">1f781bf3c32232002841b63b12d3aee6</logic_definition>
+        <order>5</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:36:43</sys_created_on>
+        <sys_id>ca64bc77c1fc13107f44b9851e20c8dc</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:44:07</sys_updated_on>
+        <ui_id>51b918ed-ece5-47c5-978f-a58658327af3</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=3e8de8f7c1bc13107f44b9851e20c8c6"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=3e8de8f7c1bc13107f44b9851e20c8c6"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_3e8de8f7c1bc13107f44b9851e20c8c6</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:08:07</sys_created_on>
+        <sys_id>36dda43bc1bc13107f44b9851e20c801</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:08:07</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_3e8de8f7c1bc13107f44b9851e20c8c6</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:08:06</sys_created_on>
+        <sys_id>bedd643bc1bc13107f44b9851e20c8f6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:08:06</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_3e8de8f7c1bc13107f44b9851e20c8c6"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_3e8de8f7c1bc13107f44b9851e20c8c6"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>claim_auto_garage_assignment</internal_name>
+        <label_cache>[{"name":"Created_1.current.claim_type","label":"Trigger - Record Created➛Motor Claims Record➛Claim Type","reference":"","reference_display":"Claim Type","type":"choice","base_type":"choice","parent_table_name":"x_snc_motor_clai_0_motor_claims","column_name":"claim_type","choices":[{"label":"-- None --","sequence":-1.0,"used":false,"reference":false,"image":"","rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"sequence":10.0,"used":false,"label":"Cashless","reference":false,"image":"","rawLabel":"Cashless","selected":false,"missing":false,"value":"cashless","parameters":{"name":"x_snc_motor_clai_0_motor_claims","dependent_values":[""],"dependent_values_map":{"":"Cashless"}}},{"sequence":20.0,"used":false,"label":"Reimbursement","reference":false,"image":"","rawLabel":"Reimbursement","selected":false,"missing":false,"value":"reimbursement","parameters":{"name":"x_snc_motor_clai_0_motor_claims","dependent_values":[""],"dependent_values_map":{"":"Reimbursement"}}}],"usedInstances":{"7594486d-6c51-4ddc-af56-9a831f82ee3c":["condition"]}},{"name":"Created_1.current","label":"Trigger - Record Created➛Motor Claims Record","reference":"x_snc_motor_clai_0_motor_claims","reference_display":"Motor Claims","type":"reference","base_type":"reference","usedInstances":{"6718a634-4c72-45dd-9e68-7345c97fd3bd":["record"],"de7970c2-ae9f-4372-bbe0-53fccdefe8da":["record"],"fdf75fa2-0d8a-4dac-a076-4a699116528c":["record"],"4a410584-3dc5-469a-bbb8-3f9c1c5cb5e9":["record"]},"attributes":{}},{"name":"ebe41151-4029-4774-8462-c6810c0878f9.Record.garage_name","label":"3➛Motor garage  Record➛Garage Name","reference":"","reference_display":"Garage Name","type":"string","base_type":"string","parent_table_name":"x_snc_motor_clai_0_motor_garage","column_name":"garage_name","usedInstances":{"de7970c2-ae9f-4372-bbe0-53fccdefe8da":["assigned_garage","garage_assigned"]}},{"name":"8eacf8dd-6afc-4a02-b9e4-39d2d097a93a.Record.garage_name","label":"6➛Motor garage  Record➛Garage Name","reference":"","reference_display":"Garage Name","type":"string","base_type":"string","parent_table_name":"x_snc_motor_clai_0_motor_garage","column_name":"garage_name","usedInstances":{"4a410584-3dc5-469a-bbb8-3f9c1c5cb5e9":["garage_assigned"]}}]</label_cache>
+        <master>true</master>
+        <name>Claim Auto Garage Assignment</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="Claim Auto Garage Assignment">3e8de8f7c1bc13107f44b9851e20c8c6</parent_flow>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:24:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>49913cffc1bc13107f44b9851e20c879</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:44:09</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=49913cffc1bc13107f44b9851e20c879"/>
+    <sys_variable_value action="delete_multiple" query="document_key=49913cffc1bc13107f44b9851e20c879"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=49913cffc1bc13107f44b9851e20c879"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=49913cffc1bc13107f44b9851e20c879^sys_idNOT INc5913cffc1bc13107f44b9851e20c87a"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>49913cffc1bc13107f44b9851e20c879</id>
+        <name>Claim Auto Garage Assignment</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:24:22</sys_created_on>
+        <sys_id>c5913cffc1bc13107f44b9851e20c87a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:24:22</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=c5913cffc1bc13107f44b9851e20c87a"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=49913cffc1bc13107f44b9851e20c879^sys_idNOT IN0d913cffc1bc13107f44b9851e20c87b,81913cffc1bc13107f44b9851e20c88e"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Claim Auto Garage Assignment">49913cffc1bc13107f44b9851e20c879</model>
+        <model_id>49913cffc1bc13107f44b9851e20c879</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_49913cffc1bc13107f44b9851e20c879</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:24:22</sys_created_on>
+        <sys_id>0d913cffc1bc13107f44b9851e20c87b</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:44:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=0d913cffc1bc13107f44b9851e20c87b"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Claim Auto Garage Assignment">49913cffc1bc13107f44b9851e20c879</model>
+        <model_id>49913cffc1bc13107f44b9851e20c879</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_49913cffc1bc13107f44b9851e20c879</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:24:22</sys_created_on>
+        <sys_id>81913cffc1bc13107f44b9851e20c88e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:44:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=81913cffc1bc13107f44b9851e20c88e"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=49913cffc1bc13107f44b9851e20c879"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=49913cffc1bc13107f44b9851e20c879"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=49913cffc1bc13107f44b9851e20c879^sys_idNOT INd9913cffc1bc13107f44b9851e20c8ae"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">49913cffc1bc13107f44b9851e20c879</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:24:23</sys_created_on>
+        <sys_id>d9913cffc1bc13107f44b9851e20c8ae</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:44:08</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VYXW/iOBT9K1GediVGygeU0rdZ2tFWmplqKbP7UHUjJ7HBWmMziZOWHfW/73U+ICQOhRJm6ROKndjnHp977jUPP0yGfMzMK3OKfIbNnkm5xBFHbLpaYhiWatjjaKHmFoiHSIpoZV7JKME9k0RiMcWLJUMSXiaIxTAoohBH5pXdM1PEEny/im9DWAm+z5Yp1jSLaXh+9mIeeAsBK3sBQ9SzKg+LGN4MaQx7rP4sPviiZo1xORvMKQsjzM2rh8eeuUQRbCMVhB+1KapwBCRAIwdbgWu7jmNZzmXf9i9c33ZCF2HLggXrnNRwSw01m6Dxs8Q8xOGajwZrEUbhHWer9RtzID1naIGeY/ovrH5pqfcIBuwBzufWj15BRz4czAUN8N1SUsHzkRxnPilYsuBfc/yKSExQwmRJJIwkMayHlwqyAlEgIvdz8TQpN/xEeRZdMclEgNj6CUkZUT+ROFaEE8qAei/nJhZJlKGf3IzvJtfeXx+n499vJt7k5n46uR1Pb67Nlywu73uiVswRFli8PJyX9el/opipA+TJwgc0PTMOIrqUHwNJ01J9L72NoseChzRjpaHqoJyKt1VdRr9L1pbVKuygsmMp7r9v/mgKOB88TLcXFwiFGLXo1icV3VYj10CTGhKq0e1ScDGyj4T7lvU/ibgwp7dq+AlxGXtSeCgMvQpLkPKwsApRhJhdb/aDcTqbgewpXyYyflXUeWwvryo4Sjh84K3Po6njjLY1f59pDGgeIAvv8fckJ/0DWBIpqSrwk8/FBpOEG4IbQRIBR9KAYzbKzYwMpJIGuV2gWUE0LMxwICvaIN/i6tMXGseUzyrBtGHJXmiCYasqotJyj8Hw2GWKN48krcVTS/WD89y2CfExcayhynLbcn1iW0NrgEjoWlbgVPK8CaYVpawJ5iT5fli2x5lU2R6nX6e4AG9Vc2UvKafbeVCSoCRSmMq4G2h2R9AcBa1mju5B7riWZT58va3OXaF13BmgMEXwRVjGuE/l38MfCRNP4LvHeyMREZ5FIuFh3ZTUFgaF3603TuOKPgr+2Y1i84bxS3Gov56bQ24OpZQ14qsOvNEltj/CfWyBJbrghv5gNPID5BAyvBhix6554waGFtu78MRXjj3V6abNH7VCTnX6P8AZjwDYcMmDAR7vj4Uwte6Yz70PH3yaY+4B1MhjyukadjhjNMTlXLfZ3tg63eT3sRlPLkfBwB4OgyHceCDjSR/7yO47AzQaXriXg1rGN6Dsgik1zPyUe1C8ijMgLW7wLZ86r4v9KWUbYylVOTq6hmefo3y/SvlUJ2Rk/iIiQ7Fr3G5eNO4xFMPsYnyqmi7kvFHNAclvML6FRHWGXwX/oEF3wosYh5vCPsS1IDu33qOmqHT7EI6+neH+5WBEXL0fkZHOjzZg2mGefS+ypxTSVlHpmpJ9EzPV5ndrF/GG3KrJpNpe7Oh/uiLF7pwU53SkuEf3XGUutl5J3wL2HdW7rAnprOgJjj1BtLZNiVH8NYlDw18Zco6BWwZdNuxsKBgnrCt599yoejBsFM3PyQqaOpM6KdfCgAkj+im0nKaq1XTT7d0ah0M0GLgtnfaofrfWAXoF79nXuIMlkuoUt7PQHbZufU1tqask1LYi9ixinUatr2THRa2tZa9FfXyV2vXPgAbFmdafx/8AjSMMZuQfAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=49913cffc1bc13107f44b9851e20c879^sys_idNOT IN55913cffc1bc13107f44b9851e20c8ac,1d913cffc1bc13107f44b9851e20c8ac,19913cffc1bc13107f44b9851e20c8ad,6216f47bc1fc13107f44b9851e20c8ba,6e16f47bc1fc13107f44b9851e20c8ba"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent display_value="Look Up Record">b93f42810b30030085c083eb37673a63</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">49913cffc1bc13107f44b9851e20c879</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:24:23</sys_created_on>
+        <sys_id>55913cffc1bc13107f44b9851e20c8ac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:24:23</sys_updated_on>
+        <ui_id>02fe68f4-29ed-49e6-871e-d906d7fb2be5</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VXUW/iOBD+K1GeKZcQINC3UyuklXa30rbXl72V5cQOWGfsrO20pVX/+40TJ7CQArnCqad7ijKe2N/MfN948v3FZ8S/9EckmGbT6WgSB0EUBcF4HKU4TJJonCZBkoR+zxd4ScFTS2WQWeUUTA+YF40N6xRMhOmc49W9W8Gekd4z2NMF40RR4V9+/9Hzc6xgN0OVf/mytXQsHI4TysH1Fs727io8LRDLxyWcIVlav392n17VRqmIhRL1fPpkqCAUMGSYa9rzl1gQbKRaNRZFMbkRfG1YMGFgN986P2n2DOdFA+uXUYgqpdVa84pciipzdo0NvjWqSE2hnGsFVkM+Xpowm0S25NzBD157a/9n64+3/Qnd/CB8hXwTmuGCm6t/dmbY9cyBPbMK8CY3TELV/cjWBSe8Dl/yYim+VrX0G4T3LWSrVq7f4FyhIdk0twW1FXLlym4X8vFbXY0ZEyUut8hlinnzho1RLCmMzcuLnxGUMcoJYoIzYU+Csln6UE6XcAJa4jxnYo5yJR9YuSvEsuzPObz0My4fbS7YXPRxaiPvA7Fwfwb269J8jxWzWfgC28DHPXvgAj515yGdKpYb9MjInJr16bUXkeYR87/a1h3jUF2oMjz/tefrlb7iWOt1soGm6Gdhc1Cl3mUPlYUqPylR/A4RPFCXKMuBUrbhXtlisiXRqtAbfJlDW5hTsBO620p+XezWT44AVufmxvLUS1ZvYXUNpWJC6fFrU5nZBe9rtVCT/mSNZRKcprG0CX9XmJ10uSs4S8B36O2MsmrTcXc5VLk5pInp3qtsuuYZy9AS8slyTpGiKXBHI6woymQhCKqC2xCLTXbGlDbOeVcx3yiUXngSOOWZBfVKb6/x7iihw3HUEvqUeXUg7jTtQSBeGYjXBNIt7C4X+fBkehueSG/rS3KGGS+roQ3NN8pJlZLqjcv8QCH3MOLIm/5IUOFJQb1/FGiTQOtIcADriQeF8zSu01/XKcXJcIDHcRSGQRAGJA4mcRxOxkk2xvEwW2sUIS1SmDBg5wyoAtujmhp1nYPd/lONGV0bzRGoagpeS/FnEQSD2HgWFtTXq2EdBu4aSiIlp1hsdZQ7uBF+mzn8jq+jD9dV/pVb/L1qKNjddqYrU2uuz3XpF+wPwX4W9JOl2IQGg0lI0otJHMYXw4yML6YEjy7wNBnFEaHpMDvHeExGe6fQjVEglYIwG5feUBguN7WEj4ib7bf/tnc9umnvCIS19q42IbbBri/sbdvntg3qC+aEEgv+SyL7kKPymSZisneSxMM1n6rt1gp4Krv5UgIbUMoxQ4F7qf4NdwXxxa561arXXQ2HgdZquHNIt4A7DZSvbT+L5WdbP4vB//Nn8WMOXQCIcWAIqkqoZaHKVD4A/wpdLigstPtLOd2V8eNvLQYR05kVAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=55913cffc1bc13107f44b9851e20c8ac"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent display_value="Look Up Record">b93f42810b30030085c083eb37673a63</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">49913cffc1bc13107f44b9851e20c879</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>7594486d-6c51-4ddc-af56-9a831f82ee3c</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:24:23</sys_created_on>
+        <sys_id>1d913cffc1bc13107f44b9851e20c8ac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:24:23</sys_updated_on>
+        <ui_id>ebe41151-4029-4774-8462-c6810c0878f9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VX227bOBD9FUHPjleybMvO2yKBgQJtAzTZvHS7BCVSNrE0qZJUrsi/dyhRlmsrtrWxixT7JGhmSM7lnOHw67PPiH/uj0gwzabT0SQOgigKgvE4SnGYJNE4TYIkCf2eL/CSgqWWyiDzmFMQ3WFerGRYpyAiTOccP946DfaM9J5Ani4YJ4oK//zrt56fYwW7Gar88+cN1aHucJxQDqbXcLZ3U/nT4mL5OYczJEvr/49u6UUtlIpYV6KeTx8MFYSCDxnmmvb8JRYEG6keVxJFMbkSvBEsmDCwm2+NHzR7gvOigbXLKESV0kq3+kUuRZU4u8QGXxtVpKZQzrRyVkM+nldhrhLZknPnfvDSa+yfrD3etCd0fUH4AvkmNMMFNxf/7cyw65kDe2YV4FVumISq+5GtC054Hb7kxVJ8rmrprzy8bQFbpbl8BXOFhmTT3BbUVsiVK7teyPsvdTVmTJR+OSWXKearP2yMYklhbF6e/YygjFFOEBOcCXsSlM3Ch3K6hBPQEuc5E3OUK3nHyl0hlmV/zuGnn3F5b3PB5qKPUxt5H4CF+zOQX5biW6yYzcIn2AYW9+yBC1jqzkM6VSw36J6ROTXN6bUVkeYe83/b9A5xqC5UGZ7/0vP1o77gWOsm2QBT9L2wOahS77KHykKVS0ov/oQI7qhLlMVASdtwJ20x2aBoVeg1vMyhLcwpyAndbiU/K7v1kwMcq3NzZXHqJY+v+eoaSoWE0uLnpjKzCu9zpahBf7TGMgmO01jaiL9NzE683CacBeAb+HZCWrXxuDsdqtzs48R051U2bXDGMrSEfLKcU6RoCtjRCCuKMlkIgqrg1shik50xpY0z3mbMFwqlF54ETHlmQb3S2ltZd6TQ/jhqCn3IvDoQd5r2IBCvDMRbBdIt7C4X+fBofBseiW/NJTnDjJfV0Ibma+WkSkn1ymW+p5A7EHHgTX+gU+FRnXr7KNBGgdaRYI+vRx4UTtO4jn9dpxQnwwEex1EYBkEYkDiYxHE4GSfZGMfDrOEoQlqkMGHAzhlABbZHNTTqOgfb/acaM7o2mgO8qiF4KcXfRRAMYuNZt6C+Xu3WfsddQ0mk5BSLjY5yAzfCHzPnv8Pr6N11lV9yi7+VDQW72cx0JWrN9aku/YL9Jdj3gn6wEJvQYDAJSXo2icP4bJiR8dmU4NEZniajOCI0HWanGI/JaOcUujYKpFIQZuPSawzD5aYW8BGxE8s/KdYLTrVGVNhYSaNqeYh3WtyNsQfEVTP2Yj2wtmDra35T9rFtg/paOiIxg9+Jmu9ywD7RHE12zp942OCp2q7hzUN5BywloAGlHDMUuJ/qRbnNlU9W61Varzsb9jtas+HGebrhuONA+dv2xCyXbTwxg//nE/N9jmrgEOOAEFSVUMtClam8A/wVulQoLLR72xzvovn2AzJOw8XPFQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=1d913cffc1bc13107f44b9851e20c8ac"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">49913cffc1bc13107f44b9851e20c879</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>7594486d-6c51-4ddc-af56-9a831f82ee3c</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:24:23</sys_created_on>
+        <sys_id>19913cffc1bc13107f44b9851e20c8ad</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:24:23</sys_updated_on>
+        <ui_id>de7970c2-ae9f-4372-bbe0-53fccdefe8da</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1TXWvbMBT9K0HPiZETN03yNhIKg35AW/rSFSFL16lA/pgkt81M/vuubDnJuq600MEK89v91DnH99w2REmyIAlIGs/jqZjEk8mY0vEsidPpJI3HcsIBYjIkBc8BOw2I0kiMH7iufaJplga4A8niSNTGQOG2W6xLZSvNNzehDTPiXmmJdbK4vRuSihvc6MCQRfOs9FZImqegsfWyx/Qco9tUPpalqHPExVSfPA2Tq1AZfF1hBYc8nJgOCTw5KCQgkIxrC0OS80JyV5oNWThTYwJJy4tCb3Yd96pwHdGcP1n1A19OqO/LAJmJIMIuZEGgLp2tuONXuFm42uz0KpUA22kiIeO1dsvDXNdwUTlVFt2I46nup0td58V5pwjZLTj4H7VFEFB5nh55Ryu7ui8fL3uQJ6poJQkUdSm43kXcOaPS2nk4DQENrcY5rypVrFllygfVDiOUPFprDKJMl4/4plXrIuLC445QVR6dYH7Vpm+4UZ7EGa7B4e2Q2I1dam7tngpqyL7XHklHLFBgrQqtBKy9BD8sjKrcF3zqAQLw7TAcPR2/emGwP6j21u3B0a/xeNfAEBVCBvmtpnQimwZSSOL4KB4ldDwfJcfHyWiWTMcjMZ3FVNDZ8SybR921RmGFf+Elv/yFF97nvzeo0/vvRIGW9gW5gv8c5EjNAevk+9WC16E4uAnFnQs/zIbxlLbffzP+u2ZMj147NzHfX9fBzr0hn5gtBMtLPA0mNFeMHgS5/d1fZ746WPbV93njDWB7b1y3R/Ay+N4ez3Onh7OD864QbHH0Ya6YfSY/BBqf3hB/ssHdT9nwLNGKCQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=19913cffc1bc13107f44b9851e20c8ad"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent display_value="Look Up Record">b93f42810b30030085c083eb37673a63</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">49913cffc1bc13107f44b9851e20c879</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id>51b918ed-ece5-47c5-978f-a58658327af3</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:44:08</sys_created_on>
+        <sys_id>6216f47bc1fc13107f44b9851e20c8ba</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:44:08</sys_updated_on>
+        <ui_id>8eacf8dd-6afc-4a02-b9e4-39d2d097a93a</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VY227bOBD9FUHPjlfyTXbeFgkMFGgboMn2pdslKJGyiaVJlaRyRf69Q5GyvbZiW60CJNhHzgzJMzPnkJS+PYWMhOchmUWzfDYbT5MoGg6jaDIZZjhO0+EkS6MUj8JeKPCKQqTBKacwvMW8tON7pEWGVtJIhTKOGYr8YIEVXthIwnTB8cNXP+GT9QbOG4A7WzJOFBXh+bfvvbAA+4oaqsLzpx3XqUA5TimH0BuPdAe4eSjWQ1T5nO3j9rTgs3NIRSyUqBfSe0MFoYAhx1zTXrjCgmBI5WFtURSTK8E3hiUTBlYMbfC9Zo+w7zSycTmFrDLqfOsh8pVy5vwSG3xtVJmZUvnQbClZRrWrB6E5Lrm52La5gKvCMCncFJe2my15uRKfXTnC9QJ1Y8BSagBBC5uoRe7TyK+X8u5LjXLORFUT7+Qyw3w9wsYolpbG4nkKKacrWAitcFEwsUCFkresmgxYVv0Fh0E/5/IONtVsIfo4s8D7UFfcn4P9sjJ/xYrZLD7BMjAZADEODEGuhVqWqirlLfCv1JVDYaHdWuFzL9QP+oJjrTeZQ8nRj9LidnXwGSNXNDslU6wwf8ISt9Qn99yrtTI+SMHZhnKZFIRZFHpLMLha9O8SJhPoLv0nw3rJqdaICpsQca5qz331tJzdUlzHM6vFdbGdWlO6XmZ7to9NC3iZxZ3JbBRF70lotpNvTmftleNKcEQ+MTlIMrLhk5bKIFfLLf24mwPspEEe/3W2Y/8JwGr2X1m+BunDS1g9+XNGOWm6Y+bWsXPHDP6fd8ybpD4AIsh1jwnORPVgAKCvpYnxQeql8Q7PKnptFFHZsM4abovAyOCxtRJOgFMr4Rr2Dm4cngaI9S1QUWb3BqiNXgDDzgQwHHQjgKd1mutCNtS8fiPabtbxjzYe78YDBbcmxM9NAmu1Z9x2z8HzvoCHrRS8TTbnuXyBcx0/Jl9QZO81j4AlTPX7IadfdMfIgprN7nUUkeYO83+b/J5xqG6Ue5x1/zCND34bpVsPU5ajFXSOFfB+VjQDcmiEFUW5LAVB/uW8IZLtZM6UNj54/6D5QkE/IpAgzMAsaVBFB+volhfx8TzqUn7IgzoRv5sOIJGgSiRYJ9Iu7TaH1qjDJ2vXh9YcM151Az6Kiq12UqWkeuHgOtLIA4w48VQ7EVTcKajfP/aaJNB4/B3B+i6+sLs/mjKK09EAT5JhHEdRHJEkmiZJPJ2k+QQno3yjUVT9TyISVs6BKrA8qqlR9znaP39+7Xv3BFQ1BS+lsF/Wg8QEFhb0N6hhHQfuD5RUSk6x2DlRbuCe+GPu8Xu+jt/cqfIu/jeV7Ga30s7UWOvXejeU7C/BfpT0g6XYlEaDaUyys2kSJ2ejnEzOZgSPz/AsHSdDQrNR3uVT4PtPG3fMm9EVAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=6216f47bc1fc13107f44b9851e20c8ba"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">49913cffc1bc13107f44b9851e20c879</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>51b918ed-ece5-47c5-978f-a58658327af3</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:44:08</sys_created_on>
+        <sys_id>6e16f47bc1fc13107f44b9851e20c8ba</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:44:08</sys_updated_on>
+        <ui_id>4a410584-3dc5-469a-bbb8-3f9c1c5cb5e9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VV207jMBD9lcrPbZQ0pdv2DbVCWomLBCteWBRN7Emx5FzWdoBu1H/fceKUCBALEvuAtm9zP3M6J75pmBRsxWYowmgZzXkcxfE0DKeLWZTO4zSaihgQIzZmBeRImRp5qQXZ96Bq52iatUawKJIo4LXWWNj9nuJCmkrB7tqnkYffSSUozlY3t2NWgaaOFjVbNc9C74WkIEVFqZc9pucY7a5ytih5nROuRPbOU1+58ZHR9w1FqMjBicIxw0eLhUACkoEyOGY5FAJsqXdsZXVNDlpaXBRqd8i4k4XtFs3h0cjfNHkWurwMaTPuSTiYiSeoc2cbsHBFnbmt9YGvUnI0HScCM6iVXQ99XcJFZWVZdCUWUtVXl6rOi/OOEXZoMPg/akMgsHJ7OuTdWtnVXflw2YM8kUVLiV9RlRzUwQJrtUxr6+A0DBW2HOdQVbLYJpUu72VbTFDyYKvICDJVPtBMI7dFANzhDohVCE7Iv2nd16ClW+KM2lDxfszMzqwVGPO0CnGY/Kodkm4xv0LSstBSkLSX4Iq5lpU9plH36IHvx/7o06O3Lowvnw5q0PPp8B8TU/AkL+koEq5AJuHAyM1LCZy56GjdRz8mh3eA7eXwoz2C18F7RbzwnQ5rR+ddwOvh6NP0sPhKevBrfHlB/E0G4fTND+3gktrLNwMJbOlot5gQFgKK4mcdhrFomgUCzxZCTOaQ8ckMwukkXeJsEi8FzVp+g2UMQffRDnwLN+G1Z+MfTPiY7t7BTq+7E4lKmFfo6kWHOa1mMenoeyY8Hxxd++DhMfo09UXzsP19IQ3+N2/S7R/rHdrpigkAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=6e16f47bc1fc13107f44b9851e20c8ba"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=49913cffc1bc13107f44b9851e20c879"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=49913cffc1bc13107f44b9851e20c879^sys_idNOT INdd913cffc1bc13107f44b9851e20c8aa,2e16f47bc1fc13107f44b9851e20c8bd"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">215e247bc1bc13107f44b9851e20c801</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">49913cffc1bc13107f44b9851e20c879</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:24:23</sys_created_on>
+        <sys_id>dd913cffc1bc13107f44b9851e20c8aa</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:44:08</sys_updated_on>
+        <ui_id>7594486d-6c51-4ddc-af56-9a831f82ee3c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXWvbMBT9K0HPxthxE9a8FZdCYVthLX3ZirmW5ERUljx9JPVM/vuu/JGENbB122PfrKN7r845PrI7or1rvLMP+spasVZk9fUpIkIFDJ87oqDmZEWoVkw4oRWJyBakD1jX5YaD46xIY+qN4crFVIKoC9c2fL//5pMkYxTsRnJrsZEJ20hoH/+2n26EZFg2kGzAIDfHDVl1v2wJhuMvYVEt0mRBs/kymyfJ/MNFWi6zMp2zDPjFEgdKKLnE0vxE3RnBgQ5C1hmh1uP649h6P4HasEBlnkSEvziuGEcSFUjLI1KDYuC0acnKGY8A6mZ3SraHio1QDqeRUPtixQ8eJiVJqKw46qJ82D0si9HMAa6uwQFS8dR5M5bSjRaU28ERxivw0uWn2FBw1/Qq+xYHpZy6tfS1+jyYQQ4DpneHiLdIgjdBaeA+CqnuN3r3ZWJ5I1TvyrgpNQV5WIFD70rvAp+OcMlrHFTU0DToaNEYvRV9M3Kp47XERVxJvcNDQ1JjoIF4jMZCfIP4dQ8/ghFBxSccg82YBVtYakQzaesPJ/uI2NbmEqw9akRzi+8+MBwUj9qKwZ7Q0g+6woO3fJSxj17fkaIHjhfltprlY4pneQj4mctwtuZtga8SqNJLmp4PPGTnAj8bcvw69pOGt2Q//U32R+SPwr9YvGf/n7MfaJZgBS36LzqOC5+f/xj+pxDy4dCD2VRY5PYQsNvpPxI2WkyUoKfQTpvnoOqI7X8CwkZKuZEGAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">5616f47bc1fc13107f44b9851e20c85d</block>
+        <comment/>
+        <connected_to>7594486d-6c51-4ddc-af56-9a831f82ee3c</connected_to>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Claim Auto Garage Assignment">49913cffc1bc13107f44b9851e20c879</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else">1f781bf3c32232002841b63b12d3aee6</logic_definition>
+        <order>5</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:44:08</sys_created_on>
+        <sys_id>2e16f47bc1fc13107f44b9851e20c8bd</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:44:09</sys_updated_on>
+        <ui_id>51b918ed-ece5-47c5-978f-a58658327af3</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=49913cffc1bc13107f44b9851e20c879"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=49913cffc1bc13107f44b9851e20c879"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_49913cffc1bc13107f44b9851e20c879</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:24:22</sys_created_on>
+        <sys_id>45913cffc1bc13107f44b9851e20c894</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:24:22</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_49913cffc1bc13107f44b9851e20c879</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:24:22</sys_created_on>
+        <sys_id>c9913cffc1bc13107f44b9851e20c889</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:24:22</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_49913cffc1bc13107f44b9851e20c879"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_49913cffc1bc13107f44b9851e20c879"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>3e8de8f7c1bc13107f44b9851e20c8c6</sys_id>
+        <latest_snapshot>49913cffc1bc13107f44b9851e20c879</latest_snapshot>
+        <compiler_build>glide-australia-02-11-2026__patch3-hotfix1-06-18-2026_06-19-2026_0938.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=3e8de8f7c1bc13107f44b9851e20c8c6^sys_idNOT IN99913cffc1bc13107f44b9851e20c8bd"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.OncePerRecord</binding_strategy>
+        <plan>{"@class":"com.snc.process_flow.engine.serialization.plan_data.ChunkingPlanData","chunk_data":{"table":"sys_flow_trigger_plan","id":"99913cffc1bc13107f44b9851e20c8bd","name":"plan","plan_signature":null},"plan_data":"CHUNKING_PLAN"}</plan>
+        <plan_id>3e8de8f7c1bc13107f44b9851e20c8c6</plan_id>
+        <snapshot>6056fc7bc1fc13107f44b9851e20c85a</snapshot>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:24:23</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>99913cffc1bc13107f44b9851e20c8bd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:24:23</sys_updated_on>
+        <trigger display_value="">ba30fc3fc1bc13107f44b9851e20c86a</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=3e8de8f7c1bc13107f44b9851e20c8c6"/>
+</record_update>

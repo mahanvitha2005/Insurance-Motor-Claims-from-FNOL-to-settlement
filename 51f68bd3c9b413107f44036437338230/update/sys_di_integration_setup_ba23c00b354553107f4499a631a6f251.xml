@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_di_integration_setup">
+    <sys_di_integration_setup action="INSERT_OR_UPDATE">
+        <condition/>
+        <create_flow>true</create_flow>
+        <flow display_value="ClaimSense - Extract Driving Licence Values">cd744c43358553107f4499a631a6f2e2</flow>
+        <flow_conditions/>
+        <mluc_id/>
+        <name>Extract Driving Licence Values</name>
+        <sys_class_name>sys_di_integration_setup</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 10:21:50</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>ba23c00b354553107f4499a631a6f251</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Extract Driving Licence Values</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_di_integration_setup_ba23c00b354553107f4499a631a6f251</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 12:56:02</sys_updated_on>
+        <target_table>x_snc_motor_clai_0_claim_documents</target_table>
+        <task_definition display_value="Driving Licence Extraction">bc258f36350d13107f4499a631a6f2a9</task_definition>
+        <trigger>x_snc_motor_clai_0_claim_documents</trigger>
+        <type>process_task</type>
+    </sys_di_integration_setup>
+</record_update>

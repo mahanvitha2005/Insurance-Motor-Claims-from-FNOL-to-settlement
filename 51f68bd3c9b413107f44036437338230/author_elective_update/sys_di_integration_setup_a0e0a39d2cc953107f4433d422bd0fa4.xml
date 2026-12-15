@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_di_integration_setup">
+    <sys_di_integration_setup action="DELETE">
+        <condition table="x_snc_motor_clai_0_claim_documents">document_type=driving_licence<item display_value="Driving Licence" endquery="false" field="document_type" goto="false" newquery="false" operator="=" or="false" value="driving_licence"/>
+        </condition>
+        <create_flow>true</create_flow>
+        <flow/>
+        <flow_conditions/>
+        <mluc_id/>
+        <name>Process Driving Licence Document</name>
+        <sys_class_name>sys_di_integration_setup</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 16:01:11</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>a0e0a39d2cc953107f4433d422bd0fa4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Process Driving Licence Document</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_di_integration_setup_a0e0a39d2cc953107f4433d422bd0fa4</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 16:01:11</sys_updated_on>
+        <target_table>x_snc_motor_clai_0_claim_documents</target_table>
+        <task_definition display_value="Driving Licence Extraction">f79a53512cc953107f4433d422bd0fbc</task_definition>
+        <trigger/>
+        <type>process_task</type>
+    </sys_di_integration_setup>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</application>
+        <file_path/>
+        <instance_id>b105706197b0175007d2fd81c153afde</instance_id>
+        <instance_name>sya-nov-3729-0044</instance_name>
+        <name>sys_di_integration_setup_a0e0a39d2cc953107f4433d422bd0fa4</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_di_integration_setup"><sys_di_integration_setup action="INSERT_OR_UPDATE"><condition table="x_snc_motor_clai_0_claim_documents">document_type=driving_licence<item display_value="Driving Licence" endquery="false" field="document_type" goto="false" newquery="false" operator="=" or="false" value="driving_licence"/></condition><create_flow>true</create_flow><flow/><flow_conditions/><mluc_id/><name>Process Driving Licence Document</name><sys_class_name>sys_di_integration_setup</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 16:01:11</sys_created_on><sys_domain>global</sys_domain><sys_id>a0e0a39d2cc953107f4433d422bd0fa4</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Process Driving Licence Document</sys_name><sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package><sys_policy/><sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope><sys_update_name>sys_di_integration_setup_a0e0a39d2cc953107f4433d422bd0fa4</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 16:01:11</sys_updated_on><target_table>x_snc_motor_clai_0_claim_documents</target_table><task_definition display_value="Driving Licence Extraction">f79a53512cc953107f4433d422bd0fbc</task_definition><trigger/><type>process_task</type></sys_di_integration_setup></record_update>]]></payload>
+        <payload_hash>2103732148</payload_hash>
+        <record_name>Process Driving Licence Document</record_name>
+        <reverted_from/>
+        <source>51f68bd3c9b413107f44036437338233</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 16:01:11</sys_created_on>
+        <sys_id>b8e0a39d2cc953107f4433d422bd0fbe</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2566333570000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 16:01:11</sys_updated_on>
+        <type>Integration Setup</type>
+        <update_guid>b8e0a39d9dc95310c2c294adbe546cbd</update_guid>
+        <update_guid_history>b8e0a39d9dc95310c2c294adbe546cbd:2103732148</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-13 05:40:16</sys_created_on>
+        <sys_db_object display_value="" name="sys_di_integration_setup">sys_di_integration_setup</sys_db_object>
+        <sys_id>22ab0aae671c46908856577cb787d109</sys_id>
+        <sys_metadata>a0e0a39d2cc953107f4433d422bd0fa4</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Process Driving Licence Document</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_scope_delete display_value="">6f4671e526914e4f8e3409945a9427d9</sys_scope_delete>
+        <sys_update_name>sys_di_integration_setup_a0e0a39d2cc953107f4433d422bd0fa4</sys_update_name>
+        <sys_update_version display_value="sys_di_integration_setup_a0e0a39d2cc953107f4433d422bd0fa4">b8e0a39d2cc953107f4433d422bd0fbe</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-13 05:40:16</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

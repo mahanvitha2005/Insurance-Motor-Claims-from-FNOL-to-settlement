@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_applet_launcher_tab">
+    <sys_sg_applet_launcher_tab action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <applet_launcher display_value="Welcome to Motor Claims Management">569f850d108d13107f44807318b5ece0</applet_launcher>
+        <icon display_value="Home">64c909a2b72200108223e126de11a91d</icon>
+        <label>Motor Claims</label>
+        <sys_class_name>sys_sg_applet_launcher_tab</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 04:33:58</sys_created_on>
+        <sys_id>ca934d192c4113107f4433d422bd0f8c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Motor Claims</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_applet_launcher_tab_ca934d192c4113107f4433d422bd0f8c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 04:33:58</sys_updated_on>
+    </sys_sg_applet_launcher_tab>
+</record_update>

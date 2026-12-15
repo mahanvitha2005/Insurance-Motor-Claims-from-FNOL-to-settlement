@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.steps = ['Policy', 'Accident', 'Damage', 'Documents', 'Review'];
+  c.step = 1;
+  c.errors = [];
+  c.busy = false;
+  c.result = null;
+  c.vehicles = [];
+  c.accidentTypes = ['Collision', 'Theft', 'Fire', 'Natural calamity', 'Vandalism', 'Other'];
+  c.damageTypes = ['Minor scratches/dents', 'Body panel damage', 'Glass damage', 'Engine/mechanical', 'Total loss', 'Other'];
+  c.form = { holder: c.data.userName, otherVehicle: 'No', drivable: 'Yes', claimType: 'cashless', confirm: false };
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  c.dateStr = function(d) { return d ? d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) : ''; };
+  c.timeStr = function(d) { return d ? pad(d.getHours()) + ':' + pad(d.getMinutes()) : ''; };
+
+  function findPolicy() {
+    for (var i = 0; i < c.data.policies.length; i++)
+      if (c.data.policies[i].id == c.form.policy) return c.data.policies[i];
+    return null;
+  }
+  function findVehicle() {
+    for (var i = 0; i < c.vehicles.length; i++)
+      if (c.vehicles[i].id == c.form.vehicle) return c.vehicles[i];
+    return null;
+  }
+  c.onPolicy = function() {
+    var p = findPolicy();
+    c.vehicles = p ? p.vehicles : [];
+    c.form.vehicle = c.vehicles.length == 1 ? c.vehicles[0].id : '';
+  };
+  c.policyLabel = function() { var p = findPolicy(); return p ? p.number : ''; };
+  c.vehicleLabel = function() {
+    var v = findVehicle();
+    return v ? v.reg + ' - ' + v.make + ' ' + v.model : (c.form.regManual || '');
+  };
+
+  function len(s) { return (s || '').toString().trim().length; }
+
+  function check(step) {
+    var e = [], f = c.form;
+    if (step == 1) {
+      if (len(f.holder) < 2) e.push('Enter the policyholder name.');
+      if (!f.policy) e.push('Please select your policy.');
+      else if (c.vehicles.length && !f.vehicle) e.push('Please select your vehicle.');
+      else if (!c.vehicles.length && len(f.regManual) < 4) e.push('Enter the vehicle registration number.');
+    }
+    if (step == 2) {
+      if (!f.date || !f.time) e.push('Enter the accident date and time.');
+      else if (new Date(c.dateStr(f.date) + 'T' + c.timeStr(f.time)) > new Date()) e.push('Accident date cannot be in the future.');
+      if (len(f.location) < 3) e.push('Enter the accident location.');
+      if (!f.accidentType) e.push('Select the accident type.');
+      if (len(f.narrative) < 10) e.push('Describe what happened (at least 10 characters).');
+      if (f.otherVehicle == 'Yes' && len(f.thirdParty) < 5) e.push('Enter the third-party details.');
+    }
+    if (step == 3) {
+      if (!f.damageType) e.push('Select the damage type.');
+      if (len(f.damageDesc) < 10) e.push('Describe the damage (at least 10 characters).');
+      if (f.cost === null || f.cost === undefined || f.cost < 0) e.push('Enter the estimated repair cost.');
+    }
+    if (step == 5 && !f.confirm) e.push('Please tick the confirmation box.');
+    return e;
+  }
+
+  function top() { var el = document.querySelector('.rc'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+
+  c.next = function() {
+    c.errors = check(c.step);
+    if (!c.errors.length) { c.step++; top(); }
+  };
+  c.back = function() { c.errors = []; c.step--; top(); };
+
+  c.submit = function() {
+    for (var s = 1; s <= 5; s++) {
+      var e = check(s);
+      if (e.length) { c.step = s; c.errors = e; top(); return; }
+    }
+    c.errors = [];
+    c.busy = true;
+    var f = c.form;
+    c.server.get({
+      action: 'submit',
+      form: {
+        policy: f.policy, vehicle: f.vehicle, regManual: f.regManual, holder: f.holder,
+        date: c.dateStr(f.date), time: c.timeStr(f.time), location: f.location,
+        accidentType: f.accidentType, narrative: f.narrative,
+        otherVehicle: f.otherVehicle, thirdParty: f.thirdParty,
+        damageType: f.damageType, damageDesc: f.damageDesc, cost: f.cost,
+        drivable: f.drivable, claimType: f.claimType
+      }
+    }).then(function(r) {
+      c.busy = false;
+      c.result = r.data.result;
+      if (c.result && !c.result.ok) c.errors = c.result.errors;
+      top();
+    });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.rc {
+  max-width: 820px; margin: 0 auto; padding: 24px 16px; font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b;
+  * { box-sizing: border-box; }
+  .rc-head h1 { color: #1d4ed8; font-weight: 700; margin: 0 0 4px; }
+  .rc-head p { color: #64748b; margin-bottom: 20px; }
+  .rc-box { background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+  h3 { color: #0d9488; margin: 0 0 14px; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  input[type=text], input[type=date], input[type=time], input[type=number], select, textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; transition: border .2s, box-shadow .2s; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,.15); background: #fff; }
+  .rc-row { display: flex; gap: 14px; flex-wrap: wrap; &gt; div { flex: 1 1 200px; } }
+  .rc-radio label, .rc-check { display: block; font-weight: 400; margin: 6px 0; }
+  .rc-radio input, .rc-check input { margin-right: 6px; }
+  .rc-steps { display: flex; gap: 8px; margin-bottom: 22px; }
+  .rc-step { flex: 1; text-align: center; opacity: .5; transition: all .3s;
+    span { display: inline-block; width: 30px; height: 30px; line-height: 30px; border-radius: 50%; background: #e2e8f0; font-weight: 700; }
+    em { display: block; font-style: normal; font-size: 12px; margin-top: 4px; }
+    &amp;.active { opacity: 1; span { background: #1d4ed8; color: #fff; } }
+    &amp;.done { opacity: 1; span { background: #0d9488; color: #fff; } } }
+  .rc-error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px 14px; border-radius: 12px; margin-bottom: 14px; }
+  .rc-warn { background: #fff7e6; border: 1px solid #f59e0b; padding: 10px 14px; border-radius: 12px; margin-bottom: 10px; }
+  .rc-actions { margin-top: 24px; display: flex; gap: 10px; justify-content: flex-end; }
+  .rc-btn { display: inline-block; padding: 11px 24px; border-radius: 999px; font-weight: 600; border: 1px solid transparent; text-decoration: none; cursor: pointer; margin: 4px; transition: all .25s;
+    &amp;.primary { background: #1d4ed8; color: #fff; }
+    &amp;.light { background: #fff; color: #1d4ed8; border-color: #bfd3ff; }
+    &amp;:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(29,78,216,.25); text-decoration: none; }
+    &amp;[disabled] { opacity: .6; cursor: wait; } }
+  .rc-table { width: 100%; td { padding: 8px 6px; border-bottom: 1px solid #e2e8f0; vertical-align: top; } td:first-child { font-weight: 600; width: 32%; color: #475569; } }
+  .rc-list { list-style: none; padding: 0; li { padding: 8px 0; } }
+  .rc-success { text-align: center; }
+  .rc-tick { width: 64px; height: 64px; line-height: 64px; margin: 0 auto 10px; border-radius: 50%; background: #0d9488; color: #fff; font-size: 32px; animation: rcPop .5s ease; }
+  .rc-number { font-size: 30px; font-weight: 700; color: #1d4ed8; margin: 6px 0 14px; }
+}
+@keyframes rcPop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rc * { animation: none !important; transition: none !important; } }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>motor_claims_register</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Motor Claims Register</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  var P = 'x_snc_motor_clai_0_insurance_policy';
+  var V = 'x_snc_motor_clai_0_insured_vehicle';
+  var C = 'x_snc_motor_clai_0_motor_claims';
+
+  data.loggedIn = gs.isLoggedIn();
+  data.userName = gs.getUserDisplayName();
+  data.policies = [];
+  if (!data.loggedIn) return;
+
+  var p = new GlideRecord(P);
+  p.addQuery('policyholder', gs.getUserID());
+  p.addQuery('policy_status', 'active');
+  p.query();
+  while (p.next()) {
+    var item = {
+      id: p.getUniqueValue(),
+      number: p.getValue('policy_number'),
+      type: p.getDisplayValue('policy_type'),
+      vehicles: []
+    };
+    var v = new GlideRecord(V);
+    v.addQuery('policy', item.id);
+    v.query();
+    while (v.next()) {
+      item.vehicles.push({
+        id: v.getUniqueValue(),
+        reg: v.getValue('registration_number'),
+        make: v.getValue('vehicle_make'),
+        model: v.getValue('vehicle_model')
+      });
+    }
+    data.policies.push(item);
+  }
+
+  if (input && input.action == 'submit') data.result = submitClaim(input.form || {});
+
+  function submitClaim(f) {
+    var errs = [];
+    var accidentTypes = ['Collision', 'Theft', 'Fire', 'Natural calamity', 'Vandalism', 'Other'];
+    var damageTypes = ['Minor scratches/dents', 'Body panel damage', 'Glass damage', 'Engine/mechanical', 'Total loss', 'Other'];
+
+    var pol = new GlideRecord(P);
+    if (!f.policy || !pol.get(f.policy) ||
+        pol.getValue('policyholder') != gs.getUserID() ||
+        pol.getValue('policy_status') != 'active')
+      return { ok: false, errors: ['Policy not found or not active for your account.'] };
+
+    var vehId = '', regText = '';
+    if (f.vehicle) {
+      var veh = new GlideRecord(V);
+      if (veh.get(f.vehicle) && veh.getValue('policy') == pol.getUniqueValue()) {
+        vehId = veh.getUniqueValue();
+        regText = veh.getValue('registration_number');
+      } else errs.push('Selected vehicle does not belong to this policy.');
+    } else {
+      regText = (f.regManual || '').toString().trim().toUpperCase();
+      if (regText.length < 4) errs.push('Enter the vehicle registration number.');
+    }
+
+    var gdt = new GlideDateTime();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date || '') || !/^\d{2}:\d{2}$/.test(f.time || '')) {
+      errs.push('Enter a valid accident date and time.');
+    } else {
+      gdt.setDisplayValue(f.date + ' ' + f.time + ':00');
+      if (gdt.getNumericValue() > new GlideDateTime().getNumericValue())
+        errs.push('Accident date cannot be in the future.');
+      var s = pol.getValue('policy_start_date'), e = pol.getValue('policy_end_date');
+      if ((s && f.date < s) || (e && f.date > e))
+        errs.push('Accident date is outside your policy period.');
+    }
+
+    var holder = (f.holder || '').toString().trim().substring(0, 100);
+    var loc = (f.location || '').toString().trim();
+    var nar = (f.narrative || '').toString().trim();
+    var dmg = (f.damageDesc || '').toString().trim();
+    var third = (f.thirdParty || '').toString().trim();
+    var cost = parseFloat(f.cost);
+
+    if (holder.length < 2) errs.push('Enter the policyholder name.');
+    if (loc.length < 3) errs.push('Enter the accident location.');
+    if (accidentTypes.indexOf(f.accidentType) < 0) errs.push('Select a valid accident type.');
+    if (nar.length < 10) errs.push('Describe what happened.');
+    if (f.otherVehicle == 'Yes' && third.length < 5) errs.push('Enter the third-party details.');
+    if (damageTypes.indexOf(f.damageType) < 0) errs.push('Select a valid damage type.');
+    if (dmg.length < 10) errs.push('Describe the vehicle damage.');
+    if (isNaN(cost) || cost < 0) errs.push('Enter a valid estimated repair cost.');
+    if (['cashless', 'reimbursement'].indexOf(f.claimType) < 0) errs.push('Select a claim type.');
+    if (errs.length) return { ok: false, errors: errs };
+
+    var desc = [
+      'Accident type: ' + f.accidentType,
+      'Other vehicle involved: ' + (f.otherVehicle == 'Yes' ? 'Yes - ' + third : 'No'),
+      'Damage type: ' + f.damageType,
+      'Damage description: ' + dmg,
+      'Estimated repair cost: ' + cost,
+      'Vehicle drivable: ' + (f.drivable == 'No' ? 'No' : 'Yes'),
+      'Vehicle registration: ' + regText,
+      'Policyholder name given: ' + holder
+    ].join('\n');
+
+    var gr = new GlideRecord(C);
+    gr.initialize();
+    gr.setValue('policy', pol.getUniqueValue());
+    if (vehId) gr.setValue('vehicle', vehId);
+    gr.setValue('accident_date_time', gdt.getValue());
+    gr.setValue('fnol_date_time', new GlideDateTime().getValue());
+    gr.setValue('accident_location', loc);
+    gr.setValue('accident_narrative', nar);
+    gr.setValue('claim_type', f.claimType);
+    gr.setValue('claim_status', 'fnol_registered');
+    gr.setValue('reported_through', 'customer_portal');
+    gr.setValue('opened_by', gs.getUserID());
+    gr.setValue('short_description', 'Motor claim - ' + regText + ' - ' + f.accidentType);
+    gr.setValue('description', desc);
+
+    var id = gr.insert();
+    if (!id) return { ok: false, errors: ['The claim could not be saved. Please try again.'] };
+    return { ok: true, number: gr.getValue('number') };
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>23KD1A1560</sys_created_by>
+        <sys_created_on>2026-12-13 06:53:32</sys_created_on>
+        <sys_id>d7735f72358d13107f4499a631a6f24f</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>Motor Claims Register</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sp_widget_d7735f72358d13107f4499a631a6f24f</sys_update_name>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-13 12:09:16</sys_updated_on>
+        <template><![CDATA[<div class="rc">
+  <div class="rc-head">
+    <h1>Register a Claim</h1>
+    <p>Tell us what happened. It takes about 3 minutes.</p>
+  </div>
+
+  <div class="rc-box" ng-if="!c.data.loggedIn">Please log in to register a claim.</div>
+
+  <div class="rc-box rc-success" ng-if="c.result.ok">
+    <div class="rc-tick">✔</div>
+    <h2>Claim submitted successfully</h2>
+    <p>Your claim number is</p>
+    <div class="rc-number">{{c.result.number}}</div>
+    <p>Keep this number to track your claim. Next, upload your documents.</p>
+    <a class="rc-btn primary" ng-href="?id=motorclaims_upload&claim={{c.result.number}}">Upload Documents</a>
+    <a class="rc-btn light" ng-href="?id=motorclaims_track&claim={{c.result.number}}">Track My Claim</a>
+    <a class="rc-btn light" href="?id=motor_claims_management_home">Home</a>
+  </div>
+
+  <div class="rc-box" ng-if="c.data.loggedIn && !c.result.ok">
+    <div class="rc-steps">
+      <div class="rc-step" ng-repeat="s in c.steps" ng-class="{active: c.step==$index+1, done: c.step>$index+1}">
+        <span>{{$index+1}}</span><em>{{s}}</em>
+      </div>
+    </div>
+
+    <div class="rc-error" ng-if="c.errors.length">
+      <div ng-repeat="e in c.errors">⚠ {{e}}</div>
+    </div>
+
+    <div ng-if="c.step==1">
+      <h3>Policy information</h3>
+      <div class="rc-warn" ng-if="!c.data.policies.length">No active policy was found for your account.</div>
+      <label>Policy number *</label>
+      <select ng-model="c.form.policy" ng-options="p.id as (p.number + ' (' + p.type + ')') for p in c.data.policies" ng-change="c.onPolicy()">
+        <option value="">Select your policy</option>
+      </select>
+      <label>Policyholder name *</label>
+      <input type="text" ng-model="c.form.holder" maxlength="100" placeholder="Policyholder name">
+      <div ng-if="c.form.policy && c.vehicles.length">
+        <label>Vehicle *</label>
+        <select ng-model="c.form.vehicle" ng-options="v.id as (v.reg + ' - ' + v.make + ' ' + v.model) for v in c.vehicles">
+          <option value="">Select your vehicle</option>
+        </select>
+      </div>
+      <div ng-if="c.form.policy && !c.vehicles.length">
+        <div class="rc-warn">No vehicle is linked to this policy. Enter the registration number below.</div>
+        <label>Vehicle registration number *</label>
+        <input type="text" ng-model="c.form.regManual" placeholder="e.g. AP16AB1234">
+      </div>
+    </div>
+
+    <div ng-if="c.step==2">
+      <h3>Accident information</h3>
+      <div class="rc-row">
+        <div><label>Accident date *</label><input type="date" ng-model="c.form.date"></div>
+        <div><label>Accident time *</label><input type="time" ng-model="c.form.time"></div>
+      </div>
+      <label>Accident location *</label>
+      <input type="text" ng-model="c.form.location" maxlength="200" placeholder="Street, city">
+      <label>Accident type *</label>
+      <select ng-model="c.form.accidentType" ng-options="t for t in c.accidentTypes">
+        <option value="">Select type</option>
+      </select>
+      <label>What happened? *</label>
+      <textarea rows="4" ng-model="c.form.narrative" maxlength="1000"></textarea>
+      <label>Other vehicle involved?</label>
+      <div class="rc-radio">
+        <label><input type="radio" ng-model="c.form.otherVehicle" value="Yes"> Yes</label>
+        <label><input type="radio" ng-model="c.form.otherVehicle" value="No"> No</label>
+      </div>
+      <div ng-if="c.form.otherVehicle=='Yes'">
+        <label>Third-party details *</label>
+        <textarea rows="3" ng-model="c.form.thirdParty" placeholder="Name, vehicle number, phone"></textarea>
+      </div>
+    </div>
+
+    <div ng-if="c.step==3">
+      <h3>Damage information</h3>
+      <label>Damage type *</label>
+      <select ng-model="c.form.damageType" ng-options="t for t in c.damageTypes">
+        <option value="">Select damage type</option>
+      </select>
+      <label>Describe the vehicle damage *</label>
+      <textarea rows="4" ng-model="c.form.damageDesc" maxlength="1000"></textarea>
+      <label>Estimated repair cost (₹) *</label>
+      <input type="number" min="0" ng-model="c.form.cost">
+      <label>Is the vehicle drivable?</label>
+      <div class="rc-radio">
+        <label><input type="radio" ng-model="c.form.drivable" value="Yes"> Yes</label>
+        <label><input type="radio" ng-model="c.form.drivable" value="No"> No</label>
+      </div>
+      <label>Claim type *</label>
+      <div class="rc-radio">
+        <label><input type="radio" ng-model="c.form.claimType" value="cashless"> Cashless (garage bills us)</label>
+        <label><input type="radio" ng-model="c.form.claimType" value="reimbursement"> Reimbursement (you pay, we refund)</label>
+      </div>
+    </div>
+
+    <div ng-if="c.step==4">
+      <h3>Documents</h3>
+      <p>After you submit, you can upload these on the Upload Documents page. Please keep them ready:</p>
+      <ul class="rc-list">
+        <li>]]>📷<![CDATA[ Accident photos</li>
+        <li>]]>🪪<![CDATA[ Driving licence</li>
+        <li>]]>📄<![CDATA[ Vehicle registration certificate</li>
+        <li>]]>📑<![CDATA[ Insurance policy copy</li>
+        <li>]]>🚓<![CDATA[ FIR (if the police were involved)</li>
+      </ul>
+    </div>
+
+    <div ng-if="c.step==5">
+      <h3>Review and submit</h3>
+      <table class="rc-table">
+        <tr><td>Policy</td><td>{{c.policyLabel()}}</td></tr>
+        <tr><td>Policyholder</td><td>{{c.form.holder}}</td></tr>
+        <tr><td>Vehicle</td><td>{{c.vehicleLabel()}}</td></tr>
+        <tr><td>Accident</td><td>{{c.dateStr(c.form.date)}} {{c.timeStr(c.form.time)}}, {{c.form.location}}</td></tr>
+        <tr><td>Type</td><td>{{c.form.accidentType}}</td></tr>
+        <tr><td>What happened</td><td>{{c.form.narrative}}</td></tr>
+        <tr><td>Other vehicle</td><td>{{c.form.otherVehicle}} <span ng-if="c.form.otherVehicle=='Yes'">- {{c.form.thirdParty}}</span></td></tr>
+        <tr><td>Damage</td><td>{{c.form.damageType}} - {{c.form.damageDesc}}</td></tr>
+        <tr><td>Estimated cost</td><td>₹ {{c.form.cost}}</td></tr>
+        <tr><td>Drivable</td><td>{{c.form.drivable}}</td></tr>
+        <tr><td>Claim type</td><td>{{c.form.claimType}}</td></tr>
+      </table>
+      <label class="rc-check"><input type="checkbox" ng-model="c.form.confirm"> I confirm these details are true.</label>
+    </div>
+
+    <div class="rc-actions">
+      <button type="button" class="rc-btn light" ng-if="c.step>1" ng-click="c.back()">Back</button>
+      <button type="button" class="rc-btn primary" ng-if="c.step<5" ng-click="c.next()">Next</button>
+      <button type="button" class="rc-btn primary" ng-if="c.step==5" ng-click="c.submit()" ng-disabled="c.busy">
+        <span ng-if="!c.busy">Submit Claim</span><span ng-if="c.busy">Submitting...</span>
+      </button>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>d7735f72358d13107f4499a631a6f24f</id>
+        <sys_created_by>23KD1A1560</sys_created_by>
+        <sys_created_on>2026-12-13 06:53:32</sys_created_on>
+        <sys_id>93735f72358d13107f4499a631a6f254</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-13 06:53:32</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

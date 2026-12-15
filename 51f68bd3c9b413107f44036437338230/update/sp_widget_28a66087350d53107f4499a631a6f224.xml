@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.num = c.data.requested || '';
+
+  c.find = function() {
+    var n = (c.num || '').toString().trim().toUpperCase();
+    if (!n) return;
+    c.server.get({ action: 'find', number: n }).then(function(r) {
+      c.data.claim = r.data.claim;
+      c.data.notFound = r.data.notFound;
+    });
+  };
+  c.pick = function(n) { c.num = n; c.find(); };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.tk {
+  max-width: 860px; margin: 0 auto; padding: 24px 16px; font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b;
+  * { box-sizing: border-box; }
+  .tk-head h1 { color: #1d4ed8; font-weight: 700; margin: 0 0 4px; }
+  .tk-head p { color: #64748b; margin-bottom: 20px; }
+  .tk-box { background: #fff; border-radius: 20px; padding: 26px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .tk-search { display: flex; gap: 10px; flex-wrap: wrap;
+    input { flex: 1 1 220px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; }
+    input:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,.15); background: #fff; } }
+  .tk-mine { margin-top: 12px; color: #64748b; a { display: inline-block; margin: 4px 6px 0 0; padding: 4px 12px; border-radius: 999px; background: #e8f1ff; color: #1d4ed8; font-weight: 600; text-decoration: none; } }
+  .tk-error { margin-top: 12px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px 14px; border-radius: 12px; }
+  .tk-btn { display: inline-block; padding: 11px 24px; border-radius: 999px; font-weight: 600; border: 1px solid transparent; text-decoration: none; cursor: pointer; margin: 14px 8px 0 0; transition: all .25s;
+    &amp;.primary { background: #1d4ed8; color: #fff; }
+    &amp;.light { background: #fff; color: #1d4ed8; border-color: #bfd3ff; }
+    &amp;:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(29,78,216,.25); text-decoration: none; } }
+  .tk-search .tk-btn { margin: 0; }
+  .tk-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; h2 { margin: 0; color: #1d4ed8; } }
+  .tk-pill { background: #0d9488; color: #fff; padding: 6px 16px; border-radius: 999px; font-weight: 600; }
+  .tk-track { display: flex; gap: 6px; margin: 26px 0; overflow-x: auto; padding-bottom: 6px; }
+  .tk-stage { flex: 1 0 90px; text-align: center; position: relative;
+    .dot { display: inline-block; width: 34px; height: 34px; line-height: 34px; border-radius: 50%; background: #e2e8f0; font-weight: 700; transition: all .4s; }
+    em { display: block; font-style: normal; font-size: 12px; margin-top: 6px; color: #64748b; }
+    &amp;.done .dot { background: #0d9488; color: #fff; }
+    &amp;.now .dot { background: #1d4ed8; color: #fff; animation: tkPulse 1.6s infinite; }
+    &amp;.now em { color: #1d4ed8; font-weight: 700; } }
+  .tk-table { width: 100%; td { padding: 9px 6px; border-bottom: 1px solid #e2e8f0; vertical-align: top; } td:first-child { font-weight: 600; width: 34%; color: #475569; } }
+}
+@keyframes tkPulse { 0% { box-shadow: 0 0 0 0 rgba(29,78,216,.45); } 70% { box-shadow: 0 0 0 12px rgba(29,78,216,0); } 100% { box-shadow: 0 0 0 0 rgba(29,78,216,0); } }
+@media (prefers-reduced-motion: reduce) { .tk * { animation: none !important; transition: none !important; } }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>motor_claims_track</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Motor Claims Track</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  var C = 'x_snc_motor_clai_0_motor_claims';
+  var STAGES = ['FNOL Registered', 'Documents Pending', 'Surveyor Assigned', 'Under Assessment', 'Estimate Approval', 'Settlement', 'Closed'];
+  var KEYS = ['fnol_registered', 'documents_pending', 'surveyor_assigned', 'under_assessment', 'estimate_approval', 'settlement', 'closed'];
+
+  data.loggedIn = gs.isLoggedIn();
+  data.stages = STAGES;
+  data.mine = [];
+  data.claim = null;
+  data.notFound = false;
+  data.requested = (input && input.number) || $sp.getParameter('claim') || '';
+  if (!data.loggedIn) return;
+
+  // This customer's claims only
+  var l = new GlideRecord(C);
+  l.addQuery('opened_by', gs.getUserID());
+  l.orderByDesc('sys_created_on');
+  l.setLimit(10);
+  l.query();
+  while (l.next()) data.mine.push({ number: l.getValue('number') });
+
+  var num = (input && input.number) || $sp.getParameter('claim');
+  if (!num) return;
+  num = num.toString().trim().toUpperCase();
+
+  var g = new GlideRecord(C);
+  g.addQuery('number', num);
+  g.addQuery('opened_by', gs.getUserID());
+  g.setLimit(1);
+  g.query();
+  if (!g.next()) { data.notFound = true; return; }
+
+  var key = g.getValue('claim_status') || 'fnol_registered';
+  var idx = KEYS.indexOf(key);
+  if (idx < 0) idx = 0;
+
+  data.claim = {
+    number: g.getValue('number'),
+    policy: g.getDisplayValue('policy'),
+    vehicle: g.getDisplayValue('vehicle'),
+    accidentDate: g.getDisplayValue('accident_date_time'),
+    location: g.getValue('accident_location'),
+    submitted: g.getDisplayValue('fnol_date_time') || g.getDisplayValue('sys_created_on'),
+    claimType: g.getDisplayValue('claim_type'),
+    statusLabel: g.getDisplayValue('claim_status'),
+    stageIndex: idx,
+    assignedTo: g.getDisplayValue('assigned_to') || g.getDisplayValue('assigned_surveyor'),
+    latest: 'Status: ' + g.getDisplayValue('claim_status') + ' (updated ' + g.getDisplayValue('sys_updated_on') + ')'
+  };
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>23KD1A1560</sys_created_by>
+        <sys_created_on>2026-12-13 12:56:47</sys_created_on>
+        <sys_id>28a66087350d53107f4499a631a6f224</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Motor Claims Track</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sp_widget_28a66087350d53107f4499a631a6f224</sys_update_name>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-13 13:01:08</sys_updated_on>
+        <template><![CDATA[<div class="tk">
+  <div class="tk-head">
+    <h1>Track My Claim</h1>
+    <p>See where your claim stands right now.</p>
+  </div>
+
+  <div class="tk-box" ng-if="!c.data.loggedIn">Please log in to track your claims.</div>
+
+  <div ng-if="c.data.loggedIn">
+    <div class="tk-box">
+      <label>Claim number</label>
+      <div class="tk-search">
+        <input type="text" ng-model="c.num" placeholder="e.g. CLM0001062" ng-keyup="$event.keyCode==13 && c.find()">
+        <button type="button" class="tk-btn primary" ng-click="c.find()">Track</button>
+      </div>
+      <div class="tk-mine" ng-if="c.data.mine.length">
+        <span>Your claims:</span>
+        <a href="" ng-repeat="m in c.data.mine" ng-click="c.pick(m.number)">{{m.number}}</a>
+      </div>
+      <div class="tk-error" ng-if="c.data.notFound">No claim with that number was found on your account.</div>
+    </div>
+
+    <div class="tk-box tk-result" ng-if="c.data.claim">
+      <div class="tk-top">
+        <h2>{{c.data.claim.number}}</h2>
+        <span class="tk-pill">{{c.data.claim.statusLabel}}</span>
+      </div>
+
+      <div class="tk-track">
+        <div class="tk-stage" ng-repeat="s in c.data.stages" ng-class="{done: $index < c.data.claim.stageIndex, now: $index == c.data.claim.stageIndex}">
+          <span class="dot">{{$index < c.data.claim.stageIndex ? '✔' : $index + 1}}</span>
+          <em>{{s}}</em>
+        </div>
+      </div>
+
+      <table class="tk-table">
+        <tr><td>Claim number</td><td>{{c.data.claim.number}}</td></tr>
+        <tr><td>Policy number</td><td>{{c.data.claim.policy}}</td></tr>
+        <tr><td>Vehicle</td><td>{{c.data.claim.vehicle}}</td></tr>
+        <tr><td>Accident date</td><td>{{c.data.claim.accidentDate}}</td></tr>
+        <tr><td>Accident location</td><td>{{c.data.claim.location}}</td></tr>
+        <tr><td>Submitted on</td><td>{{c.data.claim.submitted}}</td></tr>
+        <tr><td>Claim type</td><td>{{c.data.claim.claimType}}</td></tr>
+        <tr><td>Current status</td><td>{{c.data.claim.statusLabel}}</td></tr>
+        <tr><td>Assigned to</td><td>{{c.data.claim.assignedTo || 'Not assigned yet'}}</td></tr>
+        <tr><td>Latest update</td><td>{{c.data.claim.latest}}</td></tr>
+      </table>
+
+      <a class="tk-btn primary" ng-href="?id=motorclaims_upload&claim={{c.data.claim.number}}">Upload Documents</a>
+      <a class="tk-btn light" href="?id=motor_claims_management_home">Home</a>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>28a66087350d53107f4499a631a6f224</id>
+        <sys_created_by>23KD1A1560</sys_created_by>
+        <sys_created_on>2026-12-13 12:56:47</sys_created_on>
+        <sys_id>68a66087350d53107f4499a631a6f28b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-13 12:56:47</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="9376579bc93813107f4403643733826e" label="Motor Surveyor" max_length="40" name="x_snc_motor_clai_0_motor_surveyor" type="collection">
+        <element attributes="edge_encryption_enabled=true" choice="1" label="Specialization" max_length="40" name="specialization" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Two Wheeler" sequence="20" value="two_wheeler"/>
+                <element inactive_on_update="false" label="Commercial Vehicle" sequence="30" value="commercial_vehicle"/>
+                <element inactive_on_update="false" label="All Vehicle Types" sequence="40" value="all_vehicle_types"/>
+                <element inactive_on_update="false" label="Private Car" sequence="10" value="private_car"/>
+            </choice>
+        </element>
+        <element label="Current Workload" max_length="40" name="current_workload" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Surveyor Code" max_length="40" name="surveyor_code" type="string"/>
+        <element label="Phone" max_length="40" name="phone" type="string"/>
+        <element choice="1" label="Region" max_length="40" name="region" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="East" sequence="2" value="East"/>
+                <element inactive_on_update="false" label="South" sequence="1" value="South"/>
+                <element inactive_on_update="false" label="Central" sequence="4" value="Central"/>
+                <element inactive_on_update="false" label="North" sequence="0" value="North"/>
+                <element inactive_on_update="false" label="West" sequence="3" value="West"/>
+            </choice>
+        </element>
+        <element label="Email" max_length="40" name="email" type="string"/>
+        <element display="true" label="Name" max_length="40" name="name" type="string"/>
+        <element label="Active" max_length="40" name="active" type="boolean"/>
+        <element label="Employee ID" max_length="40" name="employee_id" type="string"/>
+    </element>
+</database>

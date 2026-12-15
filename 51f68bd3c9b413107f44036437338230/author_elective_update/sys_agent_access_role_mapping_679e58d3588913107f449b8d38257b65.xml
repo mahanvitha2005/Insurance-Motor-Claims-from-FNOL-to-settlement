@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_agent_access_role_mapping">
+    <sys_agent_access_role_mapping action="DELETE">
+        <agent_access_config display_value="ClaimSense Claim Summarization">1f9e58d3588913107f449b8d38257b60</agent_access_config>
+        <role display_value="admin" name="admin">2831a114c611228501d4ea6c309d626d</role>
+        <sys_class_name>sys_agent_access_role_mapping</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 07:00:15</sys_created_on>
+        <sys_id>679e58d3588913107f449b8d38257b65</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ClaimSense Claim Summarization.admin</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_agent_access_role_mapping_679e58d3588913107f449b8d38257b65</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 07:00:15</sys_updated_on>
+    </sys_agent_access_role_mapping>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</application>
+        <file_path/>
+        <instance_id>b105706197b0175007d2fd81c153afde</instance_id>
+        <instance_name>sya-nov-3729-0044</instance_name>
+        <name>sys_agent_access_role_mapping_679e58d3588913107f449b8d38257b65</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_agent_access_role_mapping"><sys_agent_access_role_mapping action="INSERT_OR_UPDATE"><agent_access_config display_value="ClaimSense Claim Summarization">1f9e58d3588913107f449b8d38257b60</agent_access_config><role display_value="admin" name="admin">2831a114c611228501d4ea6c309d626d</role><sys_class_name>sys_agent_access_role_mapping</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-14 07:00:15</sys_created_on><sys_id>679e58d3588913107f449b8d38257b65</sys_id><sys_mod_count>0</sys_mod_count><sys_name>ClaimSense Claim Summarization.admin</sys_name><sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package><sys_policy/><sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope><sys_update_name>sys_agent_access_role_mapping_679e58d3588913107f449b8d38257b65</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-14 07:00:15</sys_updated_on></sys_agent_access_role_mapping></record_update>]]></payload>
+        <payload_hash>-131534104</payload_hash>
+        <record_name>ClaimSense Claim Summarization.admin</record_name>
+        <reverted_from/>
+        <source>51f68bd3c9b413107f44036437338233</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 07:00:16</sys_created_on>
+        <sys_id>2b9e58d3588913107f449b8d38257b68</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2735a20480000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 07:00:16</sys_updated_on>
+        <type>Agent Access Role Mapping</type>
+        <update_guid>2f9e58d329891310085a43817e604f67</update_guid>
+        <update_guid_history>2f9e58d329891310085a43817e604f67:-131534104</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 13:09:23</sys_created_on>
+        <sys_db_object display_value="" name="sys_agent_access_role_mapping">sys_agent_access_role_mapping</sys_db_object>
+        <sys_id>6a838be6024944c887483c7b4878d159</sys_id>
+        <sys_metadata>679e58d3588913107f449b8d38257b65</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ClaimSense Claim Summarization.admin</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_scope_delete display_value="">6f4671e526914e4f8e3409945a9427d9</sys_scope_delete>
+        <sys_update_name>sys_agent_access_role_mapping_679e58d3588913107f449b8d38257b65</sys_update_name>
+        <sys_update_version display_value="sys_agent_access_role_mapping_679e58d3588913107f449b8d38257b65">2b9e58d3588913107f449b8d38257b68</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 13:09:23</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

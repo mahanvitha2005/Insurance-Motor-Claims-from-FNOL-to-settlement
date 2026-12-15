@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_input_attribute">
+    <sys_sg_input_attribute action="DELETE">
+        <input display_value="Select Your Insurance Policy">2b3a854f350193107f4499a631a6f2ff</input>
+        <name>EnableSearch</name>
+        <sys_class_name>sys_sg_input_attribute</sys_class_name>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-13 15:32:22</sys_created_on>
+        <sys_id>2b3ac54f350193107f4499a631a6f211</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>EnableSearch</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_input_attribute_2b3ac54f350193107f4499a631a6f211</sys_update_name>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:32:22</sys_updated_on>
+        <translated_value/>
+        <value>true</value>
+    </sys_sg_input_attribute>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</application>
+        <file_path/>
+        <instance_id>b105706197b0175007d2fd81c153afde</instance_id>
+        <instance_name>sya-nov-3729-0044</instance_name>
+        <name>sys_sg_input_attribute_2b3ac54f350193107f4499a631a6f211</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_input_attribute"><sys_sg_input_attribute action="INSERT_OR_UPDATE"><input display_value="Select Your Insurance Policy">2b3a854f350193107f4499a631a6f2ff</input><name>EnableSearch</name><sys_class_name>sys_sg_input_attribute</sys_class_name><sys_created_by>23KD1A1552</sys_created_by><sys_created_on>2026-12-13 15:32:22</sys_created_on><sys_id>2b3ac54f350193107f4499a631a6f211</sys_id><sys_mod_count>0</sys_mod_count><sys_name>EnableSearch</sys_name><sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package><sys_policy/><sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope><sys_update_name>sys_sg_input_attribute_2b3ac54f350193107f4499a631a6f211</sys_update_name><sys_updated_by>23KD1A1552</sys_updated_by><sys_updated_on>2026-12-13 15:32:22</sys_updated_on><translated_value/><value>true</value></sys_sg_input_attribute></record_update>]]></payload>
+        <payload_hash>-1190297347</payload_hash>
+        <record_name>EnableSearch</record_name>
+        <reverted_from/>
+        <source>51f68bd3c9b413107f44036437338233</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-13 15:32:22</sys_created_on>
+        <sys_id>a33ac54f350193107f4499a631a6f214</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a270089d570000001</sys_recorded_at>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:32:22</sys_updated_on>
+        <type>Input Attribute</type>
+        <update_guid>a33ac54f450193107281105e61334d13</update_guid>
+        <update_guid_history>a33ac54f450193107281105e61334d13:-1190297347</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-13 15:33:32</sys_created_on>
+        <sys_db_object display_value="" name="sys_sg_input_attribute">sys_sg_input_attribute</sys_db_object>
+        <sys_id>0f4096971d9f4138a11e664f00138771</sys_id>
+        <sys_metadata>2b3ac54f350193107f4499a631a6f211</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>EnableSearch</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_scope_delete display_value="">6f4671e526914e4f8e3409945a9427d9</sys_scope_delete>
+        <sys_update_name>sys_sg_input_attribute_2b3ac54f350193107f4499a631a6f211</sys_update_name>
+        <sys_update_version display_value="sys_sg_input_attribute_2b3ac54f350193107f4499a631a6f211">a33ac54f350193107f4499a631a6f214</sys_update_version>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:33:32</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

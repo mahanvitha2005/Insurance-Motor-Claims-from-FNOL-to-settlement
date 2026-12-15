@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="53109020990953107f4413c1e0970a29" label="Estimate Line Item" max_length="40" name="x_snc_motor_clai_0_estimate_line_item" type="collection">
+        <element choice="1" label="Part Category" max_length="40" name="part_category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Other" sequence="60" value="other"/>
+                <element inactive_on_update="false" label="Glass" sequence="40" value="glass"/>
+                <element inactive_on_update="false" label="Metal" sequence="10" value="metal"/>
+                <element inactive_on_update="false" label="Plastic" sequence="20" value="plastic"/>
+                <element inactive_on_update="false" label="Fibre" sequence="50" value="fibre"/>
+                <element inactive_on_update="false" label="Rubber" sequence="30" value="rubber"/>
+            </choice>
+        </element>
+        <element label="Total Cost" max_length="20" name="total_cost" type="decimal"/>
+        <element label="Depreciation Amount" max_length="15" name="depreciation_amount" type="decimal"/>
+        <element label="Part Description" max_length="40" name="part_description" type="string"/>
+        <element label="Claim Estimation" max_length="32" name="claim_estimation" reference="x_snc_motor_clai_0_claim_estimate" type="reference"/>
+        <element label="Quantity" max_length="40" name="quantity" type="string"/>
+        <element label="Unit Cost" max_length="20" name="unit_cost" type="decimal"/>
+        <index name="index">
+            <element name="claim_estimation"/>
+        </index>
+    </element>
+</database>

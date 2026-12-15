@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="d22657ebc13013107f44b9851e20c8af" label="Insurance Policy" max_length="40" name="x_snc_motor_clai_0_insurance_policy" type="collection">
+        <element display="true" label="Policy Number" max_length="40" name="policy_number" type="string"/>
+        <element label="Policy End Date" max_length="40" name="policy_end_date" type="glide_date"/>
+        <element attributes="edge_encryption_enabled=true" label="Email" max_length="40" name="email" type="string"/>
+        <element choice="1" label="Policy Type" max_length="40" name="policy_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Own Damage" sequence="30" value="own_damage"/>
+                <element inactive_on_update="false" label="Comprehensive" sequence="10" value="comprehensive"/>
+                <element inactive_on_update="false" label="Third Party" sequence="20" value="third_party"/>
+            </choice>
+        </element>
+        <element label="Premium Amount" max_length="40" name="premium_amount" type="string"/>
+        <element label="Coverage Description" max_length="40" name="coverage_description" type="string"/>
+        <element label="Policyholder" max_length="32" name="policyholder" reference="sys_user" type="reference"/>
+        <element label="Insured Declared Value (IDV)" max_length="40" name="insured_declared_value_idv" type="string"/>
+        <element label="Policy Start Date" max_length="40" name="policy_start_date" type="glide_date"/>
+        <element choice="1" label="Policy Status" max_length="40" name="policy_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Expired" sequence="30" value="expired"/>
+                <element inactive_on_update="false" label="Draft" sequence="10" value="draft"/>
+                <element inactive_on_update="false" label="Cancelled" sequence="40" value="cancelled"/>
+                <element inactive_on_update="false" label="Active" sequence="20" value="active"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="policyholder"/>
+        </index>
+    </element>
+</database>

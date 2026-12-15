@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-04 07:57:19</sys_created_on>
+        <sys_id>0ecb41cc348513107f44bd73df38e5e8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_motor_clai_0_claim_documents.x_snc_motor_clai_0.claim_documents_user</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_security_acl display_value="x_snc_motor_clai_0_claim_documents">39cb41cc348513107f44bd73df38e5df</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_0ecb41cc348513107f44bd73df38e5e8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-04 07:57:19</sys_updated_on>
+        <sys_user_role display_value="x_snc_motor_clai_0.claim_documents_user" name="x_snc_motor_clai_0.claim_documents_user">79cbcd8c348513107f44bd73df38e513</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

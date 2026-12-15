@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.q = '';
+  c.status = '';
+
+  c.load = function(page) {
+    c.server.get({ action: 'load', q: c.q, status: c.status, page: page || 1 }).then(function(r) {
+      c.data.rows = r.data.rows;
+      c.data.page = r.data.page;
+      c.data.pages = r.data.pages;
+      c.data.total = r.data.total;
+    });
+  };
+
+  c.reset = function() {
+    c.q = '';
+    c.status = '';
+    c.load(1);
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ml {
+  max-width: 1000px; margin: 0 auto; padding: 24px 16px; font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b;
+  * { box-sizing: border-box; }
+  .ml-head h1 { color: #1d4ed8; font-weight: 700; margin: 0 0 4px; }
+  .ml-head p { color: #64748b; margin-bottom: 20px; }
+  .ml-box { background: #fff; border-radius: 20px; padding: 26px; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+  .ml-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
+    input, select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; }
+    input { flex: 1 1 240px; }
+    select { flex: 0 1 200px; }
+    input:focus, select:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,.15); background: #fff; } }
+  .ml-btn { display: inline-block; padding: 10px 22px; border-radius: 999px; font-weight: 600; border: 1px solid transparent; text-decoration: none; cursor: pointer; transition: all .25s;
+    &amp;.primary { background: #1d4ed8; color: #fff; }
+    &amp;.light { background: #fff; color: #1d4ed8; border-color: #bfd3ff; }
+    &amp;.small { padding: 6px 16px; font-size: 13px; }
+    &amp;:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(29,78,216,.25); text-decoration: none; }
+    &amp;[disabled] { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; } }
+  .ml-scroll { overflow-x: auto; }
+  .ml-table { width: 100%; border-collapse: collapse; min-width: 720px;
+    th { text-align: left; padding: 10px 8px; color: #475569; border-bottom: 2px solid #e2e8f0; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; }
+    td { padding: 12px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    tbody tr { transition: background .2s; }
+    tbody tr:hover { background: #f1f7ff; } }
+  .ml-pill { background: #e6fbf8; color: #0d9488; padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 12px; white-space: nowrap; }
+  .ml-empty { padding: 30px; text-align: center; color: #64748b; }
+  .ml-pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; color: #64748b; }
+}
+@media (prefers-reduced-motion: reduce) { .ml * { transition: none !important; } }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>motor_claims_list</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Motor Claims List</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  var C = 'x_snc_motor_clai_0_motor_claims';
+  var PAGE_SIZE = 10;
+
+  data.loggedIn = gs.isLoggedIn();
+  data.rows = [];
+  data.page = 1;
+  data.pages = 1;
+  data.total = 0;
+  data.statuses = [];
+  if (!data.loggedIn) return;
+
+  // Status choices for the filter dropdown
+  var ch = new GlideRecord('sys_choice');
+  ch.addQuery('name', C);
+  ch.addQuery('element', 'claim_status');
+  ch.addQuery('inactive', false);
+  ch.orderBy('sequence');
+  ch.query();
+  while (ch.next()) data.statuses.push({ value: ch.getValue('value'), label: ch.getValue('label') });
+
+  var q = ((input && input.q) || '').toString().trim();
+  var status = ((input && input.status) || '').toString().trim();
+  var page = parseInt((input && input.page) || 1, 10);
+  if (isNaN(page) || page < 1) page = 1;
+
+  function build() {
+    var g = new GlideRecord(C);
+    g.addQuery('opened_by', gs.getUserID());   // only this customer's claims
+    if (status) g.addQuery('claim_status', status);
+    if (q) {
+      var qc = g.addQuery('number', 'CONTAINS', q);
+      qc.addOrCondition('accident_location', 'CONTAINS', q);
+    }
+    return g;
+  }
+
+  // Total count
+  var ga = new GlideAggregate(C);
+  ga.addQuery('opened_by', gs.getUserID());
+  if (status) ga.addQuery('claim_status', status);
+  if (q) {
+    var qa = ga.addQuery('number', 'CONTAINS', q);
+    qa.addOrCondition('accident_location', 'CONTAINS', q);
+  }
+  ga.addAggregate('COUNT');
+  ga.query();
+  if (ga.next()) data.total = parseInt(ga.getAggregate('COUNT'), 10) || 0;
+
+  data.pages = Math.max(1, Math.ceil(data.total / PAGE_SIZE));
+  if (page > data.pages) page = data.pages;
+  data.page = page;
+
+  var g = build();
+  g.orderByDesc('sys_created_on');
+  g.chooseWindow((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  g.query();
+  while (g.next()) {
+    data.rows.push({
+      number: g.getValue('number'),
+      accidentDate: g.getDisplayValue('accident_date_time'),
+      vehicle: g.getDisplayValue('vehicle'),
+      claimType: g.getDisplayValue('claim_type'),
+      status: g.getDisplayValue('claim_status'),
+      submitted: g.getDisplayValue('fnol_date_time') || g.getDisplayValue('sys_created_on')
+    });
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>23KD1A1560</sys_created_by>
+        <sys_created_on>2026-12-13 14:38:29</sys_created_on>
+        <sys_id>0aed7cc335cd53107f4499a631a6f255</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Motor Claims List</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sp_widget_0aed7cc335cd53107f4499a631a6f255</sys_update_name>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-13 14:40:06</sys_updated_on>
+        <template><![CDATA[<div class="ml">
+  <div class="ml-head">
+    <h1>My Claims</h1>
+    <p>All the claims you have submitted.</p>
+  </div>
+
+  <div class="ml-box" ng-if="!c.data.loggedIn">Please log in to see your claims.</div>
+
+  <div class="ml-box" ng-if="c.data.loggedIn">
+    <div class="ml-filters">
+      <input type="text" ng-model="c.q" ng-keyup="$event.keyCode==13 && c.load(1)" placeholder="Search by claim number or location">
+      <select ng-model="c.status" ng-change="c.load(1)">
+        <option value="">All statuses</option>
+        <option ng-repeat="s in c.data.statuses" value="{{s.value}}">{{s.label}}</option>
+      </select>
+      <button type="button" class="ml-btn primary" ng-click="c.load(1)">Search</button>
+      <button type="button" class="ml-btn light" ng-click="c.reset()">Clear</button>
+    </div>
+
+    <div class="ml-empty" ng-if="!c.data.rows.length">No claims found.</div>
+
+    <div class="ml-scroll" ng-if="c.data.rows.length">
+      <table class="ml-table">
+        <thead>
+          <tr>
+            <th>Claim number</th><th>Accident date</th><th>Vehicle</th>
+            <th>Claim type</th><th>Status</th><th>Submitted</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="r in c.data.rows">
+            <td><strong>{{r.number}}</strong></td>
+            <td>{{r.accidentDate}}</td>
+            <td>{{r.vehicle}}</td>
+            <td>{{r.claimType}}</td>
+            <td><span class="ml-pill">{{r.status}}</span></td>
+            <td>{{r.submitted}}</td>
+            <td><a class="ml-btn primary small" ng-href="?id=motorclaims_track&claim={{r.number}}">View Details</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ml-pager" ng-if="c.data.pages > 1">
+      <button type="button" class="ml-btn light small" ng-disabled="c.data.page<=1" ng-click="c.load(c.data.page-1)">Previous</button>
+      <span>Page {{c.data.page}} of {{c.data.pages}} ({{c.data.total}} claims)</span>
+      <button type="button" class="ml-btn light small" ng-disabled="c.data.page>=c.data.pages" ng-click="c.load(c.data.page+1)">Next</button>
+    </div>
+    <div class="ml-pager" ng-if="c.data.pages <= 1 && c.data.total">
+      <span>{{c.data.total}} claim(s)</span>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>0aed7cc335cd53107f4499a631a6f255</id>
+        <sys_created_by>23KD1A1560</sys_created_by>
+        <sys_created_on>2026-12-13 14:38:29</sys_created_on>
+        <sys_id>96ed7cc335cd53107f4499a631a6f259</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>23KD1A1560</sys_updated_by>
+        <sys_updated_on>2026-12-13 14:38:29</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

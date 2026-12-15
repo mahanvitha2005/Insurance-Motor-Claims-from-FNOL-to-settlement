@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_write_back_action_item">
+    <sys_sg_write_back_action_item action="INSERT_OR_UPDATE">
+        <attach_in_activity_stream/>
+        <description>Create a new claim from the mobile form</description>
+        <execution_script/>
+        <name>Save Attachments</name>
+        <parameter_screen/>
+        <query_condition/>
+        <sys_class_name>sys_sg_write_back_action_item</sys_class_name>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-13 15:32:22</sys_created_on>
+        <sys_id>d33a058b350193107f4499a631a6f23e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Save Attachments</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_write_back_action_item_d33a058b350193107f4499a631a6f23e</sys_update_name>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-13 15:32:22</sys_updated_on>
+        <table>x_snc_motor_clai_0_motor_claims</table>
+        <template>vehicle={{Input: vehicle}}^policy={{Input: policy}}^claim_type={{Input: claim_type}}^accident_location={{Input: accident_location}}^accident_narrative={{Input: accident_narrative}}^EQ</template>
+        <type>new</type>
+        <use_current_record_as_condition>true</use_current_record_as_condition>
+        <use_fields_for_ref_lookup>false</use_fields_for_ref_lookup>
+    </sys_sg_write_back_action_item>
+    <sys_translated_text action="delete_multiple" query="documentkey=d33a058b350193107f4499a631a6f23e"/>
+</record_update>

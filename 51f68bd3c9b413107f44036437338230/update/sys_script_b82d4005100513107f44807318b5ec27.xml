@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_snc_motor_clai_0_insurance_estimate</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Calculate Insurance Deductible</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[
+(function executeRule(current, previous) {
+
+    // Step 1: Get Claim
+    var claimId = current.getValue('claim');
+
+    if (!claimId) {
+        gs.addErrorMessage('Please select a Claim.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    var claimGR = new GlideRecord('x_snc_motor_clai_0_motor_claims');
+
+    if (!claimGR.get(claimId)) {
+        gs.addErrorMessage('Claim record not found.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    // Step 2: Get Policy and Vehicle
+    var policyId = claimGR.getValue('policy');
+    var vehicleId = claimGR.getValue('vehicle');
+    var claimType = claimGR.getValue('claim_type');
+
+    var policyGR = new GlideRecord('x_snc_motor_clai_0_insurance_policy');
+
+    if (!policyGR.get(policyId)) {
+        gs.addErrorMessage('Insurance Policy not found.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    var policyType = policyGR.getValue('policy_type');
+
+    var vehicleGR = new GlideRecord('x_snc_motor_clai_0_insured_vehicle');
+
+    if (!vehicleGR.get(vehicleId)) {
+        gs.addErrorMessage('Vehicle not found.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    var vehicleType = vehicleGR.getValue('vehicle_type');
+
+    // Step 3: Find matching Deductible Rule
+    var ruleGR = new GlideRecord('x_snc_motor_clai_0_deductible_rule');
+
+    ruleGR.addQuery('active', true);
+    ruleGR.addQuery('policy_type', policyType);
+    ruleGR.addQuery('claim_type', claimType);
+
+    var vehicleCondition = ruleGR.addQuery('vehicle_type', vehicleType);
+    vehicleCondition.addOrCondition('vehicle_type', 'all_vehicle_types');
+
+    var today = new GlideDate().getValue();
+
+    ruleGR.addQuery('effective_from', '<=', today);
+
+    var endDateCondition = ruleGR.addNullQuery('effective_to');
+    endDateCondition.addOrCondition('effective_to', '>=', today);
+
+    ruleGR.orderByDesc('effective_from');
+    ruleGR.setLimit(1);
+    ruleGR.query();
+
+    if (!ruleGR.next()) {
+        gs.error('[ClaimSense] No matching Deductible Rule found.');
+        gs.addErrorMessage('No active Deductible Rule matches this Claim.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    // Step 4: Calculate deductible
+    var totalEstimate = parseFloat(current.getValue('total_estimate_amount')) || 0;
+    var depreciation = parseFloat(current.getValue('depreciation_amount')) || 0;
+
+    var deductibleBase = totalEstimate - depreciation;
+
+    if (deductibleBase < 0) {
+        gs.addErrorMessage('Depreciation cannot exceed Total Estimate Amount.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    var deductibleType = ruleGR.getValue('deductible_type');
+    var deductible = 0;
+
+    if (deductibleType == 'fixed') {
+
+        deductible = parseFloat(ruleGR.getValue('deductible_amount')) || 0;
+
+    } else if (deductibleType == 'percentage') {
+
+        var percentage = parseFloat(ruleGR.getValue('deductible_percentage')) || 0;
+        deductible = (deductibleBase * percentage) / 100;
+
+    } else {
+        gs.addErrorMessage('Invalid Deductible Type.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    // Step 5: Set Deductible Amount
+    current.setValue('deductible_amount', deductible.toFixed(2));
+
+    gs.info('[ClaimSense] Matching rule: ' + ruleGR.getDisplayValue());
+    gs.info('[ClaimSense] Policy Type: ' + policyType);
+    gs.info('[ClaimSense] Vehicle Type: ' + vehicleType);
+    gs.info('[ClaimSense] Claim Type: ' + claimType);
+    gs.info('[ClaimSense] Deductible Amount: ' + deductible);
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 06:05:44</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>b82d4005100513107f44807318b5ec27</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Calculate Insurance Deductible</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_script_b82d4005100513107f44807318b5ec27</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 06:33:24</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=b82d4005100513107f44807318b5ec27"/>
+</record_update>

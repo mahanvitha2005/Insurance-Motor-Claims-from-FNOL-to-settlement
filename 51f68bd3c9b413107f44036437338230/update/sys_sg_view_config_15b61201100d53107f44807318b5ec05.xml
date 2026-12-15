@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_view_config">
+    <sys_sg_view_config action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>false</advanced>
+        <creation_method/>
+        <description>Displays submitted motor claim information</description>
+        <name>Motor Claim Confirmation Card</name>
+        <scratchpad_script/>
+        <sys_class_name>sys_sg_view_config</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-07 15:58:37</sys_created_on>
+        <sys_id>15b61201100d53107f44807318b5ec05</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Motor Claim Confirmation Card</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_view_config_15b61201100d53107f44807318b5ec05</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 15:58:37</sys_updated_on>
+        <table/>
+        <template display_value="Default template for reference list">538342c85b5e6010da168d8fa881c7b7</template>
+    </sys_sg_view_config>
+    <sys_translated_text action="delete_multiple" query="documentkey=15b61201100d53107f44807318b5ec05"/>
+</record_update>

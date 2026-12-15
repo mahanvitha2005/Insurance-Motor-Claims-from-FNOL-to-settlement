@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_sg_view_config_element">
+    <sys_sg_view_config_element action="INSERT_OR_UPDATE">
+        <creation_method/>
+        <name>es-button-slot-2_element</name>
+        <sys_class_name>sys_sg_view_config_element</sys_class_name>
+        <sys_created_by>23KD1A1552</sys_created_by>
+        <sys_created_on>2026-12-13 09:44:10</sys_created_on>
+        <sys_id>368abf3235c153107f4499a631a6f283</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>es-button-slot-2_element</sys_name>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_sg_view_config_element_368abf3235c153107f4499a631a6f283</sys_update_name>
+        <sys_updated_by>23KD1A1552</sys_updated_by>
+        <sys_updated_on>2026-12-13 09:44:10</sys_updated_on>
+        <view_config display_value="Track My Claim card">5a60ef3e35cd13107f4499a631a6f229</view_config>
+        <view_template_slot display_value="es-button-slot-2">02a63344b733501096aa25efce11a9ca</view_template_slot>
+    </sys_sg_view_config_element>
+</record_update>

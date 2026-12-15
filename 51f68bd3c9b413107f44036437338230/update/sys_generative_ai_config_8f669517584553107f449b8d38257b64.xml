@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_generative_ai_config">
+    <sys_generative_ai_config action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <additional_configurations>{"skill_config_id":"029e18d3588913107f449b8d38257b69"}</additional_configurations>
+        <ai_suggested>false</ai_suggested>
+        <definition>519ed4d3588913107f449b8d38257b41</definition>
+        <definition_table>sys_one_extend_capability_definition</definition_table>
+        <documentation/>
+        <max_tokens>500</max_tokens>
+        <min_word_count>-1</min_word_count>
+        <model>llm_generic_small_v2</model>
+        <name>ClaimSense Claim Summary Prompt</name>
+        <parent/>
+        <prompt>You are ClaimSense, an intelligent assistant helping motor insurance claims adjusters.
+
+Your task is to analyze the customer's claim notes and the surveyor's inspection report and generate a clear, concise, and professional claim summary.
+
+**Claim Notes:**
+{{claimnotes}}
+
+**Surveyor Report:**
+{{surveyorreport}}
+
+Generate the summary using the following sections:
+
+1. **Accident Summary**
+   Summarize the accident details based on the customer's claim notes.
+
+2. **Customer-Reported Damage**
+   Identify all vehicle damages reported by the customer.
+
+3. **Surveyor Inspection Findings**
+   Summarize the surveyor's observations, identified damages, and recommended repairs.
+
+4. **Differences or Mismatches**
+   Compare the customer's reported damages with the surveyor's findings. Highlight any differences, missing details, or inconsistencies. If none exist, explicitly state that no differences were identified.
+
+5. **Pending Information**
+   Identify missing information, pending inspections, or assessments that may require further attention.
+
+**Important Rules:**
+- Use only the information provided in the claim notes and surveyor report.
+- Never invent, assume, or fabricate information.
+- Clearly distinguish customer statements from surveyor observations.
+- Do not make claim approval or rejection decisions.
+- Do not recommend settlement amounts.
+- If information is missing, explicitly mention that it was not provided.
+- Use professional, factual, and easy-to-understand language.
+- Keep the summary concise and useful for claims adjusters.
+
+Return the final summary with clear section headings.</prompt>
+        <prompt_template_role>user</prompt_template_role>
+        <provider_company/>
+        <request_tokens>32018</request_tokens>
+        <show_in_prompt_library>true</show_in_prompt_library>
+        <state>published</state>
+        <structured_output_enabled>false</structured_output_enabled>
+        <structured_output_schema/>
+        <sys_class_name>sys_generative_ai_config</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 11:04:04</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>8f669517584553107f449b8d38257b64</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>519ed4d3588913107f449b8d38257b41</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Motor Claims Management" source="x_snc_motor_clai_0">51f68bd3c9b413107f44036437338230</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Motor Claims Management">51f68bd3c9b413107f44036437338230</sys_scope>
+        <sys_update_name>sys_generative_ai_config_8f669517584553107f449b8d38257b64</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 11:40:10</sys_updated_on>
+        <temperature>0.2</temperature>
+        <thinking_tokens>0</thinking_tokens>
+        <version>4</version>
+    </sys_generative_ai_config>
+</record_update>

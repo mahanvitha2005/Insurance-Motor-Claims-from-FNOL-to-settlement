@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="091063dfc9f813107f44036437338260" label="Insurance Estimated Item" max_length="40" name="x_snc_motor_clai_0_insurance_estimated_item" type="collection">
+        <element label="Unit Cost" max_length="40" name="unit_cost" type="string"/>
+        <element label="Estimate" max_length="32" name="estimate" reference="x_snc_motor_clai_0_insurance_estimate" type="reference"/>
+        <element label="Labor Cost" max_length="40" name="labor_cost" type="string"/>
+        <element label="Quantity" max_length="40" name="quantity" type="string"/>
+        <element label="Item Name" max_length="40" name="item_name" type="string"/>
+        <element choice="1" label="Item Category" max_length="40" name="item_category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Labor" sequence="5" value="Labor"/>
+                <element inactive_on_update="false" label="Glass" sequence="3" value="Glass"/>
+                <element inactive_on_update="false" label="Paint" sequence="1" value="Paint"/>
+                <element inactive_on_update="false" label="Body" sequence="0" value="Body"/>
+                <element inactive_on_update="false" label="Electrical" sequence="2" value="Electrical"/>
+                <element inactive_on_update="false" label="Tyre" sequence="4" value="Tyre"/>
+            </choice>
+        </element>
+        <element label="Total Cost" max_length="40" name="total_cost" type="string"/>
+        <index name="index">
+            <element name="estimate"/>
+        </index>
+    </element>
+</database>

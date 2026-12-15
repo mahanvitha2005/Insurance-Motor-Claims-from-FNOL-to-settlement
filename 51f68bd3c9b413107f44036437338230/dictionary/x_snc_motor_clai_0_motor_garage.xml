@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="1c3a1fd3c9b813107f4403643733825c" label="Motor garage " max_length="40" name="x_snc_motor_clai_0_motor_garage" type="collection">
+        <element label="Cashless Enabled" max_length="40" name="cashless_enabled" type="boolean"/>
+        <element label="Phone" max_length="40" name="phone" type="string"/>
+        <element choice="1" label="Region" max_length="40" name="region" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Central" sequence="4" value="Central"/>
+                <element inactive_on_update="false" label="East" sequence="2" value="East"/>
+                <element inactive_on_update="false" label="North" sequence="0" value="North"/>
+                <element inactive_on_update="false" label="South" sequence="1" value="South"/>
+                <element inactive_on_update="false" label="West" sequence="3" value="West"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="City" max_length="40" name="city" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Garage Code" max_length="40" name="garage_code" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="State" max_length="40" name="state" type="string"/>
+        <element label="Contact Person" max_length="40" name="contact_person" type="string"/>
+        <element label="Active" max_length="40" name="active" type="boolean"/>
+        <element label="Email" max_length="40" name="email" type="string"/>
+        <element label="Address" max_length="40" name="address" type="string"/>
+        <element display="true" label="Garage Name" max_length="40" name="garage_name" type="string"/>
+    </element>
+</database>

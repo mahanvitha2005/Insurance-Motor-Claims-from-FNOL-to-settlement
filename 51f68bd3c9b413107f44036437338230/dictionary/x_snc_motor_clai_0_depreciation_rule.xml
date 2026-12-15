@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="abc733e3c17413107f44b9851e20c8ea" label="Depreciation Rule" max_length="40" name="x_snc_motor_clai_0_depreciation_rule" type="collection">
+        <element label="Depreciation Percentage" max_length="20" name="depreciation_percentage" type="decimal"/>
+        <element label="Minimum Vehicle Age" max_length="40" name="minimum_vehicle_age" type="string"/>
+        <element label="Rule Name" max_length="40" name="rule_name" type="string"/>
+        <element choice="1" label="Part Category" max_length="40" name="part_category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Other" sequence="60" value="other"/>
+                <element inactive_on_update="false" label="Glass" sequence="40" value="glass"/>
+                <element inactive_on_update="false" label="Metal" sequence="10" value="metal"/>
+                <element inactive_on_update="false" label="Plastic" sequence="20" value="plastic"/>
+                <element inactive_on_update="false" label="Rubber" sequence="30" value="rubber"/>
+                <element inactive_on_update="false" label="Fibre" sequence="50" value="fibre"/>
+            </choice>
+        </element>
+        <element label="Active" max_length="40" name="active" type="boolean"/>
+        <element label="Effective To" max_length="40" name="effective_to" type="glide_date"/>
+        <element choice="1" label="Vehicle Type" max_length="40" name="vehicle_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Private Car" sequence="10" value="private_car"/>
+                <element inactive_on_update="false" label="Two Wheeler" sequence="20" value="two_wheeler"/>
+                <element inactive_on_update="false" label="Commercial Vehicle" sequence="30" value="commercial_vehicle"/>
+                <element inactive_on_update="false" label="All Vehicle Types" sequence="40" value="all_vehicle_types"/>
+            </choice>
+        </element>
+        <element label="Effective From" max_length="40" name="effective_from" type="glide_date"/>
+        <element label="Maximum Vehicle Age" max_length="40" name="maximum_vehicle_age" type="string"/>
+    </element>
+</database>
